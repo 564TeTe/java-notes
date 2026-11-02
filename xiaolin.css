@@ -226,6 +226,16 @@ html body .xl-contents-group>h2{font-size:13px;color:var(--xl-muted);font-weight
 .xl-workspace .xl-section-toggle{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;padding:0;border-radius:0;font:inherit;color:inherit}
 .xl-workspace .xl-section-toggle:hover:not(:disabled){background:none;color:var(--xl-accent)}
 .xl-section-toggle small{font:11px/1.5 sans-serif;color:var(--xl-muted);white-space:nowrap}
+.xl-section-title{min-width:0;overflow-wrap:anywhere}
+.xl-workspace .xl-importance{display:inline-flex;vertical-align:middle;align-items:center;white-space:nowrap;font:600 11px/1.6 'Noto Sans SC','Microsoft YaHei',sans-serif;letter-spacing:0;padding:1px 7px;border:1px solid var(--xl-line);border-radius:4px;color:var(--xl-muted);background:var(--xl-ground);margin-inline-start:6px}
+.xl-workspace .xl-importance-must{color:var(--xl-accent);border-color:var(--xl-accent);background:var(--xl-soft)}
+.xl-workspace .xl-importance-important{color:var(--xl-ink);background:var(--xl-soft)}
+.xl-importance-guide{margin:14px 0;font-size:12px;line-height:1.8;color:var(--xl-muted)}
+.xl-importance-guide>summary{width:fit-content;max-width:100%;color:var(--xl-muted)}
+.xl-importance-guide p{margin:8px 0}
+.xl-importance-guide ul{list-style:none;padding:0;margin:6px 0 12px}
+.xl-importance-guide li{display:flex;align-items:baseline;gap:12px;margin:4px 0}
+.xl-importance-guide b{flex-shrink:0;color:var(--xl-ink)}
 .xl-section-body[hidden]{display:none}
 .xl-section:has(.xl-section-body[hidden]){padding-top:16px;margin-top:8px}
 .xl-section:has(.xl-section-body[hidden])>header{margin-bottom:14px}
