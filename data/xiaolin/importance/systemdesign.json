@@ -1,0 +1,120 @@
+{
+  "topicId": "systemdesign",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-systemdesign-78ef0d1e0134660a",
+      "title": "如何设计一个秒杀场景？",
+      "level": "important",
+      "reason": "综合运用限流、原子扣库存和异步下单，适合掌握基础后练系统设计。"
+    },
+    {
+      "id": "xl-systemdesign-1ccf63a3fd63fea8",
+      "title": "让你设计一个 RPC 框架，怎么设计？",
+      "level": "important",
+      "reason": "串联代理、协议、注册发现与容错，属于通信框架的综合设计题。"
+    },
+    {
+      "id": "xl-systemdesign-71579f0e92b5eedf",
+      "title": "让你设计一个短链系统，怎么设计？",
+      "level": "important",
+      "reason": "训练重定向、唯一编码、存储与缓存取舍，可迁移到其他映射系统。"
+    },
+    {
+      "id": "xl-systemdesign-8edea3b08fc887d7",
+      "title": "如何设计一个点赞系统？",
+      "level": "important",
+      "reason": "考查状态幂等、计数与异步持久化，需在缓存和消息基础上综合回答。"
+    },
+    {
+      "id": "xl-systemdesign-662524569b7bd5bb",
+      "title": "让你设计一个分布式 ID 发号器，怎么设计？",
+      "level": "important",
+      "reason": "要求把唯一性方案落实到机器编号、时钟与故障恢复，属于工程深化。"
+    },
+    {
+      "id": "xl-systemdesign-0d55f2ffd0c0e297",
+      "title": "订单到了半个小时，半个小时未支付就取消怎么实现？",
+      "level": "important",
+      "reason": "用于练习延迟任务、状态条件更新与兜底补偿，应能比较方案可靠性。"
+    },
+    {
+      "id": "xl-systemdesign-a7d468d0d14c9cd5",
+      "title": "如果你的系统的QPS突然提升10倍你会怎么设计?",
+      "level": "important",
+      "reason": "综合考查容量、瓶颈定位与扩容取舍，应在性能与容错基础后练习。"
+    },
+    {
+      "id": "xl-systemdesign-0a349e5b796a9340",
+      "title": "如果做一个大流量的网站，单Redis无法承压了如何解决？",
+      "level": "important",
+      "reason": "需要区分热点、容量与整体吞吐瓶颈，属于缓存扩展的场景深化。"
+    },
+    {
+      "id": "xl-systemdesign-02efe2cea8594a01",
+      "title": "如何设计一个可重入的分布式锁，用什么结构设计？",
+      "level": "important",
+      "reason": "在普通租约锁上增加持有者、重入计数和释放约束，属于实现进阶。"
+    },
+    {
+      "id": "xl-systemdesign-6252507eacb1dae6",
+      "title": "你有看过一些负载均衡的一些方案吗？",
+      "level": "important",
+      "reason": "比较流量分配的层次与算法，需要结合容量和状态特点，在服务基础后巩固。"
+    },
+    {
+      "id": "xl-systemdesign-0525c381e66425ad",
+      "title": "10w顾客抢购一个只有10个库存的商品如何设计？",
+      "level": "important",
+      "reason": "是秒杀方案的量化变体，重点检验削峰、防超卖和结果可恢复性。"
+    },
+    {
+      "id": "xl-systemdesign-a76723629d02c3c2",
+      "title": "微服务架构有了解吗？你认为什么是微服务架构？",
+      "level": "important",
+      "reason": "需理解服务边界及独立部署的代价，深入程度取决于项目架构。"
+    },
+    {
+      "id": "xl-systemdesign-f5f888c1667d165b",
+      "title": "对于你的项目（单体），怎么拆分成微服务架构呢？",
+      "level": "important",
+      "reason": "涉及领域边界、数据迁移和渐进拆分，应结合已有项目而非背固定方案。"
+    },
+    {
+      "id": "xl-systemdesign-adc91051ddcdee52",
+      "title": "对外提供一个api服务，客户说请求接口超时了，怎么排查？",
+      "level": "must",
+      "reason": "接口排障直接关联后端交付能力，应能沿客户端、网关和依赖逐层定位。"
+    },
+    {
+      "id": "xl-systemdesign-f160d182a0f0c143",
+      "title": "如何设计一个幂等接口，避免重复下单或重复扣款？",
+      "level": "must",
+      "reason": "网络重试不可避免，业务唯一约束和结果复用是防重复副作用的基本保障。"
+    },
+    {
+      "id": "xl-systemdesign-9f8f80fd5127cba7",
+      "title": "如何保证消息队列中的消息不丢失、不重复处理？",
+      "level": "must",
+      "reason": "异步链路必须交代确认、持久化和消费幂等，关系业务数据正确性。"
+    },
+    {
+      "id": "xl-systemdesign-6308bf3c2fc1bfa1",
+      "title": "如何保证 Redis 缓存和 MySQL 的数据一致性？",
+      "level": "must",
+      "reason": "缓存读写的基础正确性问题，应理解旁路缓存、并发窗口和失败补偿。"
+    },
+    {
+      "id": "xl-systemdesign-afafeb25b21dbddb",
+      "title": "如何设计一个限流系统，常见限流算法怎么选？",
+      "level": "important",
+      "reason": "组合窗口、令牌桶与分布式计数设计保护系统，是流量治理的综合练习。"
+    },
+    {
+      "id": "xl-systemdesign-a38ae685a5ffdad3",
+      "title": "如何设计分库分表，分片键怎么选，后续怎么扩容？",
+      "level": "important",
+      "reason": "分片路由、跨片查询和迁移属于容量演进，应在单库优化后深入。"
+    }
+  ]
+}

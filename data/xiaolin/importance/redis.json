@@ -1,0 +1,420 @@
+{
+  "topicId": "redis",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-redis-33bebfeb1dae8cbc",
+      "title": "讲一下Redis底层的数据结构",
+      "level": "must",
+      "reason": "数据类型、底层结构和基本场景的对应关系，是正确使用 Redis 的基础。"
+    },
+    {
+      "id": "xl-redis-7b0c6e10c349cede",
+      "title": "ZSet用过吗",
+      "level": "must",
+      "reason": "按分值更新、取排名和范围查询，是有序集合的主干应用能力。"
+    },
+    {
+      "id": "xl-redis-53cd9b1d5f9d4fed",
+      "title": "Redis 中  set和zset区别是什么？",
+      "level": "must",
+      "reason": "去重集合与带分数排序的差别决定数据类型选择，应能独立说明。"
+    },
+    {
+      "id": "xl-redis-4df3eda4878c7137",
+      "title": "Zset 底层是怎么实现的？",
+      "level": "important",
+      "reason": "紧凑编码与跳表、字典分工解释查询和内存取舍，是有序集合的重点追问。"
+    },
+    {
+      "id": "xl-redis-2a6a31dae484732e",
+      "title": "跳表是怎么实现的？",
+      "level": "important",
+      "reason": "多层有序链表的查找与跨度作用，有助于解释 Zset 的范围和排名能力。"
+    },
+    {
+      "id": "xl-redis-f93c3030cc2dec2d",
+      "title": "跳表是怎么设置层高的？",
+      "level": "optional",
+      "reason": "随机晋升概率和最大层数属于实现参数，优先掌握跳表的层级查找思想。"
+    },
+    {
+      "id": "xl-redis-f2c75f599a7b2e41",
+      "title": "Redis为什么使用跳表而不是用B+树?",
+      "level": "important",
+      "reason": "内存访问、维护复杂度与范围排名需求，体现数据结构选型的工程取舍。"
+    },
+    {
+      "id": "xl-redis-7e5b83dfa21518d1",
+      "title": "压缩列表是怎么实现的？",
+      "level": "optional",
+      "reason": "ziplist 的头字段与连锁更新属于旧编码细节，可在了解现行结构后补充。"
+    },
+    {
+      "id": "xl-redis-0d47583c895da76b",
+      "title": "介绍一下 Redis 中的 listpack",
+      "level": "optional",
+      "reason": "listpack 节点长度编码属于紧凑存储内部实现，优先掌握数据类型和使用边界。"
+    },
+    {
+      "id": "xl-redis-0508500a17de8bb9",
+      "title": "哈希表是怎么扩容的？",
+      "level": "important",
+      "reason": "渐进迁移分摊延迟，是理解字典扩容与请求处理协作的典型深入问题。"
+    },
+    {
+      "id": "xl-redis-8adc7997f0bf6c8d",
+      "title": "哈希表扩容的时候，有读请求怎么查？",
+      "level": "important",
+      "reason": "迁移期间双表查找保证读请求正确，是渐进式 rehash 的核心追问。"
+    },
+    {
+      "id": "xl-redis-e7492472401b599c",
+      "title": "String 是使用什么存储的?为什么不用 c 语言中的字符串?",
+      "level": "important",
+      "reason": "长度记录、容量管理和二进制安全解释 SDS 的设计价值，适合深入理解。"
+    },
+    {
+      "id": "xl-redis-485e98aa305b12bf",
+      "title": "String 的 int、embstr 和 raw 编码有什么区别？",
+      "level": "optional",
+      "reason": "整数、短字符串和普通字符串的分配布局偏内存实现细节，可后学。"
+    },
+    {
+      "id": "xl-redis-636e00f3a8cd3ddb",
+      "title": "缓存一个对象，用 String 还是 Hash？",
+      "level": "important",
+      "reason": "整体序列化与字段级读写的取舍影响缓存模型、更新成本和过期设计。"
+    },
+    {
+      "id": "xl-redis-8f8331648c6f68c6",
+      "title": "redis的Zset，在项目里具体用法是什么？",
+      "level": "must",
+      "reason": "排行榜及分数范围检索是 Zset 的主干用途，需要能结合业务说明操作。"
+    },
+    {
+      "id": "xl-redis-9c6a8e08ad47c965",
+      "title": "Redis为什么快？",
+      "level": "must",
+      "reason": "内存访问、数据结构与事件循环解释 Redis 性能，是理解限制和瓶颈的前提。"
+    },
+    {
+      "id": "xl-redis-88f052a023a47eb7",
+      "title": "Redis哪些地方使用了多线程?",
+      "level": "must",
+      "reason": "普通命令串行与网络、后台线程的分工，决定并发行为和阻塞风险。"
+    },
+    {
+      "id": "xl-redis-d4ba89c48f20657e",
+      "title": "Redis怎么实现的io多路复用？",
+      "level": "must",
+      "reason": "非阻塞连接与事件就绪调度，是解释单线程处理大量客户端的核心机制。"
+    },
+    {
+      "id": "xl-redis-e72e6e3b0b9bef4c",
+      "title": "Redis的网络模型是怎样的？",
+      "level": "must",
+      "reason": "Reactor、网络 I/O 与命令执行的分工，是理解 Redis 请求处理的主线。"
+    },
+    {
+      "id": "xl-redis-a7a92de8003a3356",
+      "title": "如何实现redis 原子性？",
+      "level": "must",
+      "reason": "单命令与多命令业务的原子边界关系到计数、锁和库存的并发正确性。"
+    },
+    {
+      "id": "xl-redis-27c74133f664e64c",
+      "title": "除了lua有没有什么也能保证redis的原子性？",
+      "level": "must",
+      "reason": "事务连续执行与失败回滚是不同承诺，必须避免套用关系数据库事务语义。"
+    },
+    {
+      "id": "xl-redis-116bb8967a2b5641",
+      "title": "WATCH 是怎么实现乐观锁的？",
+      "level": "important",
+      "reason": "监视变更、同连接提交与限次重试，是多命令乐观并发控制的典型方案。"
+    },
+    {
+      "id": "xl-redis-e2875f035a02f511",
+      "title": "Pipeline 是什么？它能保证原子性吗？",
+      "level": "important",
+      "reason": "流水线降低往返成本但不保证整批原子性，是批量操作的重要取舍。"
+    },
+    {
+      "id": "xl-redis-d3bf90b564c5082b",
+      "title": "Redis有哪些持久化方式？分别的优缺点是什么？",
+      "level": "must",
+      "reason": "快照、追加日志及刷盘策略决定恢复速度和丢失窗口，是可靠性主干知识。"
+    },
+    {
+      "id": "xl-redis-a0c86cfdc7055dbb",
+      "title": "AOF 重写是怎么实现的？",
+      "level": "important",
+      "reason": "从当前状态重建基础数据并保留增量，解释日志压缩与后台重写成本。"
+    },
+    {
+      "id": "xl-redis-cf306dfdb68131c5",
+      "title": "BGSAVE 时还能修改数据吗？什么是写时复制？",
+      "level": "important",
+      "reason": "写时复制解释后台快照为何可继续写入，也揭示额外内存与 fork 延迟。"
+    },
+    {
+      "id": "xl-redis-31ce9ff479886905",
+      "title": "同时开启 RDB 和 AOF，重启时加载哪个？",
+      "level": "important",
+      "reason": "AOF 优先恢复与混合基础数据的关系，是持久化配置后的典型恢复追问。"
+    },
+    {
+      "id": "xl-redis-ddd03d1050bdb701",
+      "title": "过期删除策略和内存淘汰策略有什么区别？",
+      "level": "must",
+      "reason": "有效期与内存压力触发条件不同，决定 key 为何消失或写入为何失败。"
+    },
+    {
+      "id": "xl-redis-440655642bd6c4c4",
+      "title": "介绍一下Redis 内存淘汰策略",
+      "level": "must",
+      "reason": "淘汰范围、LRU/LFU 和拒绝写入的选择关系到缓存容量及关键数据存活。"
+    },
+    {
+      "id": "xl-redis-ff45ffcd3d877ca2",
+      "title": "LRU 和 LFU 有什么区别？Redis 是怎么实现的？",
+      "level": "important",
+      "reason": "近期访问与访问频度及近似实现的取舍，有助于选择合适的缓存淘汰策略。"
+    },
+    {
+      "id": "xl-redis-5bb858a7a628f916",
+      "title": "介绍一下Redis过期删除策略",
+      "level": "must",
+      "reason": "惰性检查与周期抽样共同平衡延迟和内存，是有效期机制的主干原理。"
+    },
+    {
+      "id": "xl-redis-0edc9da926f025c9",
+      "title": "Redis的缓存失效会不会立即删除？",
+      "level": "must",
+      "reason": "到期不等于立即物理删除，是理解惰性加定期删除策略的基本结论。"
+    },
+    {
+      "id": "xl-redis-3caf63874d43fa25",
+      "title": "那为什么不在过期时立即删除？",
+      "level": "important",
+      "reason": "逐键精确定时删除会消耗 CPU，能说明过期回收为何需要成本平衡。"
+    },
+    {
+      "id": "xl-redis-54fa56c0846d65f0",
+      "title": "已经过期但还没删除的 key，能读到吗？",
+      "level": "must",
+      "reason": "逻辑过期与物理回收分离，决定应用能否继续读取过期数据。"
+    },
+    {
+      "id": "xl-redis-66f3ffe697ec726f",
+      "title": "修改 key 的值，会不会影响过期时间？",
+      "level": "must",
+      "reason": "覆盖写入可能清除 TTL，直接关系缓存长期脏数据和内存持续增长风险。"
+    },
+    {
+      "id": "xl-redis-6541570fd7d76213",
+      "title": "Redis主从同步中的增量和完全同步怎么实现？",
+      "level": "important",
+      "reason": "快照、命令流和有限复制历史的配合，是复制恢复的主干深入知识。"
+    },
+    {
+      "id": "xl-redis-3cc12411ba7d16f8",
+      "title": "redis主从和集群可以保证数据一致性吗 ？",
+      "level": "must",
+      "reason": "异步复制存在旧读与故障丢失窗口，决定缓存、锁等业务能承诺什么。"
+    },
+    {
+      "id": "xl-redis-76799697a6814f57",
+      "title": "哨兵机制原理是什么？",
+      "level": "important",
+      "reason": "监控、故障转移和通知是主从高可用的基本流程，应理解其职责。"
+    },
+    {
+      "id": "xl-redis-d759dde300453fdf",
+      "title": "哨兵机制的选主节点的算法介绍一下",
+      "level": "important",
+      "reason": "区分故障判断、哨兵选领导者与副本晋升，能正确解释切换流程和边界。"
+    },
+    {
+      "id": "xl-redis-9129fdb10ce7bc62",
+      "title": "Redis 脑裂是什么？怎么降低影响？",
+      "level": "important",
+      "reason": "网络分区下新旧主并存及写入丢失，是高可用架构必须理解的失败边界。"
+    },
+    {
+      "id": "xl-redis-1324b00653ef3f0f",
+      "title": "Redis集群的模式了解吗 优缺点了解吗",
+      "level": "important",
+      "reason": "槽位分片扩展容量，却保留单 key 热点和同槽限制，需要掌握使用取舍。"
+    },
+    {
+      "id": "xl-redis-65cbba4a31944708",
+      "title": "cluster集群客户端是怎样知道该访问哪个分片的？",
+      "level": "important",
+      "reason": "槽位缓存与 MOVED、ASK 语义决定集群客户端如何处理拓扑变化。"
+    },
+    {
+      "id": "xl-redis-bec1db7ae0e8e5d6",
+      "title": "Redis Cluster 为什么会报 CROSSSLOT？hash tag 有什么用？",
+      "level": "important",
+      "reason": "多 key 同槽约束影响事务和脚本正确性，hash tag 也需避免制造热点。"
+    },
+    {
+      "id": "xl-redis-61ee9fb5284311ad",
+      "title": "为什么使用redis？",
+      "level": "must",
+      "reason": "缓存复用结果以减轻数据库工作量，是采用 Redis 的基本业务依据。"
+    },
+    {
+      "id": "xl-redis-ed0cc2892eeeaa80",
+      "title": "为什么redis比mysql要快？",
+      "level": "must",
+      "reason": "访问路径和承担工作不同才能解释性能差异，避免把缓存收益理解成固定倍数。"
+    },
+    {
+      "id": "xl-redis-84438eb73eb8e81c",
+      "title": "本地缓存和Redis缓存的区别?",
+      "level": "important",
+      "reason": "进程内访问与跨实例共享在速度、一致性和容量上各有代价，是缓存选型重点。"
+    },
+    {
+      "id": "xl-redis-24821c5118846b0d",
+      "title": "高并发场景，Redis单节点+MySQL单节点能有多大的并发量？",
+      "level": "important",
+      "reason": "吞吐、并发和命中率共同决定回源压力，容量应按访问模型估算并压测。"
+    },
+    {
+      "id": "xl-redis-2cb8674ba46379a8",
+      "title": "redis应用场景是什么？",
+      "level": "must",
+      "reason": "缓存、计数、集合和排行榜是 Redis 的主要应用，需要能对应到类型和命令。"
+    },
+    {
+      "id": "xl-redis-1f34e4351f8bf656",
+      "title": "Redis除了缓存，还有哪些应用?",
+      "level": "must",
+      "reason": "原子计数、排序与共享锁等用途帮助建立 Redis 能力和业务场景的对应关系。"
+    },
+    {
+      "id": "xl-redis-e6bbcc59f252df01",
+      "title": "Redis支持并发操作吗？",
+      "level": "must",
+      "reason": "并发接收不等于并行执行，多步操作仍会交错，是 Redis 正确性判断的基础。"
+    },
+    {
+      "id": "xl-redis-d6b52c356a3bba56",
+      "title": "Redis分布式锁的实现原理？什么场景下用到分布式锁？",
+      "level": "must",
+      "reason": "原子加锁、唯一标识和安全解锁是分布式互斥的基本实现与正确性要求。"
+    },
+    {
+      "id": "xl-redis-0cfb63ab85652d2e",
+      "title": "分布式锁过期了，但业务还没执行完，怎么办？",
+      "level": "must",
+      "reason": "过期不会停止旧业务，续期和资源端保护决定锁能否真正守住关键操作。"
+    },
+    {
+      "id": "xl-redis-8e36d1d81f8d2507",
+      "title": "Redis 主从切换会让分布式锁失效吗？Redlock 怎么处理？",
+      "level": "important",
+      "reason": "故障切换丢锁与多数加锁的时间假设，是锁可靠性的深入边界和方案取舍。"
+    },
+    {
+      "id": "xl-redis-f865154da3813ed5",
+      "title": "Redis的大Key问题是什么？",
+      "level": "must",
+      "reason": "value 过大或元素过多会放大执行与传输成本，是缓存数据建模的基本风险。"
+    },
+    {
+      "id": "xl-redis-28142ff8cd87b7a0",
+      "title": "大Key问题的缺点？",
+      "level": "must",
+      "reason": "主线程阻塞、带宽和复制开销解释大 key 危害，是避免拖垮实例的基础。"
+    },
+    {
+      "id": "xl-redis-9be5688a196b15d3",
+      "title": "Redis大key如何解决？",
+      "level": "must",
+      "reason": "拆分、限制增长与异步删除直接改善大 key 问题，是主要治理方法。"
+    },
+    {
+      "id": "xl-redis-88aa2877b3e73fd7",
+      "title": "怎么找出 Redis 里的大 key？",
+      "level": "important",
+      "reason": "分批扫描、内存估算和候选验证能安全定位大 key，是问题处理的实践追问。"
+    },
+    {
+      "id": "xl-redis-66fe980b74478da7",
+      "title": "KEYS 和 SCAN 有什么区别？SCAN 会漏数据吗？",
+      "level": "must",
+      "reason": "全量阻塞与游标遍历的区别及重复边界，决定线上扫描能否安全正确执行。"
+    },
+    {
+      "id": "xl-redis-bb8f89acd749f469",
+      "title": "什么是热key？",
+      "level": "must",
+      "reason": "流量集中到单个 key 会形成独立瓶颈，是理解缓存热点的基本概念。"
+    },
+    {
+      "id": "xl-redis-db75b6cda9db48d6",
+      "title": "如何解决热key问题？",
+      "level": "must",
+      "reason": "读写热点需分别分流和调整模型，增加分片不能自动分散一个 key 的压力。"
+    },
+    {
+      "id": "xl-redis-1eadb3e579d8186a",
+      "title": "如何保证 redis 和 mysql 数据缓存一致性问题？",
+      "level": "must",
+      "reason": "数据库提交后失效、可靠重试及竞态处理，是使用旁路缓存的核心一致性问题。"
+    },
+    {
+      "id": "xl-redis-182ce876245d9fb8",
+      "title": "更新数据库后，为什么通常删除缓存，而不是更新缓存？",
+      "level": "must",
+      "reason": "删除策略减少并发覆盖和重建成本，提交顺序直接影响缓存能否保留旧值。"
+    },
+    {
+      "id": "xl-redis-cfbc5165668ba407",
+      "title": "先更新数据库再删缓存，还会出现旧值回填吗？",
+      "level": "must",
+      "reason": "慢读回填能在删除后重新污染缓存，必须理解其时间窗口及一致性边界。"
+    },
+    {
+      "id": "xl-redis-2b969312c8856890",
+      "title": "缓存雪崩、击穿、穿透是什么？怎么解决？",
+      "level": "must",
+      "reason": "集中失效、热点失效和不存在请求威胁数据库，是缓存保护的主干场景。"
+    },
+    {
+      "id": "xl-redis-4c5909b40e739401",
+      "title": "布隆过滤器原理介绍一下",
+      "level": "important",
+      "reason": "位图哈希、误判与更新覆盖边界，是防穿透方案的典型深入原理。"
+    },
+    {
+      "id": "xl-redis-39adcb7153db2ab7",
+      "title": "Redis Stream 怎么保证消息消费？消费者宕机怎么办？",
+      "level": "optional",
+      "reason": "消费组、待处理列表与认领恢复属于 Redis 充当消息系统的特定场景拓展。"
+    },
+    {
+      "id": "xl-redis-fb118fb3a337bb75",
+      "title": "Redis 怎么实现限流？",
+      "level": "important",
+      "reason": "窗口、令牌桶及脚本原子判断是流量保护的典型实现，需理解突发和成本取舍。"
+    },
+    {
+      "id": "xl-redis-638b3bf77f2f59dc",
+      "title": "Redis 突然变慢了，怎么排查？",
+      "level": "must",
+      "reason": "从慢命令、连接等待到机器资源定位延迟，是使用 Redis 的基础排障能力。"
+    },
+    {
+      "id": "xl-redis-32c4523ceee90cad",
+      "title": "如何设计秒杀场景处理高并发以及超卖现象？",
+      "level": "important",
+      "reason": "预扣、异步下单与数据库兜底组合检验并发控制和幂等，适合作为综合场景巩固。"
+    }
+  ]
+}

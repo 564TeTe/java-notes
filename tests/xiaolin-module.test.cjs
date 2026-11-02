@@ -10,7 +10,7 @@ function setup(saved,failWrite=false){
         localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>{if(failWrite)throw Error('quota');store.set(k,v);}},
         addEventListener(){},toast:message=>messages.push(message),markLocalUpdated(){},renderAll(){},scrollTo(){},showXiaolin:false,showGlossary:false,showAnnotations:false});
     ctx.window=ctx;
-    for(const file of ['xiaolin-core.js','data/xiaolin/catalog.js','xiaolin-view.js','xiaolin-module.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),ctx);
+    for(const file of ['data/xiaolin/importance.js','xiaolin-core.js','data/xiaolin/catalog.js','xiaolin-view.js','xiaolin-module.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),ctx);
     return {run:code=>vm.runInContext(code,ctx),store,events,messages,context:ctx};
 }
 test('mind map handoff opens the exact lesson and keeps return context transient',()=>{

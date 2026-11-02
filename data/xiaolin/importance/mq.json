@@ -1,0 +1,324 @@
+{
+  "topicId": "mq",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-mq-953c68a0195ffa68",
+      "title": "什么是消息队列？",
+      "level": "must",
+      "reason": "生产、存储和消费构成异步通信主线，是理解所有MQ问题的起点。"
+    },
+    {
+      "id": "xl-mq-dd636fd4abde657b",
+      "title": "为什么需要消息队列？",
+      "level": "must",
+      "reason": "解耦、异步与削峰是引入MQ的核心动机，需能结合业务解释收益。"
+    },
+    {
+      "id": "xl-mq-fd9a343b68bf252c",
+      "title": "消息队列有什么缺点？",
+      "level": "must",
+      "reason": "引入依赖、重复投递与一致性成本决定是否适合用MQ，不能只背优点。"
+    },
+    {
+      "id": "xl-mq-1d79892e3fcdd701",
+      "title": "消息队列怎么选型？",
+      "level": "important",
+      "reason": "按路由、回溯、事务和运维需求比较产品，属于使用动机之后的方案取舍。"
+    },
+    {
+      "id": "xl-mq-6eb04bb43aae3481",
+      "title": "消息队列使用场景有哪些？",
+      "level": "must",
+      "reason": "需能判断哪些操作可异步、哪些必须保住约束，把MQ价值落到场景。"
+    },
+    {
+      "id": "xl-mq-7a2e8b04eacf2ef2",
+      "title": "消息重复消费怎么解决？",
+      "level": "must",
+      "reason": "确认丢失和消费重投不可避免，事务去重决定业务是否重复生效。"
+    },
+    {
+      "id": "xl-mq-5cd27ed4171c6aea",
+      "title": "消息丢失怎么解决的？",
+      "level": "must",
+      "reason": "生产确认、存储副本和消费后确认构成可靠投递的完整主干。"
+    },
+    {
+      "id": "xl-mq-6b7769abb02c542a",
+      "title": "使用消息队列还应该注意哪些问题？",
+      "level": "important",
+      "reason": "格式兼容、业务时效和可追踪性帮助完整落地，宜在可靠性主线后补齐。"
+    },
+    {
+      "id": "xl-mq-26684e58af93c702",
+      "title": "消息队列的可靠性、顺序性怎么保证？",
+      "level": "must",
+      "reason": "业务键有序、串行处理与失败顺序需端到端配合，是消息正确性的主干。"
+    },
+    {
+      "id": "xl-mq-32f99442aac40256",
+      "title": "如何保证幂等写？",
+      "level": "must",
+      "reason": "唯一约束、状态更新和原子去重是避免重复订单与扣款的基础能力。"
+    },
+    {
+      "id": "xl-mq-f9a7a0124fff1c9d",
+      "title": "如何处理消息队列的消息积压问题？",
+      "level": "important",
+      "reason": "先找生产消费瓶颈再扩容，需考虑分区限制、下游容量和保留时间。"
+    },
+    {
+      "id": "xl-mq-acee04600909311b",
+      "title": "如何保证数据一致性，事务消息如何实现？",
+      "level": "important",
+      "reason": "半消息、持久化回查与下游补偿解释事务消息边界，属于一致性的深入。"
+    },
+    {
+      "id": "xl-mq-eae761d8751f7d54",
+      "title": "本地消息表怎么保证数据库和 MQ 的一致性？",
+      "level": "must",
+      "reason": "本地事务记录发送意图并重试投递，是数据库与MQ协作的主干方案。"
+    },
+    {
+      "id": "xl-mq-5f3fc81959ae2395",
+      "title": "最多一次、至少一次、恰好一次有什么区别？",
+      "level": "must",
+      "reason": "投递次数与业务生效范围不同，需明确至少一次加幂等能保证什么。"
+    },
+    {
+      "id": "xl-mq-80c0011b0a1b5f3a",
+      "title": "消费失败怎么重试，死信消息怎么处理？",
+      "level": "must",
+      "reason": "有限退避、可靠转存和死信收尾是使用MQ处理失败的基础流程。"
+    },
+    {
+      "id": "xl-mq-47742da9b3dc13fc",
+      "title": "怎么判断消息队列是否健康，需要监控哪些指标？",
+      "level": "important",
+      "reason": "积压年龄、失败率和副本状态连接技术指标与业务时限，适合运行保障深入。"
+    },
+    {
+      "id": "xl-mq-0a5ac0b1550d3760",
+      "title": "消息队列是参考哪种设计模式？",
+      "level": "optional",
+      "reason": "观察者与发布订阅的类比有助于背景理解，但不决定可靠收发流程。"
+    },
+    {
+      "id": "xl-mq-561925c301546c23",
+      "title": "让你写一个消息队列，该如何进行架构设计？",
+      "level": "optional",
+      "reason": "从协议到存储扩容的完整中间件设计偏专门岗位，可在使用主干后学习。"
+    },
+    {
+      "id": "xl-mq-bfba9788723bed15",
+      "title": "消息队列为什么选择RocketMQ的？",
+      "level": "important",
+      "reason": "事务、延迟和重试能力应匹配实际需求，能说明选择而非背产品口号。"
+    },
+    {
+      "id": "xl-mq-253f0d2df39b9422",
+      "title": "RocketMQ和Kafka的区别是什么？如何做技术选型？",
+      "level": "important",
+      "reason": "分区日志与业务消息能力的取舍适合选型深入，无需假设固定吞吐排名。"
+    },
+    {
+      "id": "xl-mq-5bccd1010c5c09bb",
+      "title": "RocketMQ 延迟消息的底层原理是什么？",
+      "level": "optional",
+      "reason": "延迟等级与时间轮存储偏版本内部实现，先掌握定时触发及业务状态检查。"
+    },
+    {
+      "id": "xl-mq-0ce8085703934fff",
+      "title": "用延迟消息关闭订单，怎么避免把已支付订单关掉？",
+      "level": "must",
+      "reason": "延迟事件只触发检查，关单与支付必须靠原子状态更新守住并发正确性。"
+    },
+    {
+      "id": "xl-mq-20b248e74e1e822e",
+      "title": "RocketMQ 怎么处理分布式事务？",
+      "level": "important",
+      "reason": "本地事务与可投递状态协调不等于全局事务，需讲清回查和消费补偿。"
+    },
+    {
+      "id": "xl-mq-982ec1e67edb9c07",
+      "title": "RocketMQ消息顺序怎么保证？",
+      "level": "important",
+      "reason": "队列或消息组映射与失败不越序，是通用顺序原则在具体组件的落地。"
+    },
+    {
+      "id": "xl-mq-77c40b8e8b85c7b9",
+      "title": "RocketMQ怎么保证消息不被重复消费？",
+      "level": "must",
+      "reason": "RocketMQ同样会重投，稳定业务键和本地事务幂等仍是核心保障。"
+    },
+    {
+      "id": "xl-mq-941b82691d5f8a9a",
+      "title": "RocketMQ消息积压了，怎么办？",
+      "level": "important",
+      "reason": "队列分配模式和下游瓶颈决定扩容效果，旧积压不会自动重分布。"
+    },
+    {
+      "id": "xl-mq-29336421411bd2a9",
+      "title": "RocketMQ 的 CommitLog、ConsumeQueue 和 IndexFile 有什么作用？",
+      "level": "optional",
+      "reason": "正文、消费目录和查询索引的文件组织偏存储实现，可在可靠收发后深入。"
+    },
+    {
+      "id": "xl-mq-d14c7510813e2d5b",
+      "title": "RocketMQ 的 NameServer 是干什么的，挂了会怎样？",
+      "level": "important",
+      "reason": "路由缓存和自动切主职责不同，影响组件故障时已有客户端的行为。"
+    },
+    {
+      "id": "xl-mq-07dca741aa5e27dd",
+      "title": "RocketMQ 的集群消费和广播消费有什么区别？",
+      "level": "important",
+      "reason": "组内分担与逐实例广播影响业务重复执行，需按用途选择消费模式。"
+    },
+    {
+      "id": "xl-mq-0f1bd46644ba39f5",
+      "title": "对Kafka有什么了解吗？",
+      "level": "important",
+      "reason": "分区日志、副本和消费者组构成Kafka主线，宜在通用MQ基础之后掌握。"
+    },
+    {
+      "id": "xl-mq-2e90fd13aada0d3e",
+      "title": "Kafka 为什么这么快？",
+      "level": "important",
+      "reason": "追加写、页缓存和批量解释高吞吐，也需知道延迟与可靠性的取舍。"
+    },
+    {
+      "id": "xl-mq-bbf4929c99b11fc5",
+      "title": "Kafka 的模型介绍一下，Kafka 是推送还是拉取？",
+      "level": "important",
+      "reason": "拉取节奏、独立组进度和分区分配是Kafka使用的核心模型。"
+    },
+    {
+      "id": "xl-mq-80cc6335c3accab9",
+      "title": "Kafka 如何保证顺序读取消息？",
+      "level": "important",
+      "reason": "分区内日志有序不等于业务完成有序，需考虑重试、线程池和扩分区。"
+    },
+    {
+      "id": "xl-mq-ac725258ccb4ff1d",
+      "title": "Kafka 消息积压怎么办？",
+      "level": "important",
+      "reason": "Lag、热点分区和下游能力决定处理方法，扩分区不会迁移旧消息。"
+    },
+    {
+      "id": "xl-mq-de20914804576803",
+      "title": "Kafka为什么一个分区只能由消费者组的一个消费者消费？这样设计的意义是什么？",
+      "level": "important",
+      "reason": "独占分区简化进度归属与顺序管理，是消费模型的典型深入追问。"
+    },
+    {
+      "id": "xl-mq-014a8271fd643ec7",
+      "title": "如果有一个消费主题topic，有一个消费组group，topic有10个分区，消费线程数和分区数的关系是怎么样的？",
+      "level": "important",
+      "reason": "实例分配与业务线程数不同，直接影响并行度和扩容效果判断。"
+    },
+    {
+      "id": "xl-mq-565a7047e264e4e5",
+      "title": "Kafka 的 offset 应该什么时候提交？自动提交有什么问题？",
+      "level": "important",
+      "reason": "业务完成后连续提交进度避免跳过失败消息，是Kafka消费正确性的关键。"
+    },
+    {
+      "id": "xl-mq-a77c65663c292c72",
+      "title": "Kafka 的 ISR 是什么，acks=all 就一定不丢消息吗？",
+      "level": "important",
+      "reason": "ISR与最小同步副本约束决定确认可靠性，不能把acks=all当成绝不丢失。"
+    },
+    {
+      "id": "xl-mq-52fae0c2830da176",
+      "title": "Kafka 的 Rebalance 是什么，会带来什么问题？",
+      "level": "important",
+      "reason": "任务交接、消费停顿和重复处理是扩缩容的实际影响，需理解恢复边界。"
+    },
+    {
+      "id": "xl-mq-0964c715211e91d8",
+      "title": "Kafka 的幂等生产者和事务，能保证业务恰好执行一次吗？",
+      "level": "important",
+      "reason": "Kafka内部事务不覆盖MySQL和支付副作用，能避免误用恰好一次语义。"
+    },
+    {
+      "id": "xl-mq-7efa21330cf3b715",
+      "title": "消息中间件如何做到高可用？",
+      "level": "important",
+      "reason": "副本、接管与客户端路由恢复需共同设计，集群节点数量不等于高可用。"
+    },
+    {
+      "id": "xl-mq-b31acf126eb7743c",
+      "title": "Kafka 和 RocketMQ 消息确认机制有什么不同？",
+      "level": "important",
+      "reason": "分区进度与消费结果接口不同，是两种组件确认及重试语义的深入比较。"
+    },
+    {
+      "id": "xl-mq-b6a3303f26c115e2",
+      "title": "Kafka 和 RocketMQ 的 Broker 架构有什么区别？",
+      "level": "optional",
+      "reason": "公共日志与分区日志、控制器及副本组的架构比较偏中间件实现延伸。"
+    },
+    {
+      "id": "xl-mq-8539aca7226f9666",
+      "title": "RabbitMQ 和 AMQP 是什么关系？",
+      "level": "optional",
+      "reason": "AMQP版本与产品协议支持属于背景知识，先掌握交换机到队列的路径。"
+    },
+    {
+      "id": "xl-mq-1362cf35065f9414",
+      "title": "RabbitMQ 核心组件有哪些？",
+      "level": "important",
+      "reason": "交换机、绑定、队列和信道构成RabbitMQ主线，需能串起消息路径。"
+    },
+    {
+      "id": "xl-mq-636bf1d8f1e35a51",
+      "title": "RabbitMQ 有哪几种交换机类型？",
+      "level": "important",
+      "reason": "精确、广播和主题路由的差别决定消息投递范围，属于组件使用重点。"
+    },
+    {
+      "id": "xl-mq-60e8cbc0e9fc54de",
+      "title": "RabbitMQ 的特性你知道哪些？",
+      "level": "important",
+      "reason": "路由、持久化与确认需组合理解，特性罗列应服务于具体使用方案。"
+    },
+    {
+      "id": "xl-mq-27b8df1c7e06fca2",
+      "title": "RabbitMQ 的底层架构是什么？",
+      "level": "important",
+      "reason": "路由模型与队列存储复制分工不同，避免把普通集群等同消息多副本。"
+    },
+    {
+      "id": "xl-mq-3b21d0015ab6b9cd",
+      "title": "RabbitMQ 的可靠性保障怎么做？",
+      "level": "important",
+      "reason": "发送确认、无法路由处理和业务后ACK，是通用可靠性在RabbitMQ的落地。"
+    },
+    {
+      "id": "xl-mq-0bdff5e03e56c80d",
+      "title": "讲一下 RabbitMQ 的延迟队列和死信机制",
+      "level": "important",
+      "reason": "TTL、死信转发与业务状态检查构成延迟处理方案，需理解队头阻塞边界。"
+    },
+    {
+      "id": "xl-mq-7e0a07c92784b296",
+      "title": "RabbitMQ 的 Confirm、Return 和消费者 ACK 有什么区别？",
+      "level": "important",
+      "reason": "发布确认、路由失败和处理确认对应不同环节，是可靠投递的关键深入。"
+    },
+    {
+      "id": "xl-mq-f70eb420df8eb44f",
+      "title": "RabbitMQ 的 prefetch 是什么，为什么不是越大越好？",
+      "level": "important",
+      "reason": "未确认额度影响公平性、内存和吞吐，应结合下游容量而非盲目调大。"
+    },
+    {
+      "id": "xl-mq-e3ba114bd050c6df",
+      "title": "RabbitMQ 的集群和仲裁队列有什么区别？",
+      "level": "important",
+      "reason": "集群元数据共享与队列副本不同，是RabbitMQ高可用选型的关键边界。"
+    }
+  ]
+}

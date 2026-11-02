@@ -1,0 +1,510 @@
+{
+  "topicId": "spring",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-spring-6b28f84a6ea8cd34",
+      "title": "说一下你对 Spring 的理解",
+      "level": "must",
+      "reason": "先建立容器、切面和事务的整体认识，才能解释项目为何采用 Spring。"
+    },
+    {
+      "id": "xl-spring-6c96def35616f99c",
+      "title": "spring的核心思想说说你的理解？",
+      "level": "must",
+      "reason": "IoC、DI 与 AOP 是理解组件协作和框架职责的主干思想。"
+    },
+    {
+      "id": "xl-spring-0d8b1b06da0bed83",
+      "title": "Spring IoC和AOP 介绍一下",
+      "level": "must",
+      "reason": "对象组装与横切增强贯穿业务开发，需要能区分职责并举例说明。"
+    },
+    {
+      "id": "xl-spring-50813c1ce47673b1",
+      "title": "Spring的aop介绍一下",
+      "level": "must",
+      "reason": "切面、切点、通知及代理边界是正确理解和使用 AOP 的基础。"
+    },
+    {
+      "id": "xl-spring-bcc343c74e911df7",
+      "title": "IOC和AOP是通过什么机制来实现的?",
+      "level": "must",
+      "reason": "容器创建对象和动态代理增强是后续生命周期、事务问题的前提。"
+    },
+    {
+      "id": "xl-spring-6d4acaca43367b97",
+      "title": "怎么理解SpringIoc？",
+      "level": "must",
+      "reason": "理解对象创建和依赖组装控制权的转移，才能说明容器的价值。"
+    },
+    {
+      "id": "xl-spring-a7b49e6e7dce7e77",
+      "title": "依赖倒置，依赖注入，控制反转分别是什么？",
+      "level": "important",
+      "reason": "区分设计原则、设计思想和实现方式，可深化对解耦的理解。"
+    },
+    {
+      "id": "xl-spring-f81ff256662fa9da",
+      "title": "依赖注入了解吗？怎么实现依赖注入的？",
+      "level": "must",
+      "reason": "构造器、Setter 和字段注入直接决定组件如何正确组装。"
+    },
+    {
+      "id": "xl-spring-a9219a8ac7735c67",
+      "title": "为什么更推荐构造器注入？",
+      "level": "must",
+      "reason": "必需依赖的显式声明、可测试性和初始化完整性影响日常代码质量。"
+    },
+    {
+      "id": "xl-spring-b2ce1ab5eff84fce",
+      "title": "@Autowired 和 @Resource 有什么区别？",
+      "level": "important",
+      "reason": "多实现注入时的匹配规则关系到候选冲突和依赖选择，应重点掌握。"
+    },
+    {
+      "id": "xl-spring-8af538d7bb92cbca",
+      "title": "如果让你设计一个SpringIoc，你觉得会从哪些方面考虑这个设计？",
+      "level": "important",
+      "reason": "用定义、创建、依赖解析串起容器设计，适合作为 IoC 原理的深入追问。"
+    },
+    {
+      "id": "xl-spring-6150d99906c49134",
+      "title": "SpringAOP主要想解决什么问题",
+      "level": "must",
+      "reason": "横切逻辑重复是 AOP 的出发点，需要能结合日志或事务说明。"
+    },
+    {
+      "id": "xl-spring-6197394b0b36a55a",
+      "title": "AOP在spring中的应用，你知道哪些？",
+      "level": "must",
+      "reason": "能把事务、日志等需求映射到切面，才算掌握 AOP 的基本用途。"
+    },
+    {
+      "id": "xl-spring-366d66433d87c182",
+      "title": "谈谈你对 Spring AOP 的了解程度？",
+      "level": "must",
+      "reason": "代理调用链与内部调用边界关系到增强能否生效，应完整解释。"
+    },
+    {
+      "id": "xl-spring-55e2648171f5f6c2",
+      "title": "SpringAOP的原理了解吗",
+      "level": "must",
+      "reason": "代理生成、通知链执行和方法限制是理解事务等增强的核心机制。"
+    },
+    {
+      "id": "xl-spring-62b8256ea984518f",
+      "title": "动态代理是什么？",
+      "level": "must",
+      "reason": "运行时代理及接口代理、子类代理的差别，是理解 Spring 增强的基础。"
+    },
+    {
+      "id": "xl-spring-c65a10e474bed74c",
+      "title": "动态代理和静态代理的区别",
+      "level": "important",
+      "reason": "比较代理生成时机和维护成本，有助于解释框架为何采用动态代理。"
+    },
+    {
+      "id": "xl-spring-067014d7d43650c6",
+      "title": "能使用静态代理的方式实现AOP吗？",
+      "level": "optional",
+      "reason": "静态代理能否实现横切增强属于方案边界辨析，可在掌握动态代理后补充。"
+    },
+    {
+      "id": "xl-spring-3025525b428a032f",
+      "title": "AOP实现有哪些注解？",
+      "level": "important",
+      "reason": "通知执行时机决定日志、清理及异常增强的行为，应能正确选用。"
+    },
+    {
+      "id": "xl-spring-28b5c9ed202824af",
+      "title": "什么是反射？有哪些使用场景？",
+      "level": "must",
+      "reason": "运行时访问类型与调用方法支撑容器和代理，需理解用途及基本能力。"
+    },
+    {
+      "id": "xl-spring-ee0786c1a5b1c2b0",
+      "title": "spring是如何解决循环依赖的？",
+      "level": "important",
+      "reason": "单例早期引用及构造器循环限制，是生命周期与代理协作的典型深入问题。"
+    },
+    {
+      "id": "xl-spring-77680587801cf641",
+      "title": "Spring为什么用3级缓存解决循环依赖问题？用2级缓存不行吗？",
+      "level": "important",
+      "reason": "三级缓存的价值在按需生成并复用一致的早期代理，适合第二轮深入理解。"
+    },
+    {
+      "id": "xl-spring-bcacaf3171ef2f09",
+      "title": "spring三级缓存的数据结构是什么？",
+      "level": "optional",
+      "reason": "具体缓存字段与泛型类型属于源码记忆，优先理解早期引用的职责分工。"
+    },
+    {
+      "id": "xl-spring-f092e894c17133b0",
+      "title": "spring框架中都用到了哪些设计模式",
+      "level": "important",
+      "reason": "结合工厂、代理和适配器的具体职责，可检验对框架设计的理解。"
+    },
+    {
+      "id": "xl-spring-19098af0c6011851",
+      "title": "spring 常用注解有什么？",
+      "level": "must",
+      "reason": "组件注册、配置声明和依赖注入注解是编写 Spring 应用的基本工具。"
+    },
+    {
+      "id": "xl-spring-85de96c8468ccf0f",
+      "title": "Spring的事务什么情况下会失效？",
+      "level": "must",
+      "reason": "代理绕过、回滚规则和跨线程边界直接关系业务数据是否正确提交。"
+    },
+    {
+      "id": "xl-spring-c55043ee6273a1ed",
+      "title": "Spring的事务，使用this调用是否生效？",
+      "level": "must",
+      "reason": "内部调用不会应用被调方法事务配置，是事务边界判断的关键。"
+    },
+    {
+      "id": "xl-spring-6cf00a2fd10d3c20",
+      "title": "Spring声明式事务的实现原理是什么？",
+      "level": "must",
+      "reason": "代理、事务拦截器、事务管理器与连接绑定组成声明式事务主流程。"
+    },
+    {
+      "id": "xl-spring-4577871bf03c27be",
+      "title": "Spring事务的传播行为有哪些？",
+      "level": "must",
+      "reason": "事务方法嵌套调用的提交和回滚语义决定业务操作能否保持一致。"
+    },
+    {
+      "id": "xl-spring-dfc106364c565c50",
+      "title": "REQUIRES_NEW 和 NESTED 有什么区别？",
+      "level": "important",
+      "reason": "独立物理事务与保存点的区别影响局部回滚和连接资源使用。"
+    },
+    {
+      "id": "xl-spring-e2def10d59477d6a",
+      "title": "为什么捕获了异常，事务还是回滚了？",
+      "level": "important",
+      "reason": "rollback-only 能解释捕获异常后仍回滚的边界，排查嵌套事务时很重要。"
+    },
+    {
+      "id": "xl-spring-24ab0632bf79ddd1",
+      "title": "@Transactional里的隔离级别和readOnly有什么作用？",
+      "level": "important",
+      "reason": "隔离配置生效时机及只读提示的边界，能避免事务配置产生错误预期。"
+    },
+    {
+      "id": "xl-spring-bc44119982080c91",
+      "title": "Bean的生命周期说一下？",
+      "level": "must",
+      "reason": "实例化、依赖填充、初始化和销毁是理解容器工作的基础流程。"
+    },
+    {
+      "id": "xl-spring-1c888e9205c1d1a0",
+      "title": "Bean是否单例？",
+      "level": "must",
+      "reason": "单例的容器范围及实例复用语义，是判断对象状态与并发行为的前提。"
+    },
+    {
+      "id": "xl-spring-e04213f58dbd1f58",
+      "title": "Bean的单例和非单例，生命周期是否一样",
+      "level": "important",
+      "reason": "prototype 的销毁不归容器管理，关系到资源清理和作用域使用边界。"
+    },
+    {
+      "id": "xl-spring-49af9d49a19f454b",
+      "title": "Spring bean的作用域有哪些？",
+      "level": "must",
+      "reason": "单例、原型及 Web 作用域决定对象共享范围，需要能按场景选择。"
+    },
+    {
+      "id": "xl-spring-7e5b53ba1e15fe24",
+      "title": "Spring单例Bean是线程安全的吗？",
+      "level": "must",
+      "reason": "共享可变状态不会自动受保护，直接关系并发请求的数据正确性。"
+    },
+    {
+      "id": "xl-spring-7a6a7e45d0fab73b",
+      "title": "单例Bean里注入prototype Bean，每次使用都会创建新对象吗？",
+      "level": "important",
+      "reason": "注入时机与获取时机不同，解释了原型依赖为何可能被单例持续复用。"
+    },
+    {
+      "id": "xl-spring-177f3998ca1441b7",
+      "title": "Spring容器里存的是什么？",
+      "level": "important",
+      "reason": "区分定义元数据与实例缓存，可深化对容器创建流程的认识。"
+    },
+    {
+      "id": "xl-spring-36206b976372618b",
+      "title": "BeanFactory 和 ApplicationContext 有什么区别？",
+      "level": "important",
+      "reason": "基础工厂与应用上下文的能力及创建时机，是容器体系的典型追问。"
+    },
+    {
+      "id": "xl-spring-a33cbde75810dd5a",
+      "title": "BeanFactory 和 FactoryBean 有什么区别？",
+      "level": "important",
+      "reason": "FactoryBean 的产品与工厂本身不同，有助于理解 Mapper 等代理的集成。"
+    },
+    {
+      "id": "xl-spring-a3a59a98e5a9c72e",
+      "title": "在Spring中，在bean加载/销毁前后，如果想实现某些逻辑，可以怎么做",
+      "level": "important",
+      "reason": "初始化和销毁回调用于资源准备与释放，应在生命周期主线后掌握用法。"
+    },
+    {
+      "id": "xl-spring-3818882853532cbc",
+      "title": "BeanFactoryPostProcessor 和 BeanPostProcessor 有什么区别？",
+      "level": "important",
+      "reason": "定义处理与实例处理的对象和时机不同，是理解容器扩展的关键。"
+    },
+    {
+      "id": "xl-spring-3cc6fdd53a82401e",
+      "title": "Spring给我们提供了很多扩展点，这些有了解吗？",
+      "level": "important",
+      "reason": "扩展点帮助定位配置、代理和请求处理的介入位置，适合主流程后的巩固。"
+    },
+    {
+      "id": "xl-spring-7fb6ba5a3d0916d8",
+      "title": "MVC分层介绍一下",
+      "level": "must",
+      "reason": "模型、视图、控制器的职责分离是理解 Web 请求处理的基础。"
+    },
+    {
+      "id": "xl-spring-bf50223ad7fda36d",
+      "title": "了解SpringMVC的处理流程吗？",
+      "level": "must",
+      "reason": "从入口分派、方法调用到返回值处理，是解释接口运行的核心流程。"
+    },
+    {
+      "id": "xl-spring-df1923a5e3911d8e",
+      "title": "@Controller 和 @RestController 有什么区别？",
+      "level": "must",
+      "reason": "响应体与视图名的处理差别直接影响接口返回结果，属于基本用法。"
+    },
+    {
+      "id": "xl-spring-6ac13677b1fac240",
+      "title": "@RequestParam、@PathVariable 和 @RequestBody 有什么区别？",
+      "level": "must",
+      "reason": "参数来源和消息转换规则决定接口能否正确接收路径、查询及 JSON 数据。"
+    },
+    {
+      "id": "xl-spring-5261e366613ba4f3",
+      "title": "SpringMVC怎么统一处理异常？",
+      "level": "must",
+      "reason": "统一异常响应是接口开发的基本能力，还需明确 Filter 和异步异常边界。"
+    },
+    {
+      "id": "xl-spring-9e11e2a7dd8a1056",
+      "title": "Handlermapping 和 handleradapter有了解吗？",
+      "level": "important",
+      "reason": "查找处理器与适配调用的分工，是 MVC 主流程的典型深入追问。"
+    },
+    {
+      "id": "xl-spring-1c80ee36a199629c",
+      "title": "为什么使用springboot",
+      "level": "must",
+      "reason": "自动配置、起步依赖和内嵌容器解释了 Boot 对业务开发的基本价值。"
+    },
+    {
+      "id": "xl-spring-419d94f70e50efee",
+      "title": "SpringBoot比Spring好在哪里",
+      "level": "must",
+      "reason": "应理解 Boot 在 Spring 之上简化配置和部署，才能说明两者的关系。"
+    },
+    {
+      "id": "xl-spring-487f3cac5de4f643",
+      "title": "SpringBoot用到哪些设计模式？",
+      "level": "important",
+      "reason": "启动、服务器工厂和事件的具体模式，适合在启动主线之后结合实例理解。"
+    },
+    {
+      "id": "xl-spring-8e538f224fd78141",
+      "title": "怎么理解SpringBoot中的约定大于配置",
+      "level": "must",
+      "reason": "默认行为与按需覆盖是理解自动配置、组件扫描和项目配置的基础。"
+    },
+    {
+      "id": "xl-spring-0820121d58f36a9d",
+      "title": "SpringBoot的项目结构是怎么样的？",
+      "level": "important",
+      "reason": "掌握接口、业务和数据访问的职责有助于读项目，具体分层无需机械照搬。"
+    },
+    {
+      "id": "xl-spring-dc155633e2e39313",
+      "title": "SpringBoot自动装配原理是什么？",
+      "level": "must",
+      "reason": "候选配置发现、条件判断和 Bean 注册是理解开箱即用的核心链路。"
+    },
+    {
+      "id": "xl-spring-aeb018a7d5d8be45",
+      "title": "说几个启动器（starter)？",
+      "level": "important",
+      "reason": "识别 starter 的依赖聚合作用与常用组合，有助于正确集成基础组件。"
+    },
+    {
+      "id": "xl-spring-d9c97308e4db3795",
+      "title": "写过SpringBoot starter吗?",
+      "level": "important",
+      "reason": "封装配置属性和条件化 Bean 是自动配置的典型实践，可用于二轮巩固。"
+    },
+    {
+      "id": "xl-spring-f943d0367eee4184",
+      "title": "SpringBoot启动流程大致是什么？",
+      "level": "important",
+      "reason": "环境准备、容器刷新与启动回调的顺序，帮助理解启动失败所在阶段。"
+    },
+    {
+      "id": "xl-spring-52eef6477c9839ba",
+      "title": "自动配置没有生效，怎么排查？",
+      "level": "important",
+      "reason": "用条件评估报告定位依赖、排除和退让问题，是自动配置原理的实际应用。"
+    },
+    {
+      "id": "xl-spring-0f007fb74abcc52d",
+      "title": "@Value 和 @ConfigurationProperties 有什么区别？",
+      "level": "must",
+      "reason": "零散值与结构化配置的绑定方式，直接影响应用配置的组织和校验。"
+    },
+    {
+      "id": "xl-spring-445b3125b95c1f37",
+      "title": "SpringBoot配置文件的优先级是怎样的？",
+      "level": "important",
+      "reason": "多来源覆盖和 Profile 规则关系到部署配置排查，应掌握常见优先关系。"
+    },
+    {
+      "id": "xl-spring-dfd161cde078e92b",
+      "title": "SpringBoot里面有哪些重要的注解？还有一个配置相关的注解是哪个？",
+      "level": "must",
+      "reason": "启动、组件扫描和配置绑定注解是搭建与阅读 Boot 应用的基础。"
+    },
+    {
+      "id": "xl-spring-bb29780a4c87cb9b",
+      "title": "springboot怎么开启事务？",
+      "level": "must",
+      "reason": "事务管理器、受管 Bean 和代理调用是开启业务事务的实际前提。"
+    },
+    {
+      "id": "xl-spring-502cf425899e5a2a",
+      "title": "Springboot怎么做到导入就可以直接使用的？",
+      "level": "must",
+      "reason": "起步依赖、自动配置和条件注解共同解释导入依赖后为何能够使用组件。"
+    },
+    {
+      "id": "xl-spring-2be417eb1f50391b",
+      "title": "SpringBoot 过滤器和拦截器说一下？",
+      "level": "must",
+      "reason": "Servlet 过滤与 MVC 拦截处于不同处理层次，影响请求控制和异常边界。"
+    },
+    {
+      "id": "xl-spring-f0e480ae942ab1b9",
+      "title": "与传统的JDBC相比，MyBatis的优点？",
+      "level": "must",
+      "reason": "参数绑定、结果映射及资源管理解释了 MyBatis 在数据访问中的基本职责。"
+    },
+    {
+      "id": "xl-spring-53ae122eb00b9bd8",
+      "title": "MyBatis觉得在哪方面做的比较好？",
+      "level": "must",
+      "reason": "SQL 可控、动态 SQL 与映射能力是理解和使用 MyBatis 的基础价值。"
+    },
+    {
+      "id": "xl-spring-cbbb318810cd2d9b",
+      "title": "还记得JDBC连接数据库的步骤吗？",
+      "level": "must",
+      "reason": "连接、预编译参数、结果处理与资源释放是数据库访问的基础流程。"
+    },
+    {
+      "id": "xl-spring-3197093a6eed3788",
+      "title": "如果项目中要用到原生的mybatis去查询，该怎样写？",
+      "level": "must",
+      "reason": "Mapper 注册、SQL 映射和会话管理是完成一次正确查询的基本能力。"
+    },
+    {
+      "id": "xl-spring-0d14ac47cd09d69a",
+      "title": "Mybatis里的 # 和 $ 的区别？",
+      "level": "must",
+      "reason": "参数绑定与文本拼接的差别直接决定 SQL 注入风险和动态 SQL 正确性。"
+    },
+    {
+      "id": "xl-spring-ce7b922a2ba7e2f2",
+      "title": "MyBatis的执行流程是什么？",
+      "level": "must",
+      "reason": "Mapper 代理到执行器、JDBC 和结果映射的链路是 MyBatis 的核心流程。"
+    },
+    {
+      "id": "xl-spring-711c39138646545e",
+      "title": "MyBatis的一级缓存和二级缓存有什么区别？",
+      "level": "important",
+      "reason": "缓存作用域、失效时机与跨 Mapper 一致性边界影响查询结果可靠性。"
+    },
+    {
+      "id": "xl-spring-bee89a3e61593fa4",
+      "title": "resultType 和 resultMap 有什么区别？",
+      "level": "must",
+      "reason": "自动映射与显式关联映射是读取数据库结果的基本能力，需理解适用场景。"
+    },
+    {
+      "id": "xl-spring-e088c27428e469f8",
+      "title": "MybatisPlus和Mybatis的区别？",
+      "level": "important",
+      "reason": "增强库提供的 CRUD 和插件能力属于工具选型，掌握与 MyBatis 的关系即可。"
+    },
+    {
+      "id": "xl-spring-dd9ef9805847f03e",
+      "title": "MyBatis运用了哪些常见的设计模式？",
+      "level": "important",
+      "reason": "代理、建造者与缓存装饰器可帮助深入理解执行和扩展机制。"
+    },
+    {
+      "id": "xl-spring-f4986d71ea3ca781",
+      "title": "了解SpringCloud吗，说一下他和SpringBoot的区别",
+      "level": "important",
+      "reason": "区分单应用构建与分布式治理能力，是进入微服务知识体系的前提。"
+    },
+    {
+      "id": "xl-spring-71201c3c9a3066b4",
+      "title": "用过哪些微服务组件？",
+      "level": "important",
+      "reason": "注册发现、配置、通信与保护组件的职责，是理解微服务协作的主干知识。"
+    },
+    {
+      "id": "xl-spring-edc3134e94b86dcf",
+      "title": "负载均衡有哪些算法？",
+      "level": "important",
+      "reason": "轮询、随机、权重与哈希的取舍决定请求分配方式，适合结合场景掌握。"
+    },
+    {
+      "id": "xl-spring-570ddad30c66dd98",
+      "title": "如何实现一直均衡给一个用户？",
+      "level": "important",
+      "reason": "粘性路由及节点变化边界，有助于理解会话状态与无状态服务的取舍。"
+    },
+    {
+      "id": "xl-spring-849e70f9b972ec8f",
+      "title": "介绍一下服务熔断",
+      "level": "important",
+      "reason": "失败统计与熔断状态转换用于阻止故障扩散，是服务治理的核心概念。"
+    },
+    {
+      "id": "xl-spring-02ce5b40aaeb9264",
+      "title": "介绍一下服务降级",
+      "level": "important",
+      "reason": "资源紧张时优先保留核心业务，需要理解降级结果与业务正确性的边界。"
+    },
+    {
+      "id": "xl-spring-b9b85c70feaad7e3",
+      "title": "限流、熔断和降级有什么区别？",
+      "level": "important",
+      "reason": "区分入口流量控制、故障隔离和简化响应，才能组合合适的服务保护措施。"
+    },
+    {
+      "id": "xl-spring-660322327dd054e0",
+      "title": "微服务调用失败后，能不能直接重试？",
+      "level": "must",
+      "reason": "超时不代表下游未执行，重试必须结合幂等和次数预算以避免重复副作用。"
+    }
+  ]
+}

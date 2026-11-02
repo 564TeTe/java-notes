@@ -1,0 +1,420 @@
+{
+  "topicId": "collections",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-collections-a51bbf623df1ba61",
+      "title": "数组与集合区别，用过哪些？",
+      "level": "must",
+      "reason": "长度、元素类型和访问方式决定容器选择，是集合学习的起点。"
+    },
+    {
+      "id": "xl-collections-79e4d54caf4bd606",
+      "title": "说说Java中的集合？",
+      "level": "must",
+      "reason": "List、Set、Map 的结构与语义构成后端数据组织的基础。"
+    },
+    {
+      "id": "xl-collections-7144e6803404de4d",
+      "title": "Java中的线程安全的集合是什么？",
+      "level": "must",
+      "reason": "共享数据必须选择合适的并发容器，并区分单次操作与整体逻辑的安全性。"
+    },
+    {
+      "id": "xl-collections-daadc70a64d91a95",
+      "title": "Collections和Collection的区别",
+      "level": "important",
+      "reason": "集合接口与工具类容易混淆，适合在集合层次和常用 API 后澄清。"
+    },
+    {
+      "id": "xl-collections-60f7203a87667019",
+      "title": "集合遍历的方法有哪些？",
+      "level": "must",
+      "reason": "遍历方式影响删除合法性与复杂度，必须能避免链表按下标遍历等误用。"
+    },
+    {
+      "id": "xl-collections-b36ca5dd1aed214d",
+      "title": "fail-fast 是什么？线程安全的集合遍历就一定能看到最新数据吗？",
+      "level": "must",
+      "reason": "快速失败、快照和弱一致性决定遍历的正确性，不能用不抛异常代替同步。"
+    },
+    {
+      "id": "xl-collections-faa5a91e6ca2b4b8",
+      "title": "不可修改集合和不可变集合有什么区别？",
+      "level": "important",
+      "reason": "只读视图仍可能变化且不保护元素，需要在防御性复制和接口返回时辨别。"
+    },
+    {
+      "id": "xl-collections-eec68ea81201a2ca",
+      "title": "讲一下java里面list的几种实现，几种实现有什么不同？",
+      "level": "must",
+      "reason": "数组与链表的访问、更新和内存差异，是选择列表实现的基本依据。"
+    },
+    {
+      "id": "xl-collections-07ca2783f710d7d8",
+      "title": "list可以一边遍历一边修改元素吗？",
+      "level": "must",
+      "reason": "遍历中修改是日常正确性问题，必须区分结构修改与迭代器提供的操作。"
+    },
+    {
+      "id": "xl-collections-eea1404e1207312f",
+      "title": "list如何快速删除某个指定下标的元素？",
+      "level": "important",
+      "reason": "按下标删除仍有定位或搬移成本，需据具体实现判断复杂度。"
+    },
+    {
+      "id": "xl-collections-a6bfc3e031cbeff1",
+      "title": "Arraylist和LinkedList的区别，哪个集合是线程安全的？",
+      "level": "must",
+      "reason": "两种列表都非线程安全，选择时需同时考虑定位成本与数据结构。"
+    },
+    {
+      "id": "xl-collections-c8c327d2bf441052",
+      "title": "arraylist和vector 区别是什么？",
+      "level": "optional",
+      "reason": "Vector 属于旧式容器，掌握同步方法的局限后再了解其扩容差异。"
+    },
+    {
+      "id": "xl-collections-aa6cda7750119caf",
+      "title": "ArrayList线程安全吗？把ArrayList变成线程安全有哪些方法？",
+      "level": "must",
+      "reason": "共享 ArrayList 的访问必须统一协调，包装方法与替代实现都要理解适用边界。"
+    },
+    {
+      "id": "xl-collections-fc06c524fa93857c",
+      "title": "为什么ArrayList不是线程安全的，具体来说是哪里不安全？",
+      "level": "important",
+      "reason": "并发覆盖、越界和扩容丢失是复合步骤竞争的具体表现，适合用于深化安全性。"
+    },
+    {
+      "id": "xl-collections-3002791e890df36b",
+      "title": "ArrayList 和 LinkedList 的应用场景？",
+      "level": "must",
+      "reason": "列表选型需要按随机访问、头尾操作和定位成本判断，避免只背增删快慢。"
+    },
+    {
+      "id": "xl-collections-89090a56f463a6ce",
+      "title": "ArrayList的扩容机制说一下",
+      "level": "important",
+      "reason": "扩容复制、容量与元素数的区别解释列表开销，适合在基本操作后掌握。"
+    },
+    {
+      "id": "xl-collections-fede1d8f4019dc40",
+      "title": "线程安全的 List，  CopyonWriteArraylist是如何实现线程安全的",
+      "level": "important",
+      "reason": "写时复制兼顾读多写少与快照遍历，需要理解内存成本及元素仍然共享。"
+    },
+    {
+      "id": "xl-collections-99e36216c7cd6fbe",
+      "title": "List<>里面填基本数据类型为什么会报错？",
+      "level": "must",
+      "reason": "泛型仅接受引用类型及自动装箱，是整数集合正确声明和使用的基础。"
+    },
+    {
+      "id": "xl-collections-e7789ec5d9d8c30b",
+      "title": "List和数组如何互相转换？",
+      "level": "must",
+      "reason": "数组与列表转换涉及固定大小和共享存储，直接影响增删与类型安全。"
+    },
+    {
+      "id": "xl-collections-dc660e7e0030b3b3",
+      "title": "ArrayList 的 subList 是复制了一份新列表吗？",
+      "level": "important",
+      "reason": "subList 是视图而非副本，会传播修改并持有原列表，需掌握这类边界。"
+    },
+    {
+      "id": "xl-collections-185e62c5a5d1f2f4",
+      "title": "List 中的 remove(1) 删除的是下标还是元素？",
+      "level": "must",
+      "reason": "整数列表删除存在重载选择，写错参数类型会删除错误元素。"
+    },
+    {
+      "id": "xl-collections-e9be1fc3367985e5",
+      "title": "Java 集合中 List 和 Set区别是什么？",
+      "level": "must",
+      "reason": "位置索引、重复性和排序语义决定 List 与 Set 的基本选用。"
+    },
+    {
+      "id": "xl-collections-b1c1aa85e0134bf4",
+      "title": "HashSet 怎么保证元素不重复？自定义对象为什么有时去重失败？",
+      "level": "must",
+      "reason": "HashSet 去重依赖哈希与相等契约，自定义对象必须保证两者一致。"
+    },
+    {
+      "id": "xl-collections-9c7a5927abfbda61",
+      "title": "如何对Set排序？",
+      "level": "important",
+      "reason": "排序与保留插入顺序是不同需求，需能使用比较器或选择合适的 Set。"
+    },
+    {
+      "id": "xl-collections-7427ac8621cf95f8",
+      "title": "Set集合有什么特点？如何实现key无重复的？",
+      "level": "must",
+      "reason": "哈希去重与比较器去重规则不同，是理解 Set 正确性的关键。"
+    },
+    {
+      "id": "xl-collections-09880940c9f4064d",
+      "title": "有序的Set是什么？记录插入顺序的集合是什么？",
+      "level": "must",
+      "reason": "插入顺序和按值排序不能混用，选择有序集合前必须明确业务顺序。"
+    },
+    {
+      "id": "xl-collections-550366de723cd2a4",
+      "title": "TreeSet 为什么会把两个不同的对象当成重复元素？",
+      "level": "important",
+      "reason": "比较结果为零决定树集合去重，比较器写窄会丢元素，需要理解边界。"
+    },
+    {
+      "id": "xl-collections-6a7e3af02b15d209",
+      "title": "如何对map进行快速遍历？",
+      "level": "must",
+      "reason": "键值同时遍历宜使用 entrySet 等方式，是 Map 的基本操作能力。"
+    },
+    {
+      "id": "xl-collections-85bbf0955f431477",
+      "title": "HashMap实现原理介绍一下？",
+      "level": "must",
+      "reason": "哈希定位、冲突桶和树化构成 HashMap 主干，必须能解释基本存取。"
+    },
+    {
+      "id": "xl-collections-207c501b90bb1732",
+      "title": "HashMap 链表转红黑树、红黑树退化成链表的条件是什么？",
+      "level": "important",
+      "reason": "树化和退化依赖容量及调用路径，属于 HashMap 主流程后的实现追问。"
+    },
+    {
+      "id": "xl-collections-340107eb6b26f520",
+      "title": "HashMap链表发生转换后为什么不用平衡二叉树？",
+      "level": "important",
+      "reason": "红黑树与 AVL 的更新维护取舍，适合在理解冲突桶与树结构后深入。"
+    },
+    {
+      "id": "xl-collections-a34ef35fa7cc7b55",
+      "title": "了解的哈希冲突解决方法有哪些？",
+      "level": "important",
+      "reason": "链接与开放寻址等方案帮助理解哈希表设计，应围绕冲突处理比较取舍。"
+    },
+    {
+      "id": "xl-collections-ca903c9fbcba3606",
+      "title": "HashMap是线程安全的吗？",
+      "level": "must",
+      "reason": "HashMap 并发读写不安全，版本优化不改变这一使用前提。"
+    },
+    {
+      "id": "xl-collections-c508a2deeca94341",
+      "title": "在 Java 的  hashmap 中 get一个元素的过程是怎样的？",
+      "level": "must",
+      "reason": "哈希定位、键比较和桶内查找是 HashMap 读取的核心执行流程。"
+    },
+    {
+      "id": "xl-collections-15f7adddc532484f",
+      "title": "hashmap的put过程介绍一下",
+      "level": "must",
+      "reason": "新增、覆盖、冲突处理与扩容连接 HashMap 写入全流程，需要能独立解释。"
+    },
+    {
+      "id": "xl-collections-d86cd1e9d818e702",
+      "title": "HashMap的put(key,val)和get(key)过程",
+      "level": "must",
+      "reason": "put 与 get 的桶定位和键相等规则，是理解哈希映射的主线。"
+    },
+    {
+      "id": "xl-collections-7c420659c27dd18f",
+      "title": "hashmap 调用get方法一定安全吗？",
+      "level": "must",
+      "reason": "安全发布、并发写入和空值拆箱分别影响读取安全，是日常使用边界。"
+    },
+    {
+      "id": "xl-collections-338f92fd8116c38e",
+      "title": "HashMap一般用什么做Key？为啥String适合做Key呢？",
+      "level": "must",
+      "reason": "键的相等规则和哈希必须稳定，否则会让已存映射无法查找或删除。"
+    },
+    {
+      "id": "xl-collections-63b981c9ee013ad2",
+      "title": "为什么HashMap要用红黑树而不是平衡二叉树？",
+      "level": "important",
+      "reason": "选红黑树是在查找与维护成本间权衡，可作为哈希冲突处理的深入追问。"
+    },
+    {
+      "id": "xl-collections-41dcec3301a93ee4",
+      "title": "hashmap key可以为null吗？",
+      "level": "must",
+      "reason": "null 键和值的支持规则影响缺失判断，是正确调用 HashMap 的基础。"
+    },
+    {
+      "id": "xl-collections-432da8c81d184136",
+      "title": "重写HashMap的equal和hashcode方法需要注意什么？",
+      "level": "must",
+      "reason": "键对象的 equals 与 hashCode 必须配套且字段稳定，直接决定映射正确性。"
+    },
+    {
+      "id": "xl-collections-f01241de1d6c0ca2",
+      "title": "重写HashMap的equal方法不当会出现什么问题？",
+      "level": "must",
+      "reason": "错误的相等契约会导致覆盖或查找失败，需要能从实际结果解释原因。"
+    },
+    {
+      "id": "xl-collections-0a8ffcd38531cbd0",
+      "title": "列举HashMap在多线程下可能会出现的问题？",
+      "level": "must",
+      "reason": "并发写入仍可能丢数据，需要理解风险并选择同步措施或并发 Map。"
+    },
+    {
+      "id": "xl-collections-aee02ec8ac4d3a6c",
+      "title": "HashMap的扩容机制介绍一下",
+      "level": "must",
+      "reason": "阈值触发、容量翻倍和桶拆分是 HashMap 扩容主流程，关系性能与理解完整性。"
+    },
+    {
+      "id": "xl-collections-b351a893d55d321a",
+      "title": "HashMap的大小为什么是2的n次方大小呢？",
+      "level": "important",
+      "reason": "二次幂容量将桶寻址与扩容拆分关联起来，是实现设计的重要追问。"
+    },
+    {
+      "id": "xl-collections-1ae4371e5c03dbd0",
+      "title": "往hashmap存20个元素，会扩容几次？",
+      "level": "important",
+      "reason": "扩容次数要带初始容量和键分布条件，适合检验阈值机制是否理解到位。"
+    },
+    {
+      "id": "xl-collections-6287ff9e6647ad69",
+      "title": "预计放 20 个元素，new HashMap<>(20) 就能避免扩容吗？",
+      "level": "important",
+      "reason": "预估元素数与桶容量并不等同，正确预留容量有助于减少无谓扩容。"
+    },
+    {
+      "id": "xl-collections-15c84902c7a5c61e",
+      "title": "说说hashmap的负载因子",
+      "level": "important",
+      "reason": "负载因子体现冲突与空间的取舍，应理解阈值而非仅记默认常量。"
+    },
+    {
+      "id": "xl-collections-7a37c8a95cca974a",
+      "title": "Hashmap和Hashtable有什么不一样的？Hashmap一般怎么用？",
+      "level": "important",
+      "reason": "历史同步 Map 与普通 Map 的差异帮助选型，容量细节可以随后补充。"
+    },
+    {
+      "id": "xl-collections-e48f6851b50221e6",
+      "title": "LinkedHashMap 怎么保证有序？怎么用它实现 LRU？",
+      "level": "important",
+      "reason": "双向链表维护访问顺序可实现 LRU，需要同时注意访问也可能修改结构。"
+    },
+    {
+      "id": "xl-collections-7dfca5d9031c7614",
+      "title": "TreeMap 和 HashMap 有什么区别？什么场景用 TreeMap？",
+      "level": "must",
+      "reason": "按键排序与范围查询是 TreeMap 的主用途，需能与 HashMap 正确选型。"
+    },
+    {
+      "id": "xl-collections-7448c7947d6b19a2",
+      "title": "Map 的 keySet、values、entrySet 是一份副本吗？",
+      "level": "important",
+      "reason": "Map 视图共享底层映射，误当副本会传播删除和更新，需要掌握使用边界。"
+    },
+    {
+      "id": "xl-collections-8a0b6fe9185f6321",
+      "title": "ConcurrentHashMap怎么实现的？",
+      "level": "must",
+      "reason": "CAS、桶级互斥与可见性是并发 Map 的核心机制，需要能解释主要读写路径。"
+    },
+    {
+      "id": "xl-collections-7f480574adddcf0e",
+      "title": "ConcurrentHashMap 的 get 为什么通常不需要加锁？",
+      "level": "important",
+      "reason": "无锁读取依赖安全发布与节点内存语义，是并发 Map 原理的深入追问。"
+    },
+    {
+      "id": "xl-collections-09eb239ca8ccfe5a",
+      "title": "ConcurrentHashMap 怎么扩容？扩容时其他线程还能读写吗？",
+      "level": "important",
+      "reason": "协助迁移和转发节点维持扩容中的访问，适合在基本读写机制后深入。"
+    },
+    {
+      "id": "xl-collections-bca8eee327407ee0",
+      "title": "ConcurrentHashMap 为什么不允许 null key 和 null value？",
+      "level": "important",
+      "reason": "禁止空值使缺失语义清晰，需联系并发下多次查询不能组成原子判断。"
+    },
+    {
+      "id": "xl-collections-4724cf7d1238a223",
+      "title": "ConcurrentHashMap 是线程安全的，先 get 再 put 就一定安全吗？",
+      "level": "must",
+      "reason": "线程安全容器不自动保证复合操作原子性，必须掌握条件更新和计算 API。"
+    },
+    {
+      "id": "xl-collections-ad502c6dea949d0a",
+      "title": "ConcurrentHashMap 的 size 是怎么统计的？并发时能作为判断依据吗？",
+      "level": "important",
+      "reason": "分散计数降低竞争，但并发 size 不是原子快照，不能直接用于容量控制。"
+    },
+    {
+      "id": "xl-collections-0e670821e773b66a",
+      "title": "JDK 1.7 中的分段锁是怎么加锁的？",
+      "level": "optional",
+      "reason": "Segment 属于 JDK 7 的历史实现，可在掌握现代桶级同步后对比学习。"
+    },
+    {
+      "id": "xl-collections-4d62950cff464063",
+      "title": "分段锁是可重入的吗？",
+      "level": "optional",
+      "reason": "历史 Segment 的可重入实现是窄范围细节，优先掌握通用锁重入语义。"
+    },
+    {
+      "id": "xl-collections-3c26f662ade9ce85",
+      "title": "已经用了synchronized，为什么还要用CAS呢？",
+      "level": "important",
+      "reason": "单点原子更新与多步骤结构修改需要不同保护，是 CAS 与互斥组合的关键。"
+    },
+    {
+      "id": "xl-collections-76ceeae55bbe6877",
+      "title": "ConcurrentHashMap用了悲观锁还是乐观锁?",
+      "level": "important",
+      "reason": "空桶原子写入与非空桶加锁体现两类并发控制，可用来深化实现取舍。"
+    },
+    {
+      "id": "xl-collections-d0b4f70a660db49f",
+      "title": "Hashtable 底层实现原理是什么？",
+      "level": "optional",
+      "reason": "Hashtable 的链表结构与内部布局偏旧实现，优先学习 HashMap 和并发 Map。"
+    },
+    {
+      "id": "xl-collections-e09230e3615c7239",
+      "title": "Hashtable线程安全是怎么实现的？",
+      "level": "optional",
+      "reason": "整表同步方法属于历史容器实现，可作为锁粒度比较的补充。"
+    },
+    {
+      "id": "xl-collections-2436ea4b136f678e",
+      "title": "hashtable 和concurrentHashMap有什么区别",
+      "level": "important",
+      "reason": "整表锁与桶级协调的差别解释并发容器选型，旧版细节随后了解即可。"
+    },
+    {
+      "id": "xl-collections-be28c7632cfb0d02",
+      "title": "说一下HashMap和Hashtable、ConcurrentMap的区别",
+      "level": "must",
+      "reason": "普通映射、同步容器与并发原子操作的边界，直接影响共享 Map 的正确选用。"
+    },
+    {
+      "id": "xl-collections-336f4bb2396acefb",
+      "title": "Queue 和 Deque 有什么区别？常用方法有什么区别？",
+      "level": "must",
+      "reason": "队列和双端队列的操作及失败语义，是实现栈、队列和任务调度的基础。"
+    },
+    {
+      "id": "xl-collections-534cfe2988ec27d4",
+      "title": "PriorityQueue 的底层是什么？遍历结果一定有序吗？",
+      "level": "important",
+      "reason": "堆仅保证队头优先级，遍历并不排序，需理解复杂度及正确输出方式。"
+    },
+    {
+      "id": "xl-collections-5bdbce2247272361",
+      "title": "BlockingQueue 怎么实现生产者、消费者等待？常见实现怎么选？",
+      "level": "must",
+      "reason": "阻塞等待、有界容量与实现差异，支撑生产消费和线程池队列的正确使用。"
+    }
+  ]
+}

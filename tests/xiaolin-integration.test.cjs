@@ -15,7 +15,7 @@ function setup(){
     const run=code=>vm.runInContext(code,context),load=file=>run(fs.readFileSync(path.join(root,file),'utf8'));
     for(const file of ['resume-data.js','resume-question-expansion.js','resume-claims.js','resume-workbench.js','resume-module.js','recruitment-module.js','data/question-bank.js','data/question-curation.js','study-core.js'])load(file);
     run([...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes('const NOTES'))[1]);
-    for(const file of ['study-module.js','interview-module.js','workspace-shell.js','glossary-data.js','glossary-core.js','glossary.js','annotation-data.js','annotation-core.js','annotation.js','xiaolin-core.js','data/xiaolin/catalog.js','xiaolin-view.js','xiaolin-module.js'])load(file);
+    for(const file of ['study-module.js','interview-module.js','workspace-shell.js','glossary-data.js','glossary-core.js','glossary.js','annotation-data.js','annotation-core.js','annotation.js','data/xiaolin/importance.js','xiaolin-core.js','data/xiaolin/catalog.js','xiaolin-view.js','xiaolin-module.js'])load(file);
     run('renderAll=buildCategoryBtns=toast=function(){}; loadState(); markLocalUpdated();');
     return {run,store,context};
 }

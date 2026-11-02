@@ -1,0 +1,480 @@
+{
+  "topicId": "java",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-java-d89c5b55bb5ee365",
+      "title": "说一下Java的特点",
+      "level": "important",
+      "reason": "先建立跨平台、对象与自动内存管理的整体认识，再进入具体机制。"
+    },
+    {
+      "id": "xl-java-64a3d7a2948cb9df",
+      "title": "Java 的优势和劣势是什么？",
+      "level": "optional",
+      "reason": "生态与语言优劣属于选型拓展，优先把可验证的语言原理学扎实。"
+    },
+    {
+      "id": "xl-java-9ed0a0fc525d94d2",
+      "title": "Java为什么是跨平台的？",
+      "level": "must",
+      "reason": "字节码与平台相关 JVM 的分工，是理解 Java 执行链路的基础。"
+    },
+    {
+      "id": "xl-java-112552792d8b7b92",
+      "title": "JVM、JDK、JRE三者关系？",
+      "level": "must",
+      "reason": "开发工具、运行时和虚拟机的边界，是配置与运行 Java 程序的前提。"
+    },
+    {
+      "id": "xl-java-83de09adafb7a25f",
+      "title": "JVM 和 Java 有啥区别？",
+      "level": "must",
+      "reason": "分清语言和字节码执行平台，才能正确解释跨平台与运行环境。"
+    },
+    {
+      "id": "xl-java-f771737dc5225814",
+      "title": "为什么Java解释和编译都有？",
+      "level": "important",
+      "reason": "解释执行与热点编译解释启动和运行性能，适合在执行主线后深入。"
+    },
+    {
+      "id": "xl-java-bc9226a1416cd00e",
+      "title": "jvm是什么",
+      "level": "must",
+      "reason": "JVM 连接字节码与底层平台，是后续内存、类加载和并发知识的入口。"
+    },
+    {
+      "id": "xl-java-5be55dde01be53a0",
+      "title": "编译型语言和解释型语言的区别？",
+      "level": "important",
+      "reason": "编译与解释的差异帮助理解混合执行，需结合 Java 的实际执行过程。"
+    },
+    {
+      "id": "xl-java-37a77d3e86124f33",
+      "title": "Python和Java区别是什么？",
+      "level": "optional",
+      "reason": "跨语言执行模型对比不属于 Java 后端主干，可在有比较需求时补充。"
+    },
+    {
+      "id": "xl-java-a1aba84b7b64c7cb",
+      "title": "值传递和引用传递的区别？",
+      "level": "must",
+      "reason": "引用副本与对象修改的区别直接影响方法副作用，必须能举例说明。"
+    },
+    {
+      "id": "xl-java-cc5fbc84faa87441",
+      "title": "八种基本的数据类型",
+      "level": "must",
+      "reason": "基本类型、取值范围与默认值是变量设计和数值计算的基础。"
+    },
+    {
+      "id": "xl-java-e01b48e09a10ebbc",
+      "title": "int和long是多少位，多少字节的？",
+      "level": "must",
+      "reason": "整型位宽决定范围与溢出边界，直接关系计数、时间和标识符的正确性。"
+    },
+    {
+      "id": "xl-java-4671a7f5d0a1cb2f",
+      "title": "long和int可以互转吗 ？",
+      "level": "must",
+      "reason": "整型拓宽与窄化是日常赋值规则，必须理解截断和溢出风险。"
+    },
+    {
+      "id": "xl-java-96a085ee625c3d70",
+      "title": "数据类型转换方式你知道哪些？",
+      "level": "must",
+      "reason": "隐式转换、强制转换与字符串解析是输入处理和计算中的基础操作。"
+    },
+    {
+      "id": "xl-java-4f4043134179d7ca",
+      "title": "类型互转会出现什么问题吗？",
+      "level": "must",
+      "reason": "精度丢失、溢出与错误向下转型会造成真实故障，需要先掌握边界。"
+    },
+    {
+      "id": "xl-java-e44aa3c11baded20",
+      "title": "为什么用bigDecimal 不用double ？",
+      "level": "must",
+      "reason": "金额精度、构造方式与舍入约定直接影响业务结果，需能正确使用。"
+    },
+    {
+      "id": "xl-java-8dfea3b5881a420d",
+      "title": "装箱和拆箱是什么？",
+      "level": "must",
+      "reason": "装箱拆箱连接基本类型与集合泛型，还涉及空指针和额外分配风险。"
+    },
+    {
+      "id": "xl-java-6d4d5e6e72fc490e",
+      "title": "Java为什么要有Integer？",
+      "level": "must",
+      "reason": "包装类承接泛型和空值语义，是选择数值字段类型的基础。"
+    },
+    {
+      "id": "xl-java-51cabd777aed68c0",
+      "title": "Integer相比int有什么优点？",
+      "level": "must",
+      "reason": "基本类型与包装类型的空值、装箱和存储差异决定日常类型选择。"
+    },
+    {
+      "id": "xl-java-ae5c89755fda5383",
+      "title": "那为什么还要保留int类型？",
+      "level": "must",
+      "reason": "保留基本类型关系到数值计算与装箱成本，需理解两种类型各自适用场景。"
+    },
+    {
+      "id": "xl-java-726d584888a1928c",
+      "title": "说一下 integer的缓存",
+      "level": "important",
+      "reason": "缓存解释包装对象身份比较的边界，应在装箱和 equals 基础上巩固。"
+    },
+    {
+      "id": "xl-java-0c3a8078607c1372",
+      "title": "怎么理解面向对象？简单说说封装继承多态",
+      "level": "must",
+      "reason": "封装、继承与多态是 Java 类设计和框架使用的共同基础。"
+    },
+    {
+      "id": "xl-java-ac49457fb648d441",
+      "title": "多态体现在哪几个方面？",
+      "level": "must",
+      "reason": "编译期签名选择与运行期实现选择，是理解多态行为的关键。"
+    },
+    {
+      "id": "xl-java-5e8e9c5e8b9cc01f",
+      "title": "多态解决了什么问题？",
+      "level": "must",
+      "reason": "基于接口替换实现支撑扩展与解耦，需要能联系具体代码解释。"
+    },
+    {
+      "id": "xl-java-48941d2fa776a454",
+      "title": "面向对象的设计原则你知道有哪些吗",
+      "level": "important",
+      "reason": "设计原则帮助解释职责划分和扩展取舍，适合通过项目案例深化。"
+    },
+    {
+      "id": "xl-java-ef8040e5e0216332",
+      "title": "重载与重写有什么区别？",
+      "level": "must",
+      "reason": "重载与重写影响方法分派和继承约束，是读写对象代码的基础。"
+    },
+    {
+      "id": "xl-java-4839a849b133ce1b",
+      "title": "抽象类和普通类区别？",
+      "level": "must",
+      "reason": "抽象类的实例化限制与可共享实现，是理解继承建模的基本规则。"
+    },
+    {
+      "id": "xl-java-f55ad5a895dd6aa9",
+      "title": "Java抽象类和接口的区别是什么？",
+      "level": "must",
+      "reason": "接口和抽象类的状态、继承与实现差异，直接影响抽象方式的选择。"
+    },
+    {
+      "id": "xl-java-062b3276ae13fc83",
+      "title": "抽象类能加final修饰吗？",
+      "level": "important",
+      "reason": "abstract 与 final 的冲突是类设计边界，可在掌握两者语义后推导。"
+    },
+    {
+      "id": "xl-java-669ab1e2a01d357e",
+      "title": "接口里面可以定义哪些方法？",
+      "level": "important",
+      "reason": "默认、静态和私有方法补全接口能力，需结合版本与接口演进理解。"
+    },
+    {
+      "id": "xl-java-1a0dc921fffdb2d4",
+      "title": "抽象类可以被实例化吗？",
+      "level": "must",
+      "reason": "抽象类不能直接实例化及构造器的作用，是继承与对象创建的基本规则。"
+    },
+    {
+      "id": "xl-java-61ac45f1156a9ff0",
+      "title": "接口可以包含构造函数吗？",
+      "level": "important",
+      "reason": "接口没有实例构造过程，是接口与类边界的具体追问。"
+    },
+    {
+      "id": "xl-java-422f06da5472701b",
+      "title": "解释Java中的静态变量和静态方法",
+      "level": "must",
+      "reason": "类成员共享与实例成员独立，是判断访问方式和状态归属的基础。"
+    },
+    {
+      "id": "xl-java-bc06adb8b20564d5",
+      "title": "非静态内部类和静态内部类的区别？",
+      "level": "important",
+      "reason": "内部类对外部实例的依赖影响创建、访问和引用持有，需要理解使用边界。"
+    },
+    {
+      "id": "xl-java-459f0a1a98c97351",
+      "title": "非静态内部类可以直接访问外部方法，编译器是怎么做到的？",
+      "level": "optional",
+      "reason": "隐藏外部引用属于编译器实现细节，可在掌握内部类使用后拓展。"
+    },
+    {
+      "id": "xl-java-983ee2fac1f5dc2c",
+      "title": "Java 中 final 作用是什么？",
+      "level": "must",
+      "reason": "final 对类、方法和引用的约束不同，误解不可变性会导致设计错误。"
+    },
+    {
+      "id": "xl-java-f0cfb23db9c9b4fc",
+      "title": "Java 中 static的作用是什么？",
+      "level": "must",
+      "reason": "static 决定成员归属和初始化行为，工具方法与共享状态都依赖它。"
+    },
+    {
+      "id": "xl-java-9660342334c0430a",
+      "title": "深拷贝和浅拷贝的区别？",
+      "level": "must",
+      "reason": "复制值和共享引用的差别直接影响对象隔离，必须能判断修改传播。"
+    },
+    {
+      "id": "xl-java-042f8a00e0d3f4a1",
+      "title": "实现深拷贝的三种方法是什么？",
+      "level": "important",
+      "reason": "深拷贝的实现方案各有约束和成本，适合在理解引用共享后比较。"
+    },
+    {
+      "id": "xl-java-153370a580d5f1d9",
+      "title": "什么是泛型？",
+      "level": "must",
+      "reason": "泛型的编译期约束、擦除与通配符支撑集合和通用接口的正确使用。"
+    },
+    {
+      "id": "xl-java-00d1445912836dc1",
+      "title": "java创建对象有哪些方式？",
+      "level": "important",
+      "reason": "反射、克隆和反序列化补充对象创建路径，需结合框架场景理解差别。"
+    },
+    {
+      "id": "xl-java-abeeba4825e941a0",
+      "title": "Java创建对象除了new还有别的什么方式?",
+      "level": "important",
+      "reason": "非 new 创建方式用于框架与对象恢复，重点辨别构造与复制语义。"
+    },
+    {
+      "id": "xl-java-aeea6529c0ec99ad",
+      "title": "New出的对象什么时候回收？",
+      "level": "must",
+      "reason": "对象可达性与实际回收时机不同，是内存管理和资源释放的基础。"
+    },
+    {
+      "id": "xl-java-9999961d9fab1ece",
+      "title": "如何获取私有对象？",
+      "level": "important",
+      "reason": "访问私有成员涉及封装和反射权限，适合在反射基础上理解限制。"
+    },
+    {
+      "id": "xl-java-ad12657faf15ec83",
+      "title": "什么是反射？",
+      "level": "must",
+      "reason": "运行时读取类型和调用成员，是理解依赖注入与对象映射框架的基础。"
+    },
+    {
+      "id": "xl-java-21540d7e77f4f9db",
+      "title": "反射在你平时写代码或者框架中的应用场景有哪些?",
+      "level": "must",
+      "reason": "按配置创建对象、调用成员和注入依赖，是反射连接框架运行的基本用途。"
+    },
+    {
+      "id": "xl-java-20b2409c09ebe991",
+      "title": "能讲一讲Java注解的原理吗？",
+      "level": "optional",
+      "reason": "本题聚焦运行时注解的代理和属性缓存，偏实现细节，可在注解使用后深入。"
+    },
+    {
+      "id": "xl-java-0d2cb1a5e8e70c33",
+      "title": "对注解解析的底层实现了解吗？",
+      "level": "optional",
+      "reason": "属性表、延迟解析和内部调用处理器偏源码细节，可在注解使用后深入。"
+    },
+    {
+      "id": "xl-java-f4b369202eef3dc1",
+      "title": "Java注解的作用域呢？",
+      "level": "important",
+      "reason": "Target 决定可标注位置，需掌握常用目标，无需优先背全枚举取值。"
+    },
+    {
+      "id": "xl-java-9f11a931177ae386",
+      "title": "介绍一下Java异常",
+      "level": "must",
+      "reason": "Throwable 体系及受检、非受检异常决定捕获与传播规则。"
+    },
+    {
+      "id": "xl-java-825b00e8ded16cde",
+      "title": "Java异常处理有哪些？",
+      "level": "must",
+      "reason": "捕获、传播、清理与自动关闭资源直接决定错误处理和资源管理的正确性。"
+    },
+    {
+      "id": "xl-java-d39f0633cd836a76",
+      "title": "抛出异常为什么不用throws？",
+      "level": "must",
+      "reason": "受检异常何时必须声明，是正确编写方法签名与处理异常的基础。"
+    },
+    {
+      "id": "xl-java-b68a212c37fbf977",
+      "title": "try catch中的语句运行情况",
+      "level": "must",
+      "reason": "异常发生后的控制流关系到后续语句执行和异常传播，必须判断清楚。"
+    },
+    {
+      "id": "xl-java-4ed01c88f59e1e0d",
+      "title": "try{return “a”} finally{return “b”}这条语句返回啥",
+      "level": "important",
+      "reason": "finally 返回会覆盖结果甚至吞掉异常，是异常控制流的重要边界。"
+    },
+    {
+      "id": "xl-java-aea869f7245d2db0",
+      "title": "Object类有哪些方法？",
+      "level": "must",
+      "reason": "对象比较、哈希、类型与监视器方法构成所有 Java 对象的基础能力。"
+    },
+    {
+      "id": "xl-java-2e34a78e5b0bc122",
+      "title": "== 与 equals 有什么区别？",
+      "level": "must",
+      "reason": "身份相同与逻辑相等的区别直接影响字符串判断和业务对象比较。"
+    },
+    {
+      "id": "xl-java-393418751df2a13a",
+      "title": "hashcode和equals方法有什么关系？",
+      "level": "must",
+      "reason": "equals 与 hashCode 的契约决定哈希集合的查找和去重正确性。"
+    },
+    {
+      "id": "xl-java-e3e40453a41e046c",
+      "title": "java 里  string的常用方法有哪些？",
+      "level": "must",
+      "reason": "字符串查询、截取与比较是业务代码的基本操作，应能熟练使用。"
+    },
+    {
+      "id": "xl-java-ca4b23fce8c8fb00",
+      "title": "String、StringBuffer、StringBuilder的区别和联系",
+      "level": "must",
+      "reason": "不可变性、拼接成本与共享安全决定字符串类型选择，属于日常核心知识。"
+    },
+    {
+      "id": "xl-java-b973719022d2689b",
+      "title": "Java 8 你知道有什么新特性？",
+      "level": "important",
+      "reason": "先掌握 Lambda、Stream 等实际能力，再用特性概览串联相关知识。"
+    },
+    {
+      "id": "xl-java-1728febe5f435a68",
+      "title": "Lambda 表达式了解吗？",
+      "level": "must",
+      "reason": "函数式接口和 Lambda 已融入集合、回调与线程任务，需能读写基本用法。"
+    },
+    {
+      "id": "xl-java-8a86e8c74109401f",
+      "title": "Java中stream的API介绍一下",
+      "level": "must",
+      "reason": "过滤、映射和收集是集合处理的常用能力，需理解中间与终端操作。"
+    },
+    {
+      "id": "xl-java-1122c3a72e769328",
+      "title": "Stream流的并行API是什么？",
+      "level": "important",
+      "reason": "并行流涉及公共线程池和任务特性，需理解何时收益有限或造成竞争。"
+    },
+    {
+      "id": "xl-java-3e9350dc6f5156c4",
+      "title": "completableFuture怎么用的？",
+      "level": "important",
+      "reason": "异步任务组合与异常传播支撑并发调用编排，适合在线程池基础上掌握。"
+    },
+    {
+      "id": "xl-java-ea8acda3c7959c4a",
+      "title": "Java 21 新特性知道哪些？",
+      "level": "optional",
+      "reason": "特定版本特性及预览功能属于拓展，按项目使用版本补充更合理。"
+    },
+    {
+      "id": "xl-java-a1913127fe39fd12",
+      "title": "怎么把一个对象从一个jvm转移到另一个jvm?",
+      "level": "important",
+      "reason": "跨 JVM 传输需要编码与传输协议，是理解 RPC 和分布式数据交换的基础。"
+    },
+    {
+      "id": "xl-java-152d793c558adef6",
+      "title": "序列化和反序列化让你自己实现你会怎么做?",
+      "level": "optional",
+      "reason": "自行设计编码、兼容与对象图协议属于专项拓展，应晚于成熟序列化方案。"
+    },
+    {
+      "id": "xl-java-554dfad7fdbca7c9",
+      "title": "将对象转为二进制字节流具体怎么实现?",
+      "level": "important",
+      "reason": "对象流及字段参与规则是序列化的具体实现，可在传输概念后掌握。"
+    },
+    {
+      "id": "xl-java-8077246a5a26e19b",
+      "title": "volatile和sychronized如何实现单例模式",
+      "level": "important",
+      "reason": "双重检查单例把互斥与安全发布联系起来，适合验证并发原理理解。"
+    },
+    {
+      "id": "xl-java-5e91d8e881d4142a",
+      "title": "代理模式和适配器模式有什么区别？",
+      "level": "important",
+      "reason": "区分访问控制与接口转换，有助于解释框架代理和接口适配的设计取舍。"
+    },
+    {
+      "id": "xl-java-aaa8f9876a246853",
+      "title": "责任链模式使用场景是什么？",
+      "level": "important",
+      "reason": "分步校验与可调整处理流程是责任链的典型应用，适合用案例掌握。"
+    },
+    {
+      "id": "xl-java-4ce053f3c5e66d2c",
+      "title": "介绍一下策略模式和责任链模式，分别用在哪些场景？",
+      "level": "important",
+      "reason": "算法替换与请求逐级处理解决不同扩展问题，需能按业务场景选择。"
+    },
+    {
+      "id": "xl-java-cd30b24bb56affb6",
+      "title": "Java怎么实现网络IO高并发编程？",
+      "level": "important",
+      "reason": "少量线程管理多连接的思路解释网络服务扩展性，适合在 IO 模型后深入。"
+    },
+    {
+      "id": "xl-java-5660b5304cc1d326",
+      "title": "BIO、NIO、AIO区别是什么？",
+      "level": "must",
+      "reason": "阻塞、非阻塞与异步的差异，是理解 Java 网络 IO 和通信框架的基础。"
+    },
+    {
+      "id": "xl-java-ba0bf0e1f8041c4f",
+      "title": "NIO是怎么实现的？",
+      "level": "must",
+      "reason": "Channel、Buffer与Selector的协作是NIO执行主线，必须理解就绪通知和部分读写。"
+    },
+    {
+      "id": "xl-java-95cded6dc1e3e883",
+      "title": "你知道有哪个框架用到NIO了吗？",
+      "level": "important",
+      "reason": "Netty 的事件循环把 NIO 落到服务端实践，需理解阻塞业务对连接的影响。"
+    },
+    {
+      "id": "xl-java-e87e1fafffc33097",
+      "title": "有一个学生类，想按照分数排序，再按学号排序，应该怎么做？",
+      "level": "must",
+      "reason": "多字段比较与比较器组合是集合排序的基础，直接检验业务规则表达能力。"
+    },
+    {
+      "id": "xl-java-a70a1a6d5cafc623",
+      "title": "Native方法解释一下",
+      "level": "optional",
+      "reason": "JNI 声明和本地库构建偏平台集成，普通业务开发可在主干之后学习。"
+    },
+    {
+      "id": "xl-java-72c3d34892009bab",
+      "title": "Java 进程是怎么跟操作系统交互的？",
+      "level": "optional",
+      "reason": "系统调用、原生线程与 JNI 的整体交互偏底层拓展，按排障需要深入。"
+    }
+  ]
+}

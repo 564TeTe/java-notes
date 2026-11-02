@@ -1,0 +1,582 @@
+{
+  "topicId": "network",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-network-061539835c44980d",
+      "title": "网络OSI模型和TCP/IP模型分别介绍一下",
+      "level": "must",
+      "reason": "分层职责帮助解释HTTP、TCP和IP的关系，是网络问题分析的基础。"
+    },
+    {
+      "id": "xl-network-49a7005da85e3508",
+      "title": "tcp、ip分别位于哪一层？",
+      "level": "must",
+      "reason": "TCP与IP的层次和职责必须清楚，才能理解端到端传输与路由区别。"
+    },
+    {
+      "id": "xl-network-7cc8d8506dec7553",
+      "title": "应用层有哪些协议？",
+      "level": "important",
+      "reason": "识别HTTP、DNS等应用协议即可，协议名称罗列应服务于实际通信理解。"
+    },
+    {
+      "id": "xl-network-5e642d6c245fa24e",
+      "title": "HTTP报文有哪些部分？",
+      "level": "must",
+      "reason": "请求行、头部和正文是接口开发与报文排查的基本知识。"
+    },
+    {
+      "id": "xl-network-377bd1519bd525d7",
+      "title": "HTTP常用的状态码？",
+      "level": "must",
+      "reason": "状态码决定接口表达和故障定位，需理解常用成功、鉴权和服务错误。"
+    },
+    {
+      "id": "xl-network-182ca31006774c6e",
+      "title": "HTTP返回状态301 302分别是什么？",
+      "level": "important",
+      "reason": "永久与临时重定向及方法变化，是状态码基础后的典型语义追问。"
+    },
+    {
+      "id": "xl-network-3b337501edad8c61",
+      "title": "http 502和 504 的区别？",
+      "level": "important",
+      "reason": "区分上游无效响应与等待超时，有助于定位代理到服务端的故障。"
+    },
+    {
+      "id": "xl-network-5d8f6fadecd117e2",
+      "title": "HTTP层请求的类型有哪些？",
+      "level": "must",
+      "reason": "请求方法语义直接影响接口设计，需正确使用查询、创建和更新操作。"
+    },
+    {
+      "id": "xl-network-f9c6ba10ce45f36f",
+      "title": "GET和POST的使用场景，有哪些区别？",
+      "level": "must",
+      "reason": "安全性、幂等性和参数传递区别影响接口设计、缓存与重试正确性。"
+    },
+    {
+      "id": "xl-network-d0ad8a4c09d85a2d",
+      "title": "HTTP的长连接是什么？",
+      "level": "must",
+      "reason": "连接复用减少建连成本，是理解连接池和HTTP服务性能的基础。"
+    },
+    {
+      "id": "xl-network-8026402b8e361abc",
+      "title": "HTTP Keep-Alive 和 TCP Keepalive 有什么区别？",
+      "level": "important",
+      "reason": "复用连接与探测存活目的不同，避免把保活当成业务健康检测。"
+    },
+    {
+      "id": "xl-network-c9e62ba1b23b9cb8",
+      "title": "HTTP默认的端口是什么？",
+      "level": "important",
+      "reason": "默认端口是部署和连通排查的实用常识，可随HTTP主干一并记忆。"
+    },
+    {
+      "id": "xl-network-889faa4fda21f774",
+      "title": "HTTP1.1怎么对请求做拆包，具体来说怎么拆的？",
+      "level": "important",
+      "reason": "字节流上根据头部和长度确定边界，是HTTP解析与拆包的典型深入。"
+    },
+    {
+      "id": "xl-network-9d7d8c86157de381",
+      "title": "http 断点重传是什么？",
+      "level": "important",
+      "reason": "Range与资源版本校验适用于文件下载，通用接口基础之后再巩固。"
+    },
+    {
+      "id": "xl-network-310275487f57603a",
+      "title": "HTTP为什么不安全？",
+      "level": "must",
+      "reason": "明文传输的窃听、篡改和冒充风险，是理解HTTPS必要性的基础。"
+    },
+    {
+      "id": "xl-network-52d50081f174b189",
+      "title": "HTTP和HTTPS 的区别？",
+      "level": "must",
+      "reason": "传输保密、身份验证和完整性是Web服务的基础安全要求。"
+    },
+    {
+      "id": "xl-network-988e4aea7b9245e1",
+      "title": "HTTPS握手过程说一下",
+      "level": "must",
+      "reason": "参数协商、证书认证与密钥派生是安全连接主干，需区分TLS版本。"
+    },
+    {
+      "id": "xl-network-c24a021e2b9ffda0",
+      "title": "HTTPS是如何防范中间人的攻击？",
+      "level": "important",
+      "reason": "证书链、域名校验和私钥证明解释身份可信，是HTTPS的重要追问。"
+    },
+    {
+      "id": "xl-network-b448261df764cc2f",
+      "title": "Http1.1和2.0的区别是什么？",
+      "level": "important",
+      "reason": "多路复用和TCP队头阻塞解释协议升级收益，属于HTTP基础后的深入。"
+    },
+    {
+      "id": "xl-network-8cf7b9b1cd89b22e",
+      "title": "HTTP/3 相比 HTTP/2 有什么改进？",
+      "level": "optional",
+      "reason": "QUIC跨流交付、迁移及QPACK偏新版协议扩展，可在HTTP主干之后学习。"
+    },
+    {
+      "id": "xl-network-62f1273cbd3312ba",
+      "title": "HTTP 强制缓存和协商缓存有什么区别？",
+      "level": "important",
+      "reason": "新鲜缓存与条件验证影响流量和内容更新，需掌握关键字段与304。"
+    },
+    {
+      "id": "xl-network-16c45dd11e33925d",
+      "title": "Cache-Control 里的 no-cache 和 no-store 有什么区别？",
+      "level": "important",
+      "reason": "重新验证和禁止存储语义不同，错误配置可能泄露或错误复用响应。"
+    },
+    {
+      "id": "xl-network-586db5348016b50c",
+      "title": "HTTP进行TCP连接之后，在什么情况下会中断",
+      "level": "important",
+      "reason": "正常关闭、RST及超时机制有助于分析连接重置和长期空闲连接。"
+    },
+    {
+      "id": "xl-network-2c23db12bd5079d4",
+      "title": "HTTP、SOCKET和TCP的区别",
+      "level": "must",
+      "reason": "协议、传输层与编程接口概念不同，是解释后端网络调用的基础。"
+    },
+    {
+      "id": "xl-network-76f742b034294cf4",
+      "title": "DNS的全称了解么？",
+      "level": "important",
+      "reason": "DNS名称与层级属于背景基础，优先把解析和缓存流程讲清楚。"
+    },
+    {
+      "id": "xl-network-01a462cc7a6b64fb",
+      "title": "DNS 域名解析的工作流程？",
+      "level": "must",
+      "reason": "缓存、递归与迭代查询构成访问服务前的基本解析流程。"
+    },
+    {
+      "id": "xl-network-2ac599d713f7eb0f",
+      "title": "DNS的端口是多少？",
+      "level": "important",
+      "reason": "53端口是DNS故障排查的辅助常识，不应替代对解析流程的理解。"
+    },
+    {
+      "id": "xl-network-e7a4aae3ca8df921",
+      "title": "改过host文件吗？",
+      "level": "important",
+      "reason": "本地映射常用于联调与环境排查，需知道它如何影响域名解析。"
+    },
+    {
+      "id": "xl-network-a7e4e5ede1c2a53c",
+      "title": "DNS的底层使用TCP还是UDP？",
+      "level": "important",
+      "reason": "UDP查询和TCP回退解释解析边界，细节可在DNS主干之后掌握。"
+    },
+    {
+      "id": "xl-network-24b9582932d8d6ad",
+      "title": "HTTP到底是不是无状态的？",
+      "level": "must",
+      "reason": "协议无状态与业务保存会话并不矛盾，是理解登录方案的前提。"
+    },
+    {
+      "id": "xl-network-87b920f8b8484425",
+      "title": "携带Cookie的HTTP请求是有状态还是无状态的？Cookie是HTTP协议簇的一部分，那为什么还说HTTP是无状态的？",
+      "level": "must",
+      "reason": "每次携带身份信息与协议记住历史不同，应能独立解释会话机制。"
+    },
+    {
+      "id": "xl-network-8bf7f9d977bbde84",
+      "title": "cookie和session有什么区别？",
+      "level": "must",
+      "reason": "客户端凭证与服务端会话的配合，是Web登录实现和集群会话的基础。"
+    },
+    {
+      "id": "xl-network-3b2ea45f12d22ff9",
+      "title": "token，session，cookie的区别？",
+      "level": "must",
+      "reason": "存储机制、会话状态与身份凭证职责不同，直接影响认证方案设计。"
+    },
+    {
+      "id": "xl-network-fb81574f3f70eeeb",
+      "title": "如果客户端禁用了cookie，session还能用吗？",
+      "level": "important",
+      "reason": "会话ID传递不只依赖Cookie，替代方式及泄露代价是典型边界。"
+    },
+    {
+      "id": "xl-network-8a8fb436dda23b9e",
+      "title": "如果我把数据存储到 localStorage，和Cookie有什么区别？",
+      "level": "important",
+      "reason": "自动发送、同源隔离和脚本可读性影响凭证存储的安全取舍。"
+    },
+    {
+      "id": "xl-network-748820fecf8764f6",
+      "title": "什么数据应该存在到cookie，什么数据存放到 Localstorage",
+      "level": "important",
+      "reason": "区分会话标识和浏览器偏好，避免把客户端数据直接作为权限依据。"
+    },
+    {
+      "id": "xl-network-6a6050eb66f088ca",
+      "title": "Cookie 的 HttpOnly、Secure 和 SameSite 分别有什么作用？",
+      "level": "must",
+      "reason": "身份Cookie的读取、传输与跨站限制直接影响登录安全，应会正确解释。"
+    },
+    {
+      "id": "xl-network-b52f51426d8c2ef3",
+      "title": "JWT 令牌和传统方式有什么区别？",
+      "level": "must",
+      "reason": "签名令牌与服务端会话的验证和撤销取舍，是登录方案的主干知识。"
+    },
+    {
+      "id": "xl-network-fd761544fe94218e",
+      "title": "JWT 令牌都有哪些字段？",
+      "level": "important",
+      "reason": "令牌结构和声明校验关系到正确验签，字段细节可在认证流程后巩固。"
+    },
+    {
+      "id": "xl-network-953498c2bf2076e9",
+      "title": "JWT 令牌为什么能解决集群部署，什么是集群部署？",
+      "level": "important",
+      "reason": "独立验签如何适配多实例及其状态成本，是集群认证的典型深入。"
+    },
+    {
+      "id": "xl-network-3eb777c752dfe6fa",
+      "title": "jwt的缺点是什么？",
+      "level": "important",
+      "reason": "撤销、权限过期和载荷可读性是JWT选型时必须评估的局限。"
+    },
+    {
+      "id": "xl-network-6d0140c8ef106106",
+      "title": "JWT 令牌如果泄露了，怎么解决，JWT是怎么做的？",
+      "level": "important",
+      "reason": "重签不能撤销旧令牌，泄露处置需区分凭证和密钥，适合安全深入。"
+    },
+    {
+      "id": "xl-network-ea92ce37a5492a6b",
+      "title": "前端是如何存储JWT的？",
+      "level": "important",
+      "reason": "存储位置牵涉XSS、CSRF与刷新体验，是认证实现的重要取舍。"
+    },
+    {
+      "id": "xl-network-b7be416e92a2c738",
+      "title": "为什么有HTTP协议了?还要用RPC?",
+      "level": "important",
+      "reason": "HTTP协议与远程调用方式并不互斥，需理解契约和服务治理的价值。"
+    },
+    {
+      "id": "xl-network-265c64efe54c91f5",
+      "title": "HTTP长连接与WebSocket有什么区别？",
+      "level": "important",
+      "reason": "连接复用与双向业务消息职责不同，有助于实时推送场景选型。"
+    },
+    {
+      "id": "xl-network-e215aba15954e147",
+      "title": "什么是跨域？CORS 是怎么解决跨域问题的？",
+      "level": "must",
+      "reason": "同源限制、预检及凭证配置直接影响前后端联调和接口访问。"
+    },
+    {
+      "id": "xl-network-651933d458530dac",
+      "title": "正向代理和反向代理有什么区别？",
+      "level": "must",
+      "reason": "反向代理是后端服务入口的基本结构，需按两段连接理解故障。"
+    },
+    {
+      "id": "xl-network-1ff50b157ae2cfaa",
+      "title": "CDN 是怎么加速访问的？",
+      "level": "important",
+      "reason": "边缘缓存和回源是加速主线，缓存规则还关系到用户数据隔离。"
+    },
+    {
+      "id": "xl-network-97df74573f816acd",
+      "title": "Nginx有哪些负载均衡算法？",
+      "level": "important",
+      "reason": "轮询、权重和连接数等策略需结合负载与会话需求解释，配置细节可后学。"
+    },
+    {
+      "id": "xl-network-d8cb31b985b097fc",
+      "title": "Nginx位于七层网络结构中的哪一层？",
+      "level": "important",
+      "reason": "HTTP与stream模块对应不同代理层次，是理解四层七层负载的追问。"
+    },
+    {
+      "id": "xl-network-52e88a6234823d41",
+      "title": "一条 TCP 连接是由什么唯一确定的？",
+      "level": "must",
+      "reason": "四元组解释连接区分和端口复用，避免误判服务器连接数量上限。"
+    },
+    {
+      "id": "xl-network-9c2c43dd251f82bc",
+      "title": "说一下tcp的头部",
+      "level": "important",
+      "reason": "序号、确认号和窗口支撑可靠传输，首部位宽等细节不必先背全。"
+    },
+    {
+      "id": "xl-network-f2677b2d990f130c",
+      "title": "TCP三次握手过程说一下？",
+      "level": "must",
+      "reason": "三次握手是TCP建连主干，需说明序号确认和两端状态变化。"
+    },
+    {
+      "id": "xl-network-6664d945e75934a9",
+      "title": "tcp为什么需要三次握手建立连接？",
+      "level": "must",
+      "reason": "同步初始序号与拒绝旧连接说明握手必要性，不能只背收发能力正常。"
+    },
+    {
+      "id": "xl-network-5ffd0c537d3cebfa",
+      "title": "TCP 三次握手，客户端第三次发送的确认包丢失了发生什么？",
+      "level": "important",
+      "reason": "纯ACK不独立超时重传，是理解握手丢包与状态不同步的关键追问。"
+    },
+    {
+      "id": "xl-network-d49cd776c055224a",
+      "title": "服务端发送第二个报文后连接的状态进入什么状态",
+      "level": "important",
+      "reason": "SYN_RCVD是握手中间态，应结合完整流程理解而非孤立背状态名。"
+    },
+    {
+      "id": "xl-network-ca6617a83dde2d22",
+      "title": "三次握手和 accept 是什么关系？ accept 做了哪些事情？",
+      "level": "important",
+      "reason": "内核完成握手与应用取连接的分工，有助于理解服务端连接队列。"
+    },
+    {
+      "id": "xl-network-d8f368e75ee83884",
+      "title": "客户端发送的第一个 SYN 报文，服务器没有收到怎么办？",
+      "level": "important",
+      "reason": "SYN重传及建连超时是握手失败的基本分析，默认次数无需固定记忆。"
+    },
+    {
+      "id": "xl-network-283fb968836a2d3e",
+      "title": "服务器收到第一个 SYN 报文，回复的 SYN + ACK 报文丢失了怎么办？",
+      "level": "important",
+      "reason": "双端各自等待确认导致不同重传，是握手丢包后的典型推演。"
+    },
+    {
+      "id": "xl-network-b1274a3bd12274b3",
+      "title": "假设客户端重传了 SYN 报文，服务端这边又收到重复的 SYN 报文怎么办？",
+      "level": "optional",
+      "reason": "重复SYN在特定状态的处理偏协议边界，可在握手与重传主线后学。"
+    },
+    {
+      "id": "xl-network-cee846a441bab93b",
+      "title": "第一次握手，服务端收到 SYN 并回复 SYN + ACK 时，内部做了哪些工作？",
+      "level": "important",
+      "reason": "半连接与全连接队列决定建连压力位置，是服务端接入原理的深入。"
+    },
+    {
+      "id": "xl-network-5bb507a4621ebde6",
+      "title": "大量SYN包发送给服务端服务端会发生什么事情？",
+      "level": "important",
+      "reason": "半连接耗尽与SYN Cookies解释连接攻击，需区分应用处理不足。"
+    },
+    {
+      "id": "xl-network-68b4e1c9307be53a",
+      "title": "TCP 四次挥手过程说一下？",
+      "level": "must",
+      "reason": "双向发送分别关闭及主要状态，是理解连接生命周期的主干知识。"
+    },
+    {
+      "id": "xl-network-c6e63c002adf3bbe",
+      "title": "为什么 TCP 关闭连接通常需要四次挥手？",
+      "level": "must",
+      "reason": "确认FIN与应用结束发送时机不同，解释为何通常需要四次挥手。"
+    },
+    {
+      "id": "xl-network-c74637183daa4707",
+      "title": "第二次和第三次挥手能合并嘛",
+      "level": "important",
+      "reason": "ACK与FIN能否合并取决于关闭时机，是挥手流程的典型边界。"
+    },
+    {
+      "id": "xl-network-80c52ea3f4957f7d",
+      "title": "第三次挥手一直没发，会发生什么？",
+      "level": "optional",
+      "reason": "孤儿连接与FIN_WAIT_2内核超时细节可后学，先掌握正常关闭流程。"
+    },
+    {
+      "id": "xl-network-b3fb1f384b870808",
+      "title": "第二次和第三次挥手之间，主动断开的那端能干什么",
+      "level": "important",
+      "reason": "半关闭仍可接收数据，是理解TCP双向独立关闭的重要补充。"
+    },
+    {
+      "id": "xl-network-82fb1eae6a96f9ac",
+      "title": "断开连接时客户端 FIN 包丢失，服务端的状态是什么？",
+      "level": "important",
+      "reason": "FIN丢失时两端状态不同，需用确认重传推演而非假设同步关闭。"
+    },
+    {
+      "id": "xl-network-1bc7d06fc5832614",
+      "title": "为什么四次挥手之后要等2MSL?",
+      "level": "must",
+      "reason": "最后ACK丢失与旧报文隔离解释TIME_WAIT，是连接关闭的核心原理。"
+    },
+    {
+      "id": "xl-network-352fb980ca46e39f",
+      "title": "服务端出现大量的timewait有哪些原因?",
+      "level": "important",
+      "reason": "主动关闭、复用与超时共同影响连接状态，需先判断是否形成资源压力。"
+    },
+    {
+      "id": "xl-network-b7497e4a62e858be",
+      "title": "服务端出现大量 CLOSE_WAIT 是什么原因？",
+      "level": "important",
+      "reason": "长期CLOSE_WAIT通常关联应用未释放资源，是连接泄漏排查的重要场景。"
+    },
+    {
+      "id": "xl-network-62605cb468613a1d",
+      "title": "TCP和UDP区别是什么？",
+      "level": "must",
+      "reason": "可靠字节流和数据报的差异决定协议选择与消息边界处理方式。"
+    },
+    {
+      "id": "xl-network-d35593eaf8163df4",
+      "title": "TCP为什么可靠传输",
+      "level": "must",
+      "reason": "序号、确认、重传和窗口是TCP可靠性主线，还需知道业务确认边界。"
+    },
+    {
+      "id": "xl-network-6c66358b2b043490",
+      "title": "怎么用udp实现http？",
+      "level": "optional",
+      "reason": "在UDP上构建QUIC属于HTTP/3协议扩展，可在TCP与HTTP基础后补充。"
+    },
+    {
+      "id": "xl-network-ed46edf8019bbf88",
+      "title": "tcp粘包怎么解决？",
+      "level": "must",
+      "reason": "TCP不保留消息边界，应用分帧和持续解析是网络程序正确性的基础。"
+    },
+    {
+      "id": "xl-network-9202c17eb6c8537c",
+      "title": "TCP 流量控制和拥塞控制有什么区别？",
+      "level": "must",
+      "reason": "接收能力与网络容量是两种约束，理解窗口才能解释发送速率。"
+    },
+    {
+      "id": "xl-network-0115ca08618886c3",
+      "title": "TCP 接收窗口变成 0，会发生什么？",
+      "level": "important",
+      "reason": "零窗口探测和接收端不读数据，是传输停滞的典型边界分析。"
+    },
+    {
+      "id": "xl-network-4d8fb5ea77867937",
+      "title": "TCP 超时重传、快速重传和 SACK 有什么区别？",
+      "level": "important",
+      "reason": "不同丢包判断与缺口反馈机制，是可靠传输主线后的重要深入。"
+    },
+    {
+      "id": "xl-network-3c76266b81d61d50",
+      "title": "TCP 的 MSS 和 MTU 有什么区别？",
+      "level": "important",
+      "reason": "载荷与链路包大小的关系有助于理解分段分片，固定数值可后记。"
+    },
+    {
+      "id": "xl-network-9a62e52e252e121c",
+      "title": "TCP的拥塞控制介绍一下？",
+      "level": "important",
+      "reason": "需理解慢启动、避免和丢包退让，具体窗口演算可在可靠传输后巩固。"
+    },
+    {
+      "id": "xl-network-d00ff047e18131ab",
+      "title": "IP 地址和 MAC 地址有什么区别？",
+      "level": "important",
+      "reason": "路由寻址与当前链路交付分工，是理解跨网访问的基础补充。"
+    },
+    {
+      "id": "xl-network-9eb96f620d4ec4e8",
+      "title": "ARP 是什么？访问外网时查询谁的 MAC 地址？",
+      "level": "important",
+      "reason": "查询目标或网关MAC取决于路由，是链路转发的典型理解题。"
+    },
+    {
+      "id": "xl-network-38f8f62d6c1e2777",
+      "title": "ICMP 是什么？ping 和 traceroute 的原理是什么？",
+      "level": "important",
+      "reason": "探测报文与TTL解释连通诊断工具，也需知道探测不等于业务健康。"
+    },
+    {
+      "id": "xl-network-5ddedce13e95e4e1",
+      "title": "NAT 是什么？为什么内网多个设备能共用一个公网 IP？",
+      "level": "important",
+      "reason": "地址端口映射解释共享出口与入站限制，有助于部署连通性分析。"
+    },
+    {
+      "id": "xl-network-81b1ab3847551dff",
+      "title": "描述一下打开百度首页后发生的网络过程",
+      "level": "must",
+      "reason": "串联缓存、解析、建连、TLS与HTTP，是检查网络主干理解的综合场景。"
+    },
+    {
+      "id": "xl-network-eb47028b2ce8e45e",
+      "title": "网页非常慢转圈圈的时候，要定位问题需要从哪些角度？",
+      "level": "important",
+      "reason": "按解析、握手、后端等待和下载分段定位，比笼统归因网络更实用。"
+    },
+    {
+      "id": "xl-network-f1b61ab2a7b37a2d",
+      "title": "server a和server b，如何判断两个服务器正常连接？出错怎么办？",
+      "level": "important",
+      "reason": "传输保活、应用心跳与请求超时含义不同，影响故障发现与重连策略。"
+    },
+    {
+      "id": "xl-network-9eb60ab8bc4ad481",
+      "title": "服务端正常启动了，但是客户端请求不到有哪些原因?如何排查?",
+      "level": "must",
+      "reason": "监听地址、路由、访问策略和应用日志是后端服务连通排查的主干路径。"
+    },
+    {
+      "id": "xl-network-8c326938fcba0b91",
+      "title": "接口超时了，可以直接重试吗？",
+      "level": "must",
+      "reason": "超时结果未知，重试需幂等和次数预算，直接关系到业务正确性。"
+    },
+    {
+      "id": "xl-network-9be6b0d9a6513c95",
+      "title": "TCP 连接里，send 成功是不是说明对方收到数据了？",
+      "level": "must",
+      "reason": "本地发送成功与对端业务成功不同，是设计消息确认和重试的基本边界。"
+    },
+    {
+      "id": "xl-network-ee7ccbb827d59330",
+      "title": "服务器ping不通但是http能请求成功，会出现这种情况吗?什么原因造成的?",
+      "level": "important",
+      "reason": "ICMP与业务协议策略不同，排障不能只用ping判断服务可用。"
+    },
+    {
+      "id": "xl-network-845ccd4f7a818b0c",
+      "title": "什么是ddos攻击？怎么防范？",
+      "level": "important",
+      "reason": "需区分带宽、连接与应用资源耗尽，掌握防护思路而非专业清洗细节。"
+    },
+    {
+      "id": "xl-network-9d42bf9d1e5b052a",
+      "title": "SQL注入问题是什么？",
+      "level": "must",
+      "reason": "参数化查询与SQL结构隔离是数据库接口的基础正确性和安全要求。"
+    },
+    {
+      "id": "xl-network-06874b69109f49dd",
+      "title": "CSRF攻击是什么？",
+      "level": "must",
+      "reason": "自动携带凭证带来伪造请求风险，是Cookie认证方案必须掌握的防护。"
+    },
+    {
+      "id": "xl-network-289c565f42f6b9a2",
+      "title": "XSS攻击是什么？",
+      "level": "must",
+      "reason": "不可信内容执行与输出编码关系到Web数据安全，需区分XSS与CSRF。"
+    },
+    {
+      "id": "xl-network-7ae7d96aee5a0b29",
+      "title": "了解过DNS劫持吗？",
+      "level": "optional",
+      "reason": "解析链路劫持与DNSSEC等防护偏网络安全延伸，可在DNS和HTTPS后学。"
+    }
+  ]
+}

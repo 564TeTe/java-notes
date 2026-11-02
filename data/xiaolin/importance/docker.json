@@ -1,0 +1,138 @@
+{
+  "topicId": "docker",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-docker-eb9a81f3ba375c39",
+      "title": "docker底层依托于linux怎么实现资源隔离的？",
+      "level": "important",
+      "reason": "Namespace与cgroups解释隔离和资源限制的边界，应在容器基本模型后掌握。"
+    },
+    {
+      "id": "xl-docker-2493a06fd50dd208",
+      "title": "讲讲cgroup v2.0",
+      "level": "optional",
+      "reason": "统一层级与控制器细节偏向容器平台和内核管理，通用后端先了解用途。"
+    },
+    {
+      "id": "xl-docker-abc57517626576fd",
+      "title": "Docker 和虚拟机有什么区别？",
+      "level": "must",
+      "reason": "共享内核与独立客体系统的区别是理解容器隔离、开销和适用边界的基础。"
+    },
+    {
+      "id": "xl-docker-8608ffcdbd82ba23",
+      "title": "Docker 有哪几个核心组件？",
+      "level": "must",
+      "reason": "镜像、容器和仓库构成构建分发运行的基本流程，后续操作都依赖它。"
+    },
+    {
+      "id": "xl-docker-4c900741858214ae",
+      "title": "镜像和容器有什么区别？",
+      "level": "must",
+      "reason": "必须区分静态镜像与运行实例，理解删除容器与持久数据的关系。"
+    },
+    {
+      "id": "xl-docker-4beac1178f584777",
+      "title": "Docker 镜像的分层原理是什么？",
+      "level": "important",
+      "reason": "分层与可写层影响构建缓存和体积，应在能部署应用后理解其工作方式。"
+    },
+    {
+      "id": "xl-docker-56f68354a209db11",
+      "title": "Dockerfile 常用指令有哪些？",
+      "level": "must",
+      "reason": "打包Java应用需掌握基础镜像、复制文件、环境配置与启动指令。"
+    },
+    {
+      "id": "xl-docker-8f61131925479224",
+      "title": "Dockerfile 中 CMD 和 ENTRYPOINT 有什么区别？",
+      "level": "important",
+      "reason": "启动参数的覆盖与追加直接影响容器行为，是Dockerfile的关键追问。"
+    },
+    {
+      "id": "xl-docker-26d10a46ee7e6ff4",
+      "title": "Dockerfile 中 COPY 和 ADD 有什么区别？",
+      "level": "important",
+      "reason": "应理解额外解包和下载行为，保证构建过程明确可控。"
+    },
+    {
+      "id": "xl-docker-267e05ff1a4c78ef",
+      "title": "什么是多阶段构建（multi-stage build）？有什么好处？",
+      "level": "important",
+      "reason": "分离构建与运行环境能减少产物和依赖，属于镜像构建的实用优化。"
+    },
+    {
+      "id": "xl-docker-12e1cc07ebc54e02",
+      "title": "如何减小 Docker 镜像体积？",
+      "level": "important",
+      "reason": "需要结合基础镜像、分层缓存和构建产物取舍，适合部署基础后的优化练习。"
+    },
+    {
+      "id": "xl-docker-726e2455ac67c662",
+      "title": "Docker 容器数据持久化有哪些方式？",
+      "level": "must",
+      "reason": "容器可重建不代表业务数据可丢，必须区分数据卷、绑定挂载和临时存储。"
+    },
+    {
+      "id": "xl-docker-59a82d201da41c71",
+      "title": "Docker 的网络模式有哪些？",
+      "level": "must",
+      "reason": "服务互联和端口暴露依赖网络模式，应掌握bridge与host的基本边界。"
+    },
+    {
+      "id": "xl-docker-0318a1f9dd455a90",
+      "title": "同一个宿主机上的多个容器之间怎么通信？",
+      "level": "important",
+      "reason": "在网络模式基础上理解自定义网络和名称解析，避免依赖易变的容器IP。"
+    },
+    {
+      "id": "xl-docker-18921801a49121f8",
+      "title": "Docker Compose 是什么？什么场景用？",
+      "level": "important",
+      "reason": "便于复现应用、数据库和缓存的本地环境，应理解它与集群编排的边界。"
+    },
+    {
+      "id": "xl-docker-b12687d0c02bfaab",
+      "title": "Docker 常用命令有哪些？",
+      "level": "must",
+      "reason": "构建、启动、查看日志与停止容器是验证部署和排障的基本操作。"
+    },
+    {
+      "id": "xl-docker-a4bec7ad56456dda",
+      "title": "如何进入一个运行中的容器？",
+      "level": "must",
+      "reason": "诊断配置和文件时需会用exec启动独立进程，并理解attach的操作影响。"
+    },
+    {
+      "id": "xl-docker-84ca81f65062a20b",
+      "title": "容器启动后立刻退出，怎么排查？",
+      "level": "must",
+      "reason": "需从日志、退出码、主进程及资源限制定位原因，是容器部署基本排障。"
+    },
+    {
+      "id": "xl-docker-aa6c566f573b88bf",
+      "title": "docker commit 和 docker build 有什么区别？",
+      "level": "important",
+      "reason": "理解手工快照与可复现构建的差异，有助于维护可追溯的发布流程。"
+    },
+    {
+      "id": "xl-docker-e188c388d3a55f32",
+      "title": "docker run 的常用参数有哪些？",
+      "level": "must",
+      "reason": "端口、挂载、环境变量和资源参数决定应用能否按预期运行。"
+    },
+    {
+      "id": "xl-docker-6b2eb4a8f2710d4b",
+      "title": "Docker 和 Kubernetes 是什么关系？",
+      "level": "important",
+      "reason": "需区分镜像构建、容器运行与集群编排，深入控制面留待云原生岗位。"
+    },
+    {
+      "id": "xl-docker-85e899c61fd194b1",
+      "title": "如何清理 Docker 的无用镜像、容器和卷？",
+      "level": "important",
+      "reason": "资源清理有数据损失边界，应理解各类prune作用范围后再执行。"
+    }
+  ]
+}

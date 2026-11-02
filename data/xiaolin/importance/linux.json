@@ -1,0 +1,132 @@
+{
+  "topicId": "linux",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-linux-3b4288f9022036f5",
+      "title": "Linux的常用命令了解过哪些？",
+      "level": "must",
+      "reason": "文件、进程、日志和网络命令是部署与排查 Java 服务的基本工具。"
+    },
+    {
+      "id": "xl-linux-a2312489c8c8df13",
+      "title": "ps命令里都有哪些选项，ps展示哪些东西？",
+      "level": "important",
+      "reason": "应能读懂进程输出并选对查看范围，完整参数和字段细节放在二轮巩固。"
+    },
+    {
+      "id": "xl-linux-7d397aa739f47ba2",
+      "title": "top命令会展示什么东西，里面每一项都是呈现什么样的数据？",
+      "level": "important",
+      "reason": "需理解负载、CPU和内存指标的含义，避免仅记命令却不会分析输出。"
+    },
+    {
+      "id": "xl-linux-f524af24e7dd5c7d",
+      "title": "已知一个进程名，如何杀掉这个进程？",
+      "level": "must",
+      "reason": "服务维护需区分优雅终止与强制结束，避免误杀和绕过资源清理。"
+    },
+    {
+      "id": "xl-linux-7b9edd5a133b74d0",
+      "title": "linux 如何查看进程状态？",
+      "level": "must",
+      "reason": "定位运行、阻塞及僵尸进程是基本排障步骤，应能实际查看并解释状态。"
+    },
+    {
+      "id": "xl-linux-ea78245509e2d787",
+      "title": "linux 如何查看线程状态？",
+      "level": "must",
+      "reason": "Java CPU异常和线程阻塞排查要关联系统线程与JVM线程，属于实用基础。"
+    },
+    {
+      "id": "xl-linux-86a47465439f769e",
+      "title": "如何查看网络连接情况？",
+      "level": "must",
+      "reason": "服务连接状态是网络排障入口，应会查看连接、监听端口与所属进程。"
+    },
+    {
+      "id": "xl-linux-a5bad414a3844cf7",
+      "title": "怎么查看哪个端口被哪个进程占用？",
+      "level": "must",
+      "reason": "端口冲突和服务未监听都需先定位持有进程，是部署排障基本操作。"
+    },
+    {
+      "id": "xl-linux-49fe36d78fadec0c",
+      "title": "端口通不通用什么命令？",
+      "level": "must",
+      "reason": "需区分主机可达与TCP端口可达，才能正确排查应用连接失败。"
+    },
+    {
+      "id": "xl-linux-18ec8e59653731c2",
+      "title": "top 命令查看是多少个 CPU 核心？",
+      "level": "optional",
+      "reason": "属于交互快捷键细节，知道可按核心观察即可，具体按键可随用随查。"
+    },
+    {
+      "id": "xl-linux-6d8745c8f89bdc8f",
+      "title": "修改文件权限用什么命令？",
+      "level": "must",
+      "reason": "读写执行权限影响脚本、日志和服务启动，应掌握chmod及最小权限。"
+    },
+    {
+      "id": "xl-linux-1dad25d346452cc6",
+      "title": "top 命令和 free 命令都可以查看内存，有什么区别？",
+      "level": "important",
+      "reason": "用于厘清进程占用与系统可用内存口径，避免把缓存误判为内存不足。"
+    },
+    {
+      "id": "xl-linux-a5634bba447e6948",
+      "title": "用shell命令替换一个文件中的字符串",
+      "level": "important",
+      "reason": "配置和日志处理会用到文本替换，应理解匹配范围与原地修改的影响。"
+    },
+    {
+      "id": "xl-linux-770b15b253ded8ab",
+      "title": "sed和awk有什么区别？",
+      "level": "important",
+      "reason": "理解流式编辑与按字段计算的区别，有助于选择合适的日志处理工具。"
+    },
+    {
+      "id": "xl-linux-72e4ed77ccd35685",
+      "title": "查找日志中某个字符串出现的次数 / 匹配行的长度？",
+      "level": "important",
+      "reason": "用于训练筛选、计数和文本管道，需分清匹配次数与匹配行数。"
+    },
+    {
+      "id": "xl-linux-f2b07c2995cb776c",
+      "title": "linux中有一个日志文件，日志文件中记录了访问请求的信息，第一列是访问的日期，第二列是请求的ip，第三列是请求的耗时，写一条shell命令来查到请求耗时最高的10条记录",
+      "level": "important",
+      "reason": "把排序和截取用于慢请求分析，是基本命令的组合应用，可在二轮练熟。"
+    },
+    {
+      "id": "xl-linux-e8a355692ff3eedc",
+      "title": "假如cpu跑到100%，你的解决思路是什么？",
+      "level": "must",
+      "reason": "应能从进程定位到线程和栈，再判断忙循环、GC或其他CPU热点。"
+    },
+    {
+      "id": "xl-linux-25648bdeb0b863df",
+      "title": "Linux 服务器当中如何查看负载情况？通过什么指标进行查看？",
+      "level": "must",
+      "reason": "性能排查必须分清平均负载与CPU利用率，避免把等待误当纯计算瓶颈。"
+    },
+    {
+      "id": "xl-linux-a85f4025831a7301",
+      "title": "怎么判断服务器内存是否够用？如何查看服务器性能瓶颈是否是内存？",
+      "level": "must",
+      "reason": "应结合available、换页和OOM证据判断压力，不能只看free数值。"
+    },
+    {
+      "id": "xl-linux-898dd1c39c878888",
+      "title": "如何判断内存是否是满的情况？通过什么指标判断内存的使用率？",
+      "level": "must",
+      "reason": "与内存瓶颈判断同属主干，应识别缓存可回收空间和实际内存压力。"
+    },
+    {
+      "id": "xl-linux-a63887b10a799aaa",
+      "title": "怎么判断操作系统有没有在内存替换？或者说怎么统计内存替换的频率？",
+      "level": "important",
+      "reason": "换页指标用于进一步确认内存抖动，应在掌握整体内存判断后学习。"
+    }
+  ]
+}

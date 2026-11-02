@@ -1,0 +1,324 @@
+{
+  "topicId": "data",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-data-6295072de99ebf05",
+      "title": "了解哪些数据结构？",
+      "level": "must",
+      "reason": "掌握各类结构的访问特征和适用场景，是集合选型与算法表达的基础。"
+    },
+    {
+      "id": "xl-data-79abbc7416229204",
+      "title": "数组和链表区别是什么？",
+      "level": "must",
+      "reason": "连续存储、定位成本与指针修改决定集合操作的真实复杂度。"
+    },
+    {
+      "id": "xl-data-583d4f788580a755",
+      "title": "为什么数组查询的复杂度为O(1)？",
+      "level": "must",
+      "reason": "需区分按下标访问和按值查找，才能正确解释数组的性能。"
+    },
+    {
+      "id": "xl-data-fa94170195c96d6d",
+      "title": "动态数组怎么扩容？为什么尾部插入的均摊时间复杂度是 O(1)？",
+      "level": "important",
+      "reason": "扩容复制与均摊分析解释ArrayList尾插成本，是数组基础的进一步追问。"
+    },
+    {
+      "id": "xl-data-e201a88502948fad",
+      "title": "说一下队列和栈的区别",
+      "level": "must",
+      "reason": "先进先出与后进先出是任务排队、遍历和递归实现的基础语义。"
+    },
+    {
+      "id": "xl-data-34346f0fdcf17bf0",
+      "title": "介绍一下数据结构中的栈？怎么用 java 实现？",
+      "level": "must",
+      "reason": "能实现入栈出栈并处理空栈，是基本编码能力，也应会用Deque。"
+    },
+    {
+      "id": "xl-data-cb425c85ff56080c",
+      "title": "如何使用两个栈实现队列？",
+      "level": "important",
+      "reason": "双栈倒序与均摊成本训练结构组合，宜在栈和队列基础后掌握。"
+    },
+    {
+      "id": "xl-data-9874b96ba38327b2",
+      "title": "常见的队列有哪些及应用场景？",
+      "level": "important",
+      "reason": "理解双端、循环和优先级队列差异，有助于按任务和缓冲需求选型。"
+    },
+    {
+      "id": "xl-data-fed2b087ade43173",
+      "title": "循环队列怎么判断队空和队满？",
+      "level": "important",
+      "reason": "队空队满的区分是环形缓冲实现的关键边界，适合二轮练习。"
+    },
+    {
+      "id": "xl-data-49ad33295b3311d4",
+      "title": "平衡二叉树结构是怎么样的？",
+      "level": "important",
+      "reason": "树高与平衡约束是理解搜索树性能的前提，旋转细节可后续深入。"
+    },
+    {
+      "id": "xl-data-500bd347c7c783cb",
+      "title": "红黑树说一下，跳表说一下？",
+      "level": "important",
+      "reason": "红黑树平衡与跳表索引帮助解释有序集合实现，需掌握原理与复杂度。"
+    },
+    {
+      "id": "xl-data-6ccc3721dcece139",
+      "title": "你知道什么地方用了红黑树和跳表吗？",
+      "level": "important",
+      "reason": "联系TreeMap与Redis有序集合，能把平衡结构原理落实到使用场景。"
+    },
+    {
+      "id": "xl-data-d8e4f3ad8dccff3c",
+      "title": "跳表时间复杂度？",
+      "level": "important",
+      "reason": "需区分期望和最坏复杂度，范围查询还要计入返回元素的成本。"
+    },
+    {
+      "id": "xl-data-b411bc69265f4d1e",
+      "title": "红黑树的数据结构介绍一下？",
+      "level": "important",
+      "reason": "颜色约束如何限制树高应能解释，完整插入删除调整不必优先手写。"
+    },
+    {
+      "id": "xl-data-486cc888d07d4db8",
+      "title": "红黑树和AVL树相比查询性能好还是插入性能好一些？",
+      "level": "optional",
+      "reason": "两类平衡树旋转次数与维护开销偏结构实现比较，可在搜索树主干后学。"
+    },
+    {
+      "id": "xl-data-b50a1d339a74167c",
+      "title": "二叉搜索树查找最坏的时间复杂度是多少，为什么会这样？用什么结构解决？",
+      "level": "must",
+      "reason": "退化链表解释为何需要平衡树，也是分析最坏复杂度的基础。"
+    },
+    {
+      "id": "xl-data-eb53d09ba172127e",
+      "title": "B+树的特点是什么？",
+      "level": "must",
+      "reason": "多路分支、叶子有序链接解释数据库索引的低树高与范围扫描。"
+    },
+    {
+      "id": "xl-data-340a466576b5751d",
+      "title": "B+树和B树有什么不一样，B+树的叶子节点和非叶子节点有什么不一样，非叶子节点会不会存数据？",
+      "level": "must",
+      "reason": "叶子与非叶子存储差异决定索引查找路径和范围查询能力。"
+    },
+    {
+      "id": "xl-data-7ffdae569d2ffa96",
+      "title": "红黑树，b树，b+树有什么区别？",
+      "level": "important",
+      "reason": "内存结构与页存储的取舍是索引原理的深入比较，应避免绝对性能结论。"
+    },
+    {
+      "id": "xl-data-a78315d5d79faee8",
+      "title": "堆是什么？",
+      "level": "must",
+      "reason": "堆性质和完全二叉树布局是优先队列、TopK和堆排序的基础。"
+    },
+    {
+      "id": "xl-data-b6f74494a53ab8f1",
+      "title": "堆的常见操作复杂度是多少？为什么建堆是 O(n)？",
+      "level": "important",
+      "reason": "操作成本与自底向上建堆分析，是理解堆性能的重要深入。"
+    },
+    {
+      "id": "xl-data-5d587491ec24f985",
+      "title": "前缀树是什么？有什么应用？",
+      "level": "important",
+      "reason": "公共前缀检索与空间代价适合字符串结构扩展，优先于复杂实现优化。"
+    },
+    {
+      "id": "xl-data-7ee2e2c902eeccc7",
+      "title": "LRU是什么？如何实现？",
+      "level": "must",
+      "reason": "哈希表配合双向链表是缓存淘汰的主干方案，需能独立解释和实现。"
+    },
+    {
+      "id": "xl-data-705b3e7358e033a6",
+      "title": "布隆过滤器怎么设计？时间复杂度？",
+      "level": "important",
+      "reason": "位数组、误判方向及删除限制决定过滤器能否正确用于业务。"
+    },
+    {
+      "id": "xl-data-c58a0fbe2eef336a",
+      "title": "说几个你懂的排序算法，并说明其时间空间复杂度",
+      "level": "must",
+      "reason": "应能比较主流排序的时间、空间和稳定性，支撑算法方案选择。"
+    },
+    {
+      "id": "xl-data-0e16256a5bff4ec4",
+      "title": "讲一下冒泡排序算法",
+      "level": "important",
+      "reason": "相邻交换和提前结束较易理解，优先级低于快排与归并等主干排序。"
+    },
+    {
+      "id": "xl-data-681ed7abf5b968f5",
+      "title": "讲一下快排原理",
+      "level": "must",
+      "reason": "划分、递归边界和平均复杂度是分治排序的核心，应能独立实现。"
+    },
+    {
+      "id": "xl-data-1f2bbf2693ccfb18",
+      "title": "堆排序算法原理，稳定吗？",
+      "level": "important",
+      "reason": "建堆和缩小堆区间体现堆的应用，需理解交换为何破坏稳定性。"
+    },
+    {
+      "id": "xl-data-8b1fff6e3a669fa9",
+      "title": "归并排序和快速排序的使用场景",
+      "level": "important",
+      "reason": "稳定性、内存和最坏性能的取舍，比单纯背排序速度更有实际意义。"
+    },
+    {
+      "id": "xl-data-6ebbb89fec4bdfb3",
+      "title": "什么是排序稳定性？",
+      "level": "important",
+      "reason": "相同键的相对顺序影响多关键字排序，是选排序方案的关键属性。"
+    },
+    {
+      "id": "xl-data-31c7f484274f9a6e",
+      "title": "稳定和不稳定排序算法有什么特点？",
+      "level": "important",
+      "reason": "稳定性影响组合排序语义，但不能据此判断算法快慢。"
+    },
+    {
+      "id": "xl-data-f22f934aad34892d",
+      "title": "说说快排流程，时间复杂度",
+      "level": "must",
+      "reason": "应能说明每层划分工作与递归规模，准确区分平均和最坏成本。"
+    },
+    {
+      "id": "xl-data-a554e2e9168c97c2",
+      "title": "快排为什么时间复杂度最差是O（n^2）",
+      "level": "important",
+      "reason": "极端划分和重复元素解释快排退化，是主干流程后的重要边界。"
+    },
+    {
+      "id": "xl-data-476a865a1a1ef7cc",
+      "title": "快排这么强，那冒泡排序还有必要吗？",
+      "level": "optional",
+      "reason": "冒泡与快排的特定适用性辩论可后学，先掌握主要排序原理与成本。"
+    },
+    {
+      "id": "xl-data-61be13f815641242",
+      "title": "如果要对一个很大的数据集，进行排序，而没办法一次性在内存排序，这时候怎么办？",
+      "level": "important",
+      "reason": "内存不足时的分块排序和多路归并是海量数据处理的典型思路。"
+    },
+    {
+      "id": "xl-data-1c8ec5a9ab13cff3",
+      "title": "数组长度为N，找出最大的前K个值，怎么设计这个算法？时间复杂度是多少",
+      "level": "must",
+      "reason": "小顶堆与快速选择代表不同规模下的取舍，是基本算法设计能力。"
+    },
+    {
+      "id": "xl-data-ba8f24deef887c98",
+      "title": "哈希表的原理是什么？哈希冲突怎么解决？",
+      "level": "must",
+      "reason": "哈希映射、冲突和扩容决定HashMap等结构的平均性能与边界。"
+    },
+    {
+      "id": "xl-data-e119abbdfa5394ba",
+      "title": "归并排序的原理是什么？怎么实现？",
+      "level": "must",
+      "reason": "分治、合并与稳定性是基础排序主线，需会说明实现和额外空间。"
+    },
+    {
+      "id": "xl-data-fd7c069a32679caa",
+      "title": "二分查找怎么实现？写代码时容易出哪些坑？",
+      "level": "must",
+      "reason": "有序性、区间收缩和边界处理是基础查找算法的必要能力。"
+    },
+    {
+      "id": "xl-data-2b237e319f9dc817",
+      "title": "有重复元素时，怎么二分查找第一个大于等于目标值的位置？",
+      "level": "important",
+      "reason": "重复元素下的边界收缩考查区间不变量，适合二分基础后的巩固。"
+    },
+    {
+      "id": "xl-data-91af575ef4282a1e",
+      "title": "DFS 和 BFS 有什么区别？分别在什么场景用？",
+      "level": "must",
+      "reason": "栈与队列驱动的遍历是树图问题主干，需理解等权最短路边界。"
+    },
+    {
+      "id": "xl-data-ccff871ce91c7380",
+      "title": "图一般怎么存储？邻接矩阵和邻接表有什么区别？",
+      "level": "important",
+      "reason": "稀疏与稠密图的存储成本影响遍历复杂度，是图算法的重要配套。"
+    },
+    {
+      "id": "xl-data-577c365f7b7f89a3",
+      "title": "如何反转一个链表？",
+      "level": "must",
+      "reason": "指针保存与反向连接是链表基本操作，需能处理空链表和单节点。"
+    },
+    {
+      "id": "xl-data-a113d7f402655edb",
+      "title": "如何判断一个链表是否有环？如何找到环的入口节点？",
+      "level": "important",
+      "reason": "快慢指针和入口推导是链表题的典型深入，需区分节点引用与值。"
+    },
+    {
+      "id": "xl-data-5db8d70907e8a5c2",
+      "title": "二叉树有几种遍历方式？分别怎么实现？",
+      "level": "must",
+      "reason": "递归、显式栈和层序队列是树操作的基本能力，应能独立实现。"
+    },
+    {
+      "id": "xl-data-1c202a34c463582d",
+      "title": "滑动窗口是什么？为什么有些嵌套循环仍然是 O(n)？",
+      "level": "must",
+      "reason": "维护连续区间及指针总移动量，是数组字符串算法的主干技巧。"
+    },
+    {
+      "id": "xl-data-83622358f65ebbbe",
+      "title": "单调栈是什么？适合解决什么问题？",
+      "level": "important",
+      "reason": "寻找相邻更大元素与均摊分析是栈基础后的典型算法扩展。"
+    },
+    {
+      "id": "xl-data-31464c86eb7bc311",
+      "title": "拓扑排序是什么？怎么判断任务依赖中是否有环？",
+      "level": "important",
+      "reason": "任务依赖排序与有向环检测有清晰场景，需理解入度和处理数量。"
+    },
+    {
+      "id": "xl-data-ee78fa308d408596",
+      "title": "并查集是什么？路径压缩和按大小合并有什么作用？",
+      "level": "important",
+      "reason": "集合合并与路径压缩适合连通性问题，宜在树图遍历之后学习。"
+    },
+    {
+      "id": "xl-data-e9d735158eee0122",
+      "title": "什么是动态规划？典型的动态规划问题有哪些？",
+      "level": "must",
+      "reason": "状态定义、转移和边界是算法面试的基础思想，应能解释典型实例。"
+    },
+    {
+      "id": "xl-data-10a2f68fee846fb0",
+      "title": "0-1 背包和完全背包有什么区别？为什么一维 DP 的遍历方向不同？",
+      "level": "important",
+      "reason": "滚动数组的方向决定物品能否重复使用，是动态规划正确性的重要边界。"
+    },
+    {
+      "id": "xl-data-30cc976210012ced",
+      "title": "时间复杂度和空间复杂度怎么分析？",
+      "level": "must",
+      "reason": "正确分析循环、递归和辅助空间，是所有数据结构与算法答案的基础。"
+    },
+    {
+      "id": "xl-data-4a8c1c212c7dcb86",
+      "title": "贪心算法和动态规划有什么区别？",
+      "level": "important",
+      "reason": "贪心需要证明选择成立，DP需要完整状态，有助于避免机械套题。"
+    }
+  ]
+}

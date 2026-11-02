@@ -1,0 +1,444 @@
+{
+  "topicId": "juc",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-juc-0b32ef4151b90c28",
+      "title": "Java 的内存模型（JMM）介绍一下",
+      "level": "must",
+      "reason": "可见性、原子性、有序性与 happens-before，是解释所有共享变量并发行为的基础。"
+    },
+    {
+      "id": "xl-juc-03913f78985b4181",
+      "title": "java多线程是什么？需要注意什么？",
+      "level": "must",
+      "reason": "线程共享与独立状态、数据竞争及资源成本，是开始并发编程的前提。"
+    },
+    {
+      "id": "xl-juc-03f2da06797c4e6d",
+      "title": "java里面的线程和操作系统的线程一样吗？",
+      "level": "important",
+      "reason": "平台线程与原生线程的映射解释资源开销，虚拟线程需结合项目版本补充。"
+    },
+    {
+      "id": "xl-juc-4b65cea6caaed93e",
+      "title": "使用多线程要注意哪些问题？",
+      "level": "must",
+      "reason": "原子性、可见性和有序性决定并发正确性，必须能联系代码识别风险。"
+    },
+    {
+      "id": "xl-juc-3006c227e114ef06",
+      "title": "保证数据的一致性有哪些方案呢？",
+      "level": "important",
+      "reason": "事务、互斥和版本校验保护的范围不同，需要按线程内外的数据边界选择。"
+    },
+    {
+      "id": "xl-juc-df7a6c6fc7febe56",
+      "title": "线程的创建方式有哪些?",
+      "level": "must",
+      "reason": "任务接口、执行线程和异步结果需分清，是启动并管理并发任务的基础。"
+    },
+    {
+      "id": "xl-juc-ae3d769156a5ba0b",
+      "title": "怎么启动线程 ？",
+      "level": "must",
+      "reason": "start 与直接调用 run 的语义不同，还必须理解线程不能重复启动。"
+    },
+    {
+      "id": "xl-juc-68b5767311272aa3",
+      "title": "如何停止一个线程的运行?",
+      "level": "must",
+      "reason": "停止线程要协作取消并清理资源，错误强停或吞中断会破坏程序状态。"
+    },
+    {
+      "id": "xl-juc-13454256c43b66ac",
+      "title": "调用 interrupt 是如何让线程抛出异常的?",
+      "level": "must",
+      "reason": "中断请求与异常响应取决于阻塞 API，直接关系取消任务能否正确退出。"
+    },
+    {
+      "id": "xl-juc-39c0b1b013c675ef",
+      "title": "Java线程的状态有哪些？",
+      "level": "must",
+      "reason": "线程状态及转换是理解等待、锁竞争和线程转储的基础。"
+    },
+    {
+      "id": "xl-juc-21d16ed082b05218",
+      "title": "sleep 和 wait的区别是什么？",
+      "level": "must",
+      "reason": "等待是否释放锁与恢复条件不同，是正确编写线程协作的核心。"
+    },
+    {
+      "id": "xl-juc-6cfc66e921ee77d6",
+      "title": "sleep会释放cpu吗？",
+      "level": "important",
+      "reason": "让出 CPU 不等于释放锁，是休眠机制在锁竞争中的具体边界。"
+    },
+    {
+      "id": "xl-juc-fb83369fabeaf982",
+      "title": "blocked和waiting有啥区别",
+      "level": "must",
+      "reason": "监视器阻塞与条件等待原因不同，必须结合线程栈判断等待对象。"
+    },
+    {
+      "id": "xl-juc-0e37e54839f03a11",
+      "title": "wait 状态下的线程如何恢复到 RUNNABLE 状态?",
+      "level": "must",
+      "reason": "唤醒后仍需重新获取锁并检查条件，是避免错误恢复与丢失通知的基础。"
+    },
+    {
+      "id": "xl-juc-0f62508ddd076a1a",
+      "title": "notify 和 notifyAll 的区别?",
+      "level": "must",
+      "reason": "单个通知与全部通知影响多条件协作能否推进，需要理解重新竞争锁。"
+    },
+    {
+      "id": "xl-juc-976a0769c210673e",
+      "title": "notify 选择哪个线程?",
+      "level": "important",
+      "reason": "通知对象没有顺序保证，要求固定顺序时必须另行表达条件与状态。"
+    },
+    {
+      "id": "xl-juc-98820704a68f4250",
+      "title": "不同的线程之间如何通信？",
+      "level": "must",
+      "reason": "共享状态、条件等待和阻塞队列支撑线程协作，需要能正确传递状态。"
+    },
+    {
+      "id": "xl-juc-9d3391228ef39832",
+      "title": "线程间通信方式有哪些？",
+      "level": "must",
+      "reason": "线程协作要明确等待条件和同步工具，不能仅靠启动顺序或休眠。"
+    },
+    {
+      "id": "xl-juc-90fd01a420ac593b",
+      "title": "如何停止一个线程？",
+      "level": "must",
+      "reason": "中断和标志位都依赖任务配合，掌握停止与资源解除阻塞是生命周期基础。"
+    },
+    {
+      "id": "xl-juc-f900739dab4cd1ec",
+      "title": "Go 的协程和 Java 的线程有啥区别？",
+      "level": "optional",
+      "reason": "Go 调度与 Java 线程的跨语言比较偏拓展，应先学会本语言的并发机制。"
+    },
+    {
+      "id": "xl-juc-5db638c1f5c40569",
+      "title": "juc包下你常用的类？",
+      "level": "important",
+      "reason": "将线程池、并发集合和同步器按用途串联，有助于从问题选择合适工具。"
+    },
+    {
+      "id": "xl-juc-00b1034127596ee9",
+      "title": "ConcurrentHashMap 是怎么保证线程安全的？",
+      "level": "must",
+      "reason": "并发 Map 的桶级更新与可见性是核心原理，还必须识别复合操作的边界。"
+    },
+    {
+      "id": "xl-juc-5dcd64419b1f38ff",
+      "title": "怎么保证多线程安全？",
+      "level": "must",
+      "reason": "互斥、原子更新与状态隔离各有保护范围，需能覆盖完整业务操作。"
+    },
+    {
+      "id": "xl-juc-83658daa521f74fe",
+      "title": "Java中有哪些常用的锁，在什么场景下使用？",
+      "level": "must",
+      "reason": "锁的互斥范围、超时与中断能力决定基本选型，高级读锁可按场景深化。"
+    },
+    {
+      "id": "xl-juc-8fdf8953b0616299",
+      "title": "怎么在实践中用锁的？",
+      "level": "must",
+      "reason": "同一把锁保护共享状态并在 finally 解锁，是使用锁的基本正确性要求。"
+    },
+    {
+      "id": "xl-juc-172a3753a4720455",
+      "title": "Java 并发工具你知道哪些？",
+      "level": "important",
+      "reason": "倒计时、屏障、许可与异步结果处理不同协作需求，适合在基础同步后掌握。"
+    },
+    {
+      "id": "xl-juc-b7522e4a9f97f6b8",
+      "title": "CountDownLatch 是做什么的讲一讲？",
+      "level": "important",
+      "reason": "等待多项操作完成是典型协作场景，需掌握倒计时、异常与结果的区别。"
+    },
+    {
+      "id": "xl-juc-40bd517fba66717c",
+      "title": "CountDownLatch 和 CyclicBarrier 有什么区别？",
+      "level": "important",
+      "reason": "一次完成等待和分阶段会合的语义不同，还要考虑屏障失败与池容量。"
+    },
+    {
+      "id": "xl-juc-05a4ffc42d5507a4",
+      "title": "synchronized和reentrantlock及其应用场景？",
+      "level": "must",
+      "reason": "自动解锁、可中断获取与条件队列决定两种互斥锁的实际使用取舍。"
+    },
+    {
+      "id": "xl-juc-4f95e42b4cd66806",
+      "title": "除了用synchronized，还有什么方法可以实现线程同步？",
+      "level": "must",
+      "reason": "原子类、显式锁和状态发布各自解决不同同步需求，不能相互无条件替代。"
+    },
+    {
+      "id": "xl-juc-0ccda1fcc7e33a57",
+      "title": "synchronized锁静态方法和普通方法区别？",
+      "level": "must",
+      "reason": "实例锁与类锁是不同对象，选错锁会让共享数据失去互斥保护。"
+    },
+    {
+      "id": "xl-juc-fc38a918052aa3f5",
+      "title": "synchronized和reentrantlock区别？",
+      "level": "must",
+      "reason": "内置锁与显式锁的释放、超时和中断差异，是并发工具选择的基础。"
+    },
+    {
+      "id": "xl-juc-9900674225e0fb30",
+      "title": "怎么理解可重入锁？",
+      "level": "must",
+      "reason": "同线程可重复获取及成对释放，是嵌套同步调用不会自锁的关键。"
+    },
+    {
+      "id": "xl-juc-0773dfcea928c9a4",
+      "title": "synchronized 支持重入吗？如何实现的?",
+      "level": "must",
+      "reason": "synchronized 的重入语义关系嵌套调用正确性，具体底层计数表示可随后了解。"
+    },
+    {
+      "id": "xl-juc-f3151cefb8649964",
+      "title": "synchronized锁升级的过程讲一下",
+      "level": "optional",
+      "reason": "偏向锁等完整升级链依赖历史 HotSpot 版本，应晚于互斥语义和竞争原理。"
+    },
+    {
+      "id": "xl-juc-26d93b78e98c6ea1",
+      "title": "JVM对Synchornized的优化？",
+      "level": "important",
+      "reason": "锁消除、粗化和自旋解释同步性能，需结合逃逸与竞争而非背固定流程。"
+    },
+    {
+      "id": "xl-juc-40766382817ef25c",
+      "title": "介绍一下AQS",
+      "level": "important",
+      "reason": "同步状态、等待队列和唤醒组成锁框架，适合在会用锁后深入理解。"
+    },
+    {
+      "id": "xl-juc-dc8eaf10f6394718",
+      "title": "CAS 和 AQS 有什么关系？",
+      "level": "important",
+      "reason": "CAS 提供原子步骤，AQS 组织排队与等待，分清层次有助于理解锁实现。"
+    },
+    {
+      "id": "xl-juc-01993a7d3cf63864",
+      "title": "如何用 AQS 实现一个可重入的公平锁？",
+      "level": "optional",
+      "reason": "自行实现完整的公平重入锁属于同步器源码拓展，应先掌握现成锁的语义。"
+    },
+    {
+      "id": "xl-juc-4d9f3d906282ed45",
+      "title": "Threadlocal作用，原理，具体里面存的key value是啥，会有什么问题，如何解决?",
+      "level": "must",
+      "reason": "线程上下文隔离、弱键强值与及时 remove，直接关系内存泄漏和请求串用。"
+    },
+    {
+      "id": "xl-juc-d9386dc40edb26e9",
+      "title": "悲观锁和乐观锁的区别？",
+      "level": "must",
+      "reason": "先互斥与更新时校验是两类基本并发控制，需理解冲突处理和适用范围。"
+    },
+    {
+      "id": "xl-juc-77cde823d4751a41",
+      "title": "Java中想实现一个乐观锁，都有哪些方式？",
+      "level": "important",
+      "reason": "原子比较和版本校验连接内存与业务乐观控制，需要保证检查更新整体原子。"
+    },
+    {
+      "id": "xl-juc-a5f7ec0b08f00331",
+      "title": "CAS 有什么缺点？",
+      "level": "important",
+      "reason": "ABA、重试成本和多变量约束是 CAS 的使用边界，适合在原子操作后深化。"
+    },
+    {
+      "id": "xl-juc-aacc1ae12af891e9",
+      "title": "为什么不能所有的锁都用CAS？",
+      "level": "important",
+      "reason": "复杂临界区与长时间竞争需要等待协调，理解限制才能合理组合 CAS 和锁。"
+    },
+    {
+      "id": "xl-juc-f8e57a35a7ef1edb",
+      "title": "CAS 有什么问题，Java是怎么解决的？",
+      "level": "important",
+      "reason": "带版本的引用比较能识别状态回变，需理解它针对的 ABA 条件与局限。"
+    },
+    {
+      "id": "xl-juc-bffa47ddbefdadf4",
+      "title": "AtomicLong 和 LongAdder 有什么区别？",
+      "level": "important",
+      "reason": "分散计数提高竞争下吞吐，但不能提供原子快照，需按统计或序号需求选用。"
+    },
+    {
+      "id": "xl-juc-3cf54a2ca8a1a8b4",
+      "title": "voliatle关键字有什么作用？",
+      "level": "must",
+      "reason": "volatile 的发布与可见性语义是并发主干，必须同时说明不保证复合原子性。"
+    },
+    {
+      "id": "xl-juc-4756858be97eaff3",
+      "title": "指令重排序的原理是什么？",
+      "level": "important",
+      "reason": "单线程语义与跨线程观察的差别解释重排序，适合连接 JMM 与安全发布。"
+    },
+    {
+      "id": "xl-juc-69411483131d70ba",
+      "title": "volatile可以保证线程安全吗？",
+      "level": "must",
+      "reason": "标志发布与复合更新的要求不同，误用 volatile 会直接造成丢失更新。"
+    },
+    {
+      "id": "xl-juc-5d523fde41e9ee1c",
+      "title": "volatile和sychronized比较？",
+      "level": "must",
+      "reason": "可见性与互斥能力不同，是判断应使用状态字段还是完整临界区的基础。"
+    },
+    {
+      "id": "xl-juc-cd3f8b4f69ba376c",
+      "title": "什么是公平锁和非公平锁？",
+      "level": "important",
+      "reason": "排队优先与允许插队影响等待时间和吞吐，是锁使用后的重要取舍。"
+    },
+    {
+      "id": "xl-juc-cfe6f784c9f72633",
+      "title": "非公平锁吞吐量为什么比公平锁大？",
+      "level": "important",
+      "reason": "运行线程抢占空闲锁可减少交接空档，但吞吐与饥饿需要结合负载评估。"
+    },
+    {
+      "id": "xl-juc-bf6e031721db8b03",
+      "title": "Synchronized是公平锁吗？",
+      "level": "important",
+      "reason": "内置锁没有公平保证，业务顺序不能依赖其获取顺序，需要补充明确协调。"
+    },
+    {
+      "id": "xl-juc-f77a3de717d80b4a",
+      "title": "ReentrantLock是怎么实现公平锁的？",
+      "level": "important",
+      "reason": "前驱检查体现公平策略，重入和无参 tryLock 是理解其边界的关键。"
+    },
+    {
+      "id": "xl-juc-abec7c002ec0cd33",
+      "title": "什么情况会产生死锁问题？如何解决？",
+      "level": "must",
+      "reason": "死锁的成因、统一加锁顺序和线程栈排查，是多锁并发的基本保障。"
+    },
+    {
+      "id": "xl-juc-6c526d87185b0d31",
+      "title": "线程池怎么使用？",
+      "level": "must",
+      "reason": "提交任务、限制资源、观察异常与关闭线程池，构成异步执行的基本使用流程。"
+    },
+    {
+      "id": "xl-juc-68ecbc23e7d40dfc",
+      "title": "介绍一下线程池的工作原理",
+      "level": "must",
+      "reason": "先核心线程、再排队、再扩线程和拒绝，是线程池的核心执行流程。"
+    },
+    {
+      "id": "xl-juc-7b9baa87c49be20f",
+      "title": "线程池的参数有哪些？",
+      "level": "must",
+      "reason": "线程数、队列、回收和拒绝共同决定容量行为，必须能解释参数间联系。"
+    },
+    {
+      "id": "xl-juc-0384d8c79c0c240c",
+      "title": "线程池工作队列满了有哪些拒接策略？",
+      "level": "must",
+      "reason": "过载与关闭时如何拒绝决定任务是否丢失，必须按业务结果选择策略。"
+    },
+    {
+      "id": "xl-juc-164587b1538717bf",
+      "title": "有线程池参数设置的经验吗？",
+      "level": "important",
+      "reason": "参数应结合等待时间、下游能力与压测调整，是把原理落到工程的重要一步。"
+    },
+    {
+      "id": "xl-juc-3f0d73fcbdd23a2f",
+      "title": "核心线程数设置为0可不可以？",
+      "level": "important",
+      "reason": "零核心线程仍会按队列情况创建工作线程，是检验提交与回收机制的边界题。"
+    },
+    {
+      "id": "xl-juc-34ecbb492ef954dc",
+      "title": "线程池种类有哪些？",
+      "level": "important",
+      "reason": "不同工厂配置隐含无界队列或线程增长，需理解资源约束后再选择类型。"
+    },
+    {
+      "id": "xl-juc-2ae43a915acf1fa9",
+      "title": "线程池一般是怎么用的？",
+      "level": "must",
+      "reason": "有界队列、受控线程数、线程命名和监控决定线程池能否稳定运行。"
+    },
+    {
+      "id": "xl-juc-efa36531c140ca47",
+      "title": "线程池和三个线程同时并发比有什么优势？",
+      "level": "must",
+      "reason": "资源复用、并发上限与任务排队，是解释为什么使用线程池的主干理由。"
+    },
+    {
+      "id": "xl-juc-e64e916aeaafe6f2",
+      "title": "线程池用了哪些设计模式？",
+      "level": "optional",
+      "reason": "给线程池逐项对应设计模式偏概念拓展，优先理解真实提交与执行机制。"
+    },
+    {
+      "id": "xl-juc-d518b3307b15f915",
+      "title": "线程池中shutdown ()，shutdownNow()这两个方法有什么作用？",
+      "level": "must",
+      "reason": "有序关闭与中断请求处理任务不同，还需等待终止并处置未执行任务。"
+    },
+    {
+      "id": "xl-juc-340bb9b0bb91a425",
+      "title": "execute 和 submit 有什么区别？",
+      "level": "must",
+      "reason": "提交类型、Future 返回和异常观察不同，直接影响失败任务能否被发现。"
+    },
+    {
+      "id": "xl-juc-c49a169315a9eeac",
+      "title": "提交给线程池中的任务可以被撤回吗？",
+      "level": "important",
+      "reason": "Future 取消状态不等于实际停止，超时与中断边界需要在线程取消后巩固。"
+    },
+    {
+      "id": "xl-juc-957015a67138d1f2",
+      "title": "CompletableFuture 和 Future 有什么区别？",
+      "level": "important",
+      "reason": "回调组合、异常与执行器选择支撑异步编排，适合在 Future 和线程池后掌握。"
+    },
+    {
+      "id": "xl-juc-253932e751b28701",
+      "title": "多线程打印奇偶数，怎么控制打印的顺序",
+      "level": "important",
+      "reason": "交替执行把条件等待落到代码，适合检验状态检查、通知和终止处理。"
+    },
+    {
+      "id": "xl-juc-9bd74be9ff0711e6",
+      "title": "单例模型既然已经用了synchronized，为什么还要在加volatile？",
+      "level": "important",
+      "reason": "双重检查存在无锁读，必须通过安全发布解释 volatile 与互斥各自作用。"
+    },
+    {
+      "id": "xl-juc-6d5dab4a5ad30b93",
+      "title": "3个线程并发执行，1个线程等待这三个线程全部执行完在执行，怎么实现？",
+      "level": "important",
+      "reason": "多任务完成后汇总可用倒计时等待，是同步工具的典型应用练习。"
+    },
+    {
+      "id": "xl-juc-68a4cb79c4f9be31",
+      "title": "假设两个线程并发读写同一个整型变量，初始值为零，每个线程加 50 次，结果可能是什么？",
+      "level": "must",
+      "reason": "自增不是原子操作，丢失更新与完成等待是判断并发计数结果的基础。"
+    }
+  ]
+}

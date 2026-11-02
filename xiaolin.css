@@ -236,6 +236,10 @@ html body .xl-contents-group>h2{font-size:13px;color:var(--xl-muted);font-weight
 .xl-importance-guide ul{list-style:none;padding:0;margin:6px 0 12px}
 .xl-importance-guide li{display:flex;align-items:baseline;gap:12px;margin:4px 0}
 .xl-importance-guide b{flex-shrink:0;color:var(--xl-ink)}
+.xl-importance-reason{display:flex;align-items:baseline;gap:10px;padding:10px 12px;margin:0 0 18px;border-left:2px solid var(--xl-line);background:var(--xl-ground);color:var(--xl-muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.xl-importance-reason strong{flex-shrink:0;color:var(--xl-ink);font-weight:600}
+.xl-workspace .xl-importance-unreviewed{border-style:dashed}
+
 .xl-section-body[hidden]{display:none}
 .xl-section:has(.xl-section-body[hidden]){padding-top:16px;margin-top:8px}
 .xl-section:has(.xl-section-body[hidden])>header{margin-bottom:14px}

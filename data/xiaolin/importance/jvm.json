@@ -1,0 +1,366 @@
+{
+  "topicId": "jvm",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-jvm-5ea47a446b389834",
+      "title": "JVM的内存模型介绍一下",
+      "level": "must",
+      "reason": "运行时数据区的用途与共享关系，是类加载、对象分配和 GC 的共同基础。"
+    },
+    {
+      "id": "xl-jvm-84f5cb90f373602f",
+      "title": "JVM 内存结构和 Java 内存模型有什么区别？",
+      "level": "must",
+      "reason": "存储区域与共享变量规则解决不同问题，必须先分清 JVM 结构和 JMM。"
+    },
+    {
+      "id": "xl-jvm-c0359b77c5535f5c",
+      "title": "JVM内存模型里的堆和栈有什么区别？",
+      "level": "must",
+      "reason": "堆对象与方法栈帧的职责、生命周期和异常不同，直接影响内存问题判断。"
+    },
+    {
+      "id": "xl-jvm-eabdbf536168dd04",
+      "title": "栈中存的到底是指针还是对象？",
+      "level": "must",
+      "reason": "局部变量保存值或引用，对象仍可共享，是理解存储与线程安全的基础。"
+    },
+    {
+      "id": "xl-jvm-0f15e4818d2f179a",
+      "title": "堆分为哪几部分呢？",
+      "level": "must",
+      "reason": "分代布局与 Region 逻辑划分解释对象分配和回收范围，不能与元空间混淆。"
+    },
+    {
+      "id": "xl-jvm-037d7a70d38a4cb1",
+      "title": "如果有个大对象一般是在哪个区域？",
+      "level": "important",
+      "reason": "大对象分配依收集器变化，需理解复制成本、连续空间和流式处理的取舍。"
+    },
+    {
+      "id": "xl-jvm-90195261d2903047",
+      "title": "程序计数器的作用，为什么是私有的？",
+      "level": "must",
+      "reason": "每线程记录自己的执行位置，是理解线程私有运行状态的基本原理。"
+    },
+    {
+      "id": "xl-jvm-0874a54bc7ca7d0b",
+      "title": "方法区中的方法的执行过程？",
+      "level": "important",
+      "reason": "方法元数据、栈帧和动态分派的关系，适合在内存区域基础上串起执行流程。"
+    },
+    {
+      "id": "xl-jvm-3284caa3f91c2ba0",
+      "title": "方法区中还有哪些东西？",
+      "level": "must",
+      "reason": "类信息与运行时常量池的职责是内存结构主干，需区分规范和实现位置。"
+    },
+    {
+      "id": "xl-jvm-154c0959522dea9f",
+      "title": "为什么用元空间替代永久代？元空间还会溢出吗？",
+      "level": "important",
+      "reason": "元空间使用本地内存仍可能耗尽，适合在类元数据存储后理解泄漏成因。"
+    },
+    {
+      "id": "xl-jvm-9383ec1687451c8f",
+      "title": "String保存在哪里呢？",
+      "level": "must",
+      "reason": "字符串对象、驻留实例和变量引用需分开，才能正确解释身份比较与存储。"
+    },
+    {
+      "id": "xl-jvm-2cccc4124559a0c4",
+      "title": "String s = new String(\"abc\") 执行过程中分别对应哪些内存区域？",
+      "level": "important",
+      "reason": "字面量是否已驻留影响新增实例数量，是字符串和常量池的典型边界。"
+    },
+    {
+      "id": "xl-jvm-ea7be49adc8d01b9",
+      "title": "String.intern() 的作用是什么？",
+      "level": "important",
+      "reason": "intern 返回规范引用而不改变原变量，需理解复用收益及额外管理成本。"
+    },
+    {
+      "id": "xl-jvm-0491da874c760dcb",
+      "title": "引用类型有哪些？有什么区别？",
+      "level": "important",
+      "reason": "引用强度影响回收时机，适合进一步理解缓存、ThreadLocal 与资源清理。"
+    },
+    {
+      "id": "xl-jvm-dc303cd4f57bf26f",
+      "title": "弱引用了解吗?举例说明在哪里可以用?",
+      "level": "important",
+      "reason": "弱引用不延长存活时间，使用时必须处理失效及条目清理，避免误当容量缓存。"
+    },
+    {
+      "id": "xl-jvm-849cf9f83b3fae05",
+      "title": "直接内存是什么？为什么 NIO 会用它？",
+      "level": "important",
+      "reason": "堆外缓冲区减少部分中间复制，但有分配和生命周期成本，需结合 IO 理解。"
+    },
+    {
+      "id": "xl-jvm-40a0d616599ddae3",
+      "title": "内存泄漏和内存溢出的理解？",
+      "level": "must",
+      "reason": "泄漏是无用对象仍可达，溢出是分配失败，区别决定后续排查方向。"
+    },
+    {
+      "id": "xl-jvm-2edd0ab8c606cbdb",
+      "title": "jvm 内存结构有哪几种内存溢出的情况？",
+      "level": "must",
+      "reason": "堆、元空间、直接内存与线程创建失败的症状不同，必须按区域定位原因。"
+    },
+    {
+      "id": "xl-jvm-aae6c4b7fc67871c",
+      "title": "遇到过堆溢出的情况吗？如何解决？",
+      "level": "must",
+      "reason": "保存堆快照、分析引用链并区分泄漏与容量不足，是内存故障处理的主干。"
+    },
+    {
+      "id": "xl-jvm-cdd1741b1cd7ff43",
+      "title": "栈溢出的情况呢？",
+      "level": "must",
+      "reason": "递归深度与栈容量导致栈溢出，必须先查逻辑而非只调参数。"
+    },
+    {
+      "id": "xl-jvm-0583f79c883cfc3f",
+      "title": "有具体的内存泄漏和内存溢出的例子么请举例及解决方案?",
+      "level": "must",
+      "reason": "静态集合、资源和线程上下文滞留都是实际泄漏来源，需能解释引用并给出清理方案。"
+    },
+    {
+      "id": "xl-jvm-9fe6b759bc923ea7",
+      "title": "创建对象的过程？",
+      "level": "must",
+      "reason": "类检查、内存分配、零值和构造执行是对象创建的核心流程。"
+    },
+    {
+      "id": "xl-jvm-e4246db2fd889a2f",
+      "title": "对象的生命周期",
+      "level": "must",
+      "reason": "对象创建、使用与可达性回收连接完整生命周期，还需区别外部资源释放。"
+    },
+    {
+      "id": "xl-jvm-84ae1dd5c7ba2477",
+      "title": "对象一定分配在堆上吗？什么是逃逸分析？",
+      "level": "important",
+      "reason": "逃逸分析可能消除分配与锁，需理解优化条件而非认定对象一定转到栈上。"
+    },
+    {
+      "id": "xl-jvm-c42bec61a8a1dc9e",
+      "title": "TLAB 是什么？为什么能提高对象分配效率？",
+      "level": "important",
+      "reason": "线程私有的堆内分配区减少竞争，是对象分配流程的深入追问。"
+    },
+    {
+      "id": "xl-jvm-b1ca87b722431f0c",
+      "title": "类加载器有哪些？",
+      "level": "must",
+      "reason": "内置与自定义加载器的职责，是解释依赖加载与双亲委派的基础。"
+    },
+    {
+      "id": "xl-jvm-68092c6fa40001f9",
+      "title": "Java 中 双亲委派 是什么？有啥用？",
+      "level": "must",
+      "reason": "先父后子的默认加载流程解释类复用与核心库保护，需要能独立说明。"
+    },
+    {
+      "id": "xl-jvm-931b6746daa6dea4",
+      "title": "双亲委派模型的作用",
+      "level": "must",
+      "reason": "复用父加载器与核心类保护是委派主旨，还需避免误认为全 JVM 同名唯一。"
+    },
+    {
+      "id": "xl-jvm-4a06195d21af5be4",
+      "title": "讲一下类加载过程？",
+      "level": "must",
+      "reason": "加载、验证、准备、解析与初始化决定静态状态形成，需分清各阶段职责。"
+    },
+    {
+      "id": "xl-jvm-c115f4220dea10b1",
+      "title": "讲一下类的加载和双亲委派原则",
+      "level": "must",
+      "reason": "类加载阶段与父优先委派是两条相关主线，需要能串起类进入运行时的过程。"
+    },
+    {
+      "id": "xl-jvm-2f19c3e92adb77e0",
+      "title": "哪些情况会触发类初始化？",
+      "level": "important",
+      "reason": "主动使用与编译期常量等例外影响静态代码执行，是类加载后的典型边界。"
+    },
+    {
+      "id": "xl-jvm-e4e822173217103f",
+      "title": "类初始化是线程安全的吗？",
+      "level": "important",
+      "reason": "初始化同步可支撑延迟单例，但不保护后续可变状态，还需理解失败传播。"
+    },
+    {
+      "id": "xl-jvm-734a7fb5369c7b7a",
+      "title": "双亲委派模型可以打破吗？为什么要打破？",
+      "level": "important",
+      "reason": "SPI 可见性与容器隔离解释偏离默认委派的需求，适合在主流程后深入。"
+    },
+    {
+      "id": "xl-jvm-83433e2ac7df5af9",
+      "title": "两个相同类名的类，一定是同一个类吗？",
+      "level": "important",
+      "reason": "类名加定义加载器共同决定类型身份，是依赖隔离和转换异常的关键追问。"
+    },
+    {
+      "id": "xl-jvm-933115d623fcf9c5",
+      "title": "什么是Java里的垃圾回收？如何触发垃圾回收？",
+      "level": "must",
+      "reason": "可达性与分配压力决定回收，显式请求不保证立即回收，是 GC 基本语义。"
+    },
+    {
+      "id": "xl-jvm-f99ee6617a26a227",
+      "title": "判断垃圾的方法有哪些？",
+      "level": "must",
+      "reason": "GC Roots 可达性可识别循环垃圾，是判断对象存活的核心原理。"
+    },
+    {
+      "id": "xl-jvm-f76473d26cb4a0eb",
+      "title": "垃圾回收算法是什么，是为了解决了什么问题？",
+      "level": "must",
+      "reason": "存活判定与空间回收是不同任务，理解算法目的才能解释自动内存管理的边界。"
+    },
+    {
+      "id": "xl-jvm-5a35542201d4cfef",
+      "title": "java的gc 机制你知道哪些？",
+      "level": "must",
+      "reason": "可达性、分代与回收算法构成 GC 机制主线，需要能联系对象生命周期解释。"
+    },
+    {
+      "id": "xl-jvm-da65f9b7afed2207",
+      "title": "垃圾回收算法有哪些？",
+      "level": "must",
+      "reason": "清除、复制与整理的空间和移动成本不同，是理解收集器的基础。"
+    },
+    {
+      "id": "xl-jvm-36afd0314aca52d3",
+      "title": "对象什么时候会进入老年代？",
+      "level": "important",
+      "reason": "年龄、Survivor 容量和大对象策略决定晋升，适合分析老年代增长原因。"
+    },
+    {
+      "id": "xl-jvm-dd78b86ba093d519",
+      "title": "垃圾回收器有哪些？",
+      "level": "important",
+      "reason": "收集器应按吞吐、停顿和版本选择，先建立主要类型与目标的对应关系。"
+    },
+    {
+      "id": "xl-jvm-b436f348f72e11fe",
+      "title": "标记清除算法的缺点是什么？",
+      "level": "must",
+      "reason": "碎片和处理成本解释为何需要复制或整理，是基本回收算法的核心取舍。"
+    },
+    {
+      "id": "xl-jvm-6d350b178b8a1d33",
+      "title": "垃圾回收算法哪些阶段会stop the world?",
+      "level": "important",
+      "reason": "停顿阶段依赖具体收集器，需区分 GC 并行与应用并发来分析延迟。"
+    },
+    {
+      "id": "xl-jvm-26aaeb6fe1c9b814",
+      "title": "什么是安全点？为什么 GC 要等线程到达安全点？",
+      "level": "important",
+      "reason": "到达安全状态与执行回收都可能耗时，是理解 GC 停顿的深入机制。"
+    },
+    {
+      "id": "xl-jvm-f8fedf95ce3e7617",
+      "title": "minorGC、majorGC、fullGC的区别，什么场景触发full GC",
+      "level": "must",
+      "reason": "按实际回收范围与触发原因区分 Young、Mixed 和 Full，是读 GC 日志的基础。"
+    },
+    {
+      "id": "xl-jvm-1448f487f8bda6ea",
+      "title": "垃圾回收器 CMS 和 G1的区别？",
+      "level": "important",
+      "reason": "通过旧收集器对比理解 Region、碎片和停顿目标，需带版本背景巩固。"
+    },
+    {
+      "id": "xl-jvm-cb32b9a2beead20a",
+      "title": "什么情况下使用CMS，什么情况使用G1?",
+      "level": "optional",
+      "reason": "CMS 的选型受旧版环境限制，通用准备应先掌握仍在使用的收集器取舍。"
+    },
+    {
+      "id": "xl-jvm-4418c49cddef31a6",
+      "title": "G1回收器的特色是什么？",
+      "level": "important",
+      "reason": "Region、收益选择和停顿预测是 G1 的设计主线，应在 GC 算法后掌握。"
+    },
+    {
+      "id": "xl-jvm-82dcc95a555eb9e9",
+      "title": "G1 的 Young GC、并发标记和 Mixed GC 是什么关系？",
+      "level": "important",
+      "reason": "Young、并发标记与 Mixed 各自承担不同任务，需要能解释 G1 的常规回收周期。"
+    },
+    {
+      "id": "xl-jvm-70014dcb1f392365",
+      "title": "Young GC 为什么不用扫描整个老年代？",
+      "level": "important",
+      "reason": "卡表与记忆集避免全堆扫描，是分代局部回收正确性和效率的深入追问。"
+    },
+    {
+      "id": "xl-jvm-f1abcd36a1849989",
+      "title": "并发标记时，应用还在修改引用，怎么避免漏标？",
+      "level": "optional",
+      "reason": "三色标记、增量更新与 SATB 属于并发 GC 正确性细节，可在主流程后拓展。"
+    },
+    {
+      "id": "xl-jvm-1d70d9e7874547e4",
+      "title": "G1 和 ZGC 有什么区别？",
+      "level": "important",
+      "reason": "并发转移与停顿转移影响延迟和资源成本，适合按业务目标比较收集器。"
+    },
+    {
+      "id": "xl-jvm-a3cd826bae0a47a8",
+      "title": "GC只会对堆进行GC吗？",
+      "level": "important",
+      "reason": "类卸载、驻留字符串和堆外清理规则补全 GC 边界，避免把所有资源交给回收器。"
+    },
+    {
+      "id": "xl-jvm-d921ff697359a94d",
+      "title": "JVM 为什么既有解释器，又有 JIT 编译器？",
+      "level": "important",
+      "reason": "解释启动、热点编译与预热体现执行性能取舍，适合在字节码执行后深入。"
+    },
+    {
+      "id": "xl-jvm-df829b784d3fe9f3",
+      "title": "线上 GC 很频繁，怎么排查？",
+      "level": "must",
+      "reason": "先看回收原因、分配晋升与回收效果，是定位频繁 GC 的基本分析路径。"
+    },
+    {
+      "id": "xl-jvm-57ad0f2a9c2d36b2",
+      "title": "常用的 JVM 排查工具有哪些？",
+      "level": "must",
+      "reason": "线程栈、GC 趋势和堆快照各有用途，必须能为常见故障选择基本工具。"
+    },
+    {
+      "id": "xl-jvm-38067b1186492e6a",
+      "title": "分析堆快照时，怎么定位内存泄漏？",
+      "level": "important",
+      "reason": "保留堆、支配树和根路径帮助确认长期持有者，是内存排查的进一步实践。"
+    },
+    {
+      "id": "xl-jvm-9a41c9ea95b56aaa",
+      "title": "Java 进程 CPU 飙高，怎么排查？",
+      "level": "must",
+      "reason": "从热点线程关联线程栈并多次采样，是 Java 服务 CPU 异常的主干排查流程。"
+    },
+    {
+      "id": "xl-jvm-00dea2a90859e01d",
+      "title": "堆没满，但 Java 进程占用内存很高，可能是什么原因？",
+      "level": "important",
+      "reason": "进程内存还包含栈、元空间和本地分配，需结合系统指标进一步定位。"
+    },
+    {
+      "id": "xl-jvm-5ad2b921e46bacfd",
+      "title": "JVM 调优一般从哪些方面入手？",
+      "level": "important",
+      "reason": "调优需要目标、基线和同负载验证，适合在内存与 GC 排查后形成工程方法。"
+    }
+  ]
+}

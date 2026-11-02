@@ -1,0 +1,696 @@
+{
+  "topicId": "mysql",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-mysql-9dd18a1744671bd4",
+      "title": "NOSQL和SQL的区别？",
+      "level": "important",
+      "reason": "数据模型、事务和扩展方式的差别帮助存储选型，应结合具体产品理解。"
+    },
+    {
+      "id": "xl-mysql-adb21e879b9a91c9",
+      "title": "数据库三大范式是什么？",
+      "level": "must",
+      "reason": "范式用于识别部分依赖和传递依赖，是表结构设计的基本知识。"
+    },
+    {
+      "id": "xl-mysql-4a1c41629c1296fb",
+      "title": "MySQL 怎么连表查询？",
+      "level": "must",
+      "reason": "内外连接的匹配与保留语义，是编写关联查询的基本能力。"
+    },
+    {
+      "id": "xl-mysql-b568fe8f1ad82ee4",
+      "title": "MySQL如何避免重复插入数据？",
+      "level": "must",
+      "reason": "唯一约束才能兜住并发重复写入，关系到数据唯一性和业务幂等。"
+    },
+    {
+      "id": "xl-mysql-ad9c9861602ee471",
+      "title": "CHAR 和 VARCHAR有什么区别？",
+      "level": "must",
+      "reason": "定长与变长、字符长度和存储开销决定日常字符串字段的选择。"
+    },
+    {
+      "id": "xl-mysql-fe5a4204e3ab8573",
+      "title": "VARCHAR 后面代表字节还是字符？",
+      "level": "important",
+      "reason": "字符数与字节数的区别影响多字节字符集下的字段容量判断。"
+    },
+    {
+      "id": "xl-mysql-978a1e274f591e75",
+      "title": "int(1) int(10) 在mysql有什么不同？",
+      "level": "optional",
+      "reason": "括号显示宽度和补零属于已弃用语义，了解历史表结构时再补充。"
+    },
+    {
+      "id": "xl-mysql-d4399fb31a2fc9f5",
+      "title": "Text数据类型可以无限大吗？",
+      "level": "optional",
+      "reason": "TEXT 各子类型的精确上限属于字段容量细节，可按实际存储需求查阅。"
+    },
+    {
+      "id": "xl-mysql-a4f84b040dcf42b6",
+      "title": "金额为什么建议用 DECIMAL，而不是 FLOAT 或 DOUBLE？",
+      "level": "must",
+      "reason": "金额要求精确计算，十进制类型和舍入规则直接影响业务数据正确性。"
+    },
+    {
+      "id": "xl-mysql-d4af97af27cc9151",
+      "title": "IP地址如何在数据库里存储？",
+      "level": "optional",
+      "reason": "IPv4、IPv6 的专门编码是特定字段设计场景，优先掌握通用类型选择。"
+    },
+    {
+      "id": "xl-mysql-249a9a7312f1e5eb",
+      "title": "说一下外键约束",
+      "level": "important",
+      "reason": "引用完整性与级联行为有助于建模，还需理解外键检查及分片约束的取舍。"
+    },
+    {
+      "id": "xl-mysql-fb29898937e4a0d3",
+      "title": "MySQL的关键字 IN 和 EXISTS",
+      "level": "must",
+      "reason": "集合判断、存在性判断和 NULL 语义关系到子查询结果是否正确。"
+    },
+    {
+      "id": "xl-mysql-f35d97361167e299",
+      "title": "mysql中的一些基本函数，你知道哪些？",
+      "level": "must",
+      "reason": "聚合、日期和字符串函数是完成日常查询与统计的基础工具。"
+    },
+    {
+      "id": "xl-mysql-d3041c3be5055113",
+      "title": "COUNT(*)、COUNT(1) 和 COUNT(字段) 有什么区别？",
+      "level": "must",
+      "reason": "统计行与统计非空值语义不同，直接影响报表和业务计数结果。"
+    },
+    {
+      "id": "xl-mysql-59993f9775230acd",
+      "title": "NULL 和空字符串有什么区别？",
+      "level": "must",
+      "reason": "未知值、空值比较和三值逻辑是避免查询遗漏或误筛选的基础。"
+    },
+    {
+      "id": "xl-mysql-233facef6acf2c0d",
+      "title": "DELETE、TRUNCATE 和 DROP 有什么区别？",
+      "level": "must",
+      "reason": "删记录、清表和删结构的事务语义不同，直接关系数据操作正确性。"
+    },
+    {
+      "id": "xl-mysql-99c96ef07445b064",
+      "title": "SQL查询语句的执行顺序是怎么样的？",
+      "level": "must",
+      "reason": "分组前后过滤及别名可见性依赖逻辑处理顺序，是正确写 SQL 的基础。"
+    },
+    {
+      "id": "xl-mysql-6760736aa0ccd994",
+      "title": "sql题：给学生表、课程成绩表，求不存在01课程但存在02课程的学生的成绩",
+      "level": "must",
+      "reason": "存在与不存在条件组合检验关联查询和反连接能力，应能独立写出。"
+    },
+    {
+      "id": "xl-mysql-5d3582e656f03f6b",
+      "title": "给定一个学生表 student_score（stu_id，subject_id，score），查询总分排名在5-10名的学生id及对应的总分",
+      "level": "important",
+      "reason": "分组汇总、窗口排名及并列名次处理，是基础查询后的典型进阶练习。"
+    },
+    {
+      "id": "xl-mysql-a3cc57503796c75d",
+      "title": "SQL题：查某个班级下所有学生的选课情况",
+      "level": "must",
+      "reason": "保留未选课学生需要正确使用外连接，是关联查询基本语义的实际检验。"
+    },
+    {
+      "id": "xl-mysql-8359a7d3fbd310ae",
+      "title": "如何用 MySQL 实现一个可重入的锁？",
+      "level": "optional",
+      "reason": "用锁表实现重入还涉及租约与失效持有者，属于特定分布式锁方案拓展。"
+    },
+    {
+      "id": "xl-mysql-00b8e0361c31c5b9",
+      "title": "执行一条SQL请求的过程是什么？",
+      "level": "must",
+      "reason": "连接、解析、优化和引擎执行串起查询主流程，是后续性能分析的基础。"
+    },
+    {
+      "id": "xl-mysql-01b1897017e97edb",
+      "title": "讲一讲mysql的引擎吧，你有什么了解？",
+      "level": "important",
+      "reason": "了解引擎的事务、锁和存储差异，能避免把所有 MySQL 行为一概而论。"
+    },
+    {
+      "id": "xl-mysql-cbdfa1317995c86c",
+      "title": "MySQL为什么InnoDB是默认引擎？",
+      "level": "must",
+      "reason": "事务、行锁与崩溃恢复是业务表采用 InnoDB 的核心依据。"
+    },
+    {
+      "id": "xl-mysql-6a5b05c62e758719",
+      "title": "说一下mysql的innodb与MyISAM的区别？",
+      "level": "important",
+      "reason": "比较事务、锁粒度及索引存储有助于理解 InnoDB，MyISAM 细节无需优先深挖。"
+    },
+    {
+      "id": "xl-mysql-c79da07c5833252f",
+      "title": "数据管理里，数据文件大体分成哪几种数据文件？",
+      "level": "optional",
+      "reason": "示例主要涉及旧版本文件布局，优先掌握逻辑架构和 InnoDB 核心机制。"
+    },
+    {
+      "id": "xl-mysql-796236c4a04307b0",
+      "title": "Buffer Pool 是什么？有什么作用？",
+      "level": "must",
+      "reason": "页缓存、脏页与异步刷盘是理解查询性能和 redo 持久性的前提。"
+    },
+    {
+      "id": "xl-mysql-7d90a482a9132a8a",
+      "title": "索引是什么？有什么好处？",
+      "level": "must",
+      "reason": "索引用减少扫描换取查询性能，是数据库访问和优化的入门主干。"
+    },
+    {
+      "id": "xl-mysql-fdc2c138bd1aabb0",
+      "title": "讲讲索引的分类是什么？",
+      "level": "must",
+      "reason": "主键、唯一、二级和联合索引的职责，是后续索引设计的基础。"
+    },
+    {
+      "id": "xl-mysql-a527d2e20a780d39",
+      "title": "哈希索引使用场景是什么？",
+      "level": "optional",
+      "reason": "Memory 哈希索引等值查询属于特定引擎场景，优先掌握 InnoDB B+ 树。"
+    },
+    {
+      "id": "xl-mysql-7f358c5927b2ebee",
+      "title": "MySQL聚簇索引和非聚簇索引的区别是什么？",
+      "level": "must",
+      "reason": "叶子保存行还是主键决定访问路径，是理解回表与覆盖索引的基础。"
+    },
+    {
+      "id": "xl-mysql-4715ae079079edef",
+      "title": "如果聚簇索引的数据更新，它的存储要不要变化？",
+      "level": "important",
+      "reason": "主键、索引列和变长列更新的维护成本，是索引结构的典型深入追问。"
+    },
+    {
+      "id": "xl-mysql-fb4b15b165115796",
+      "title": "MySQL主键是聚簇索引吗？",
+      "level": "must",
+      "reason": "InnoDB 主键与聚簇组织的关系，是理解数据和二级索引布局的主干。"
+    },
+    {
+      "id": "xl-mysql-a2e24bc2351864f2",
+      "title": "什么字段适合当做主键？",
+      "level": "must",
+      "reason": "主键宽度、稳定性和递增趋势影响整表及二级索引成本，应能独立说明。"
+    },
+    {
+      "id": "xl-mysql-26345565acd5f99f",
+      "title": "性别字段能加索引么？为啥？",
+      "level": "important",
+      "reason": "低基数字段能否受益取决于分布、覆盖和回表成本，避免机械否定索引。"
+    },
+    {
+      "id": "xl-mysql-d4bf272c1959af68",
+      "title": "表中十个字段，你主键用自增ID还是UUID，为什么？",
+      "level": "important",
+      "reason": "随机 UUID 与递增主键的写入局部性差异，是主键选型的重要取舍。"
+    },
+    {
+      "id": "xl-mysql-1f28c4542925b3d8",
+      "title": "什么自增ID更快一些，UUID不快吗，它在B+树里面存储是有序的吗?",
+      "level": "important",
+      "reason": "区分树内有序和生成顺序，才能解释 UUID 的页分裂与主键宽度成本。"
+    },
+    {
+      "id": "xl-mysql-7d5177c22507cbe3",
+      "title": "自增主键一定连续吗？",
+      "level": "important",
+      "reason": "回滚空洞和分配、提交顺序差异，可避免把 ID 当成业务完成序列。"
+    },
+    {
+      "id": "xl-mysql-92d477083e6bcb1c",
+      "title": "Mysql中的索引是怎么实现的  ？",
+      "level": "must",
+      "reason": "B+ 树逐层定位和页缓存解释索引如何工作，是数据库原理的核心。"
+    },
+    {
+      "id": "xl-mysql-cdedfb0cee16e027",
+      "title": "查询数据时，到了B+树的叶子节点，之后的查找数据是如何做？",
+      "level": "optional",
+      "reason": "页目录槽、分组记录与页内链表属于页格式内部实现，主线掌握后再深入。"
+    },
+    {
+      "id": "xl-mysql-8b09c1a49d1971d6",
+      "title": "B+树的特性是什么？",
+      "level": "must",
+      "reason": "多叉、叶层有序连接与平衡特性解释了索引的点查和范围扫描能力。"
+    },
+    {
+      "id": "xl-mysql-29d735d12da84abe",
+      "title": "说说B+树和B树的区别",
+      "level": "must",
+      "reason": "非叶子是否存数据及叶子连接方式，是解释 B+ 树索引优势的基本比较。"
+    },
+    {
+      "id": "xl-mysql-2c2a2922379b0893",
+      "title": "B+树的好处是什么？",
+      "level": "must",
+      "reason": "扇出、页访问和范围扫描优势，是理解数据库索引选型的核心依据。"
+    },
+    {
+      "id": "xl-mysql-06336ed649569040",
+      "title": "B+树的叶子节点链表是单向还是双向？",
+      "level": "important",
+      "reason": "区分页间双向连接和页内记录链，有助于回答顺序扫描与倒序遍历追问。"
+    },
+    {
+      "id": "xl-mysql-0b5ce7e07e72114e",
+      "title": "MySQL为什么用B+树结构？和其他结构比的优点？",
+      "level": "must",
+      "reason": "磁盘页访问、树高与范围能力解释为什么采用 B+ 树，应能自主比较。"
+    },
+    {
+      "id": "xl-mysql-d3de321642b6b282",
+      "title": "为什么 MySQL 不用跳表？",
+      "level": "important",
+      "reason": "按页组织的磁盘索引与内存跳表成本不同，是存储结构选择的深入追问。"
+    },
+    {
+      "id": "xl-mysql-9960e8665249097c",
+      "title": "联合索引的实现原理？",
+      "level": "must",
+      "reason": "多列逐级排序与最左前缀是设计和判断联合索引的核心原理。"
+    },
+    {
+      "id": "xl-mysql-d204f6999b017f55",
+      "title": "创建联合索引时需要注意什么？",
+      "level": "must",
+      "reason": "结合过滤、排序、覆盖与写入成本安排字段顺序，是索引设计基本能力。"
+    },
+    {
+      "id": "xl-mysql-6630b99f52db5250",
+      "title": "联合索引ABC，现在有个执行语句是A = XXX and C < XXX，索引怎么走",
+      "level": "important",
+      "reason": "缺少中间列时需区分范围定位和索引过滤，是最左前缀的典型边界。"
+    },
+    {
+      "id": "xl-mysql-0e1b5ccc26c50e3f",
+      "title": "联合索引(a,b,c) ，查询条件 where b > xxx and a = x 会生效吗",
+      "level": "important",
+      "reason": "条件书写顺序不等于索引匹配顺序，可检验对优化器和范围定位的理解。"
+    },
+    {
+      "id": "xl-mysql-881c6055ce137cc6",
+      "title": "联合索引 (a, b，c)，where条件是 a=2 and c = 1，能用到联合索引吗？",
+      "level": "important",
+      "reason": "跳过中间列仍可用最左列定位，后列过滤能力是联合索引的典型追问。"
+    },
+    {
+      "id": "xl-mysql-b6507b8a8d2e28c8",
+      "title": "索引失效有哪些？",
+      "level": "must",
+      "reason": "函数、转换、模糊匹配和成本选择直接影响日常 SQL 是否高效。"
+    },
+    {
+      "id": "xl-mysql-119eea3d83fbe9a9",
+      "title": "什么是索引下推？和覆盖索引有什么区别？",
+      "level": "important",
+      "reason": "区分减少回表和避免为取列而回表，是理解执行计划 Extra 的重要深入点。"
+    },
+    {
+      "id": "xl-mysql-52f9b9a925a03211",
+      "title": "什么情况下会回表查询",
+      "level": "must",
+      "reason": "二级索引不能提供所需列时再查聚簇索引，是查询访问路径的基础。"
+    },
+    {
+      "id": "xl-mysql-461e5218b0d97eb5",
+      "title": "什么是覆盖索引？",
+      "level": "must",
+      "reason": "查询所需列由索引提供可减少完整行读取，是索引优化的核心方法。"
+    },
+    {
+      "id": "xl-mysql-5840026a00302e67",
+      "title": "如果一个列即使单列索引，又是联合索引，单独查它的话先走哪个？",
+      "level": "important",
+      "reason": "索引选择由覆盖能力、大小和统计成本决定，是理解冗余索引的典型问题。"
+    },
+    {
+      "id": "xl-mysql-0253d8cc209328f9",
+      "title": "索引已经建好了，那我再插入一条数据，索引会有哪些变化？",
+      "level": "important",
+      "reason": "插入会维护有序性并可能触发页分裂，能解释索引带来的写入代价。"
+    },
+    {
+      "id": "xl-mysql-afaa07330ccfd121",
+      "title": "索引字段是不是建的越多越好？",
+      "level": "must",
+      "reason": "额外空间和增删改维护成本决定索引不能无限添加，是设计基本原则。"
+    },
+    {
+      "id": "xl-mysql-5d540b92fea231c6",
+      "title": "如果有一个字段是status值为0或者1，适合建索引吗",
+      "level": "important",
+      "reason": "少数状态查询与均匀分布场景收益不同，应按实际访问模式判断索引价值。"
+    },
+    {
+      "id": "xl-mysql-8fe7c0d923f701fb",
+      "title": "索引的优缺点？",
+      "level": "must",
+      "reason": "查询收益与空间、写放大的平衡，是解释索引使用取舍的基础。"
+    },
+    {
+      "id": "xl-mysql-c237733647ba535b",
+      "title": "怎么决定建立哪些索引?",
+      "level": "must",
+      "reason": "从过滤、连接、排序及写入代价决定索引，是实际数据库开发的基本能力。"
+    },
+    {
+      "id": "xl-mysql-65521f0a47a132da",
+      "title": "索引优化详细讲讲",
+      "level": "must",
+      "reason": "联合索引、覆盖和条件改写构成 SQL 调优主线，需要能结合计划验证。"
+    },
+    {
+      "id": "xl-mysql-c261fb115b5bcf46",
+      "title": "了解过前缀索引吗？",
+      "level": "important",
+      "reason": "字符串前缀节省空间但损失完整值能力，适合在基本索引设计后深入。"
+    },
+    {
+      "id": "xl-mysql-349b3941a4a4eab9",
+      "title": "事务的特性是什么？如何实现的？",
+      "level": "must",
+      "reason": "ACID 与 undo、redo、MVCC 和锁的对应关系，是事务原理的主干。"
+    },
+    {
+      "id": "xl-mysql-f78b33ec3b9eb5b9",
+      "title": "mysql可能出现什么和并发相关问题？",
+      "level": "must",
+      "reason": "脏读、不可重复读和幻读定义了并发风险，是理解隔离级别的前提。"
+    },
+    {
+      "id": "xl-mysql-68f0464b3fcf5557",
+      "title": "哪些场景不适合脏读，举个例子？",
+      "level": "must",
+      "reason": "未提交余额、库存等不能当成可靠事实，需要能用业务例子说明脏读风险。"
+    },
+    {
+      "id": "xl-mysql-64e8972db2fe89c9",
+      "title": "mysql的是怎么解决并发问题的？",
+      "level": "must",
+      "reason": "锁、隔离级别和多版本读取共同解决并发问题，应建立整体机制认识。"
+    },
+    {
+      "id": "xl-mysql-cbc2341aea44980f",
+      "title": "事务的隔离级别有哪些？",
+      "level": "must",
+      "reason": "隔离级别及 RC、RR 的快照时机，直接影响事务查询结果和业务设计。"
+    },
+    {
+      "id": "xl-mysql-9ae4e72287e891b2",
+      "title": "mysql默认级别是什么？",
+      "level": "must",
+      "reason": "默认 RR 与自动提交共同决定实际事务边界，是判断查询行为的基础。"
+    },
+    {
+      "id": "xl-mysql-ade65df4820a66b0",
+      "title": "可重复读隔离级别下，A事务提交的数据，在B事务能看见吗？",
+      "level": "must",
+      "reason": "是否建立快照及读的类型决定可见性，是正确运用可重复读的核心能力。"
+    },
+    {
+      "id": "xl-mysql-a5fcad7f229ce55a",
+      "title": "举个例子说可重复读下的幻读问题",
+      "level": "important",
+      "reason": "混用快照读和当前读时的结果变化，是隔离级别的典型边界追问。"
+    },
+    {
+      "id": "xl-mysql-fb34446094ec91eb",
+      "title": "Mysql 设置了可重读隔离级后，怎么保证不发生幻读？",
+      "level": "must",
+      "reason": "快照复用与范围锁定分别保护查询视图和先查后改，是防止幻读的主干机制。"
+    },
+    {
+      "id": "xl-mysql-ce27bf2df7574941",
+      "title": "串行化隔离级别是通过什么实现的？",
+      "level": "important",
+      "reason": "串行化的隐式锁定读及自动提交例外，是隔离级别实现的深入边界。"
+    },
+    {
+      "id": "xl-mysql-9865487e86c9766f",
+      "title": "介绍MVCC实现原理",
+      "level": "must",
+      "reason": "版本链与 Read View 可见性解释非阻塞一致性读取，是事务核心原理。"
+    },
+    {
+      "id": "xl-mysql-3917b7541eedbe21",
+      "title": "快照读和当前读有什么区别？",
+      "level": "must",
+      "reason": "快照版本与当前加锁读取语义不同，直接决定查询和更新是否符合预期。"
+    },
+    {
+      "id": "xl-mysql-42db098abde0be5b",
+      "title": "有了事务，为什么还会出现丢失更新？",
+      "level": "must",
+      "reason": "先读后写不会自动组成原子整体，条件更新和版本校验是并发正确性基础。"
+    },
+    {
+      "id": "xl-mysql-c17112d3d7973f07",
+      "title": "如何用 MySQL 扣减库存，避免超卖？",
+      "level": "must",
+      "reason": "带库存条件的原子更新、影响行数和订单事务，是避免超卖的主干方案。"
+    },
+    {
+      "id": "xl-mysql-5b071faf58e80742",
+      "title": "一条update是不是原子性的？为什么？",
+      "level": "must",
+      "reason": "需区分语句原子性、并发锁及事务整体回滚，才能正确处理更新失败。"
+    },
+    {
+      "id": "xl-mysql-875cec77c33fde98",
+      "title": "滥用事务，或者一个事务里有特别多sql的弊端？",
+      "level": "must",
+      "reason": "长事务延长锁和旧版本存活时间，事务边界控制影响日常正确性与性能。"
+    },
+    {
+      "id": "xl-mysql-0aa50f67e22f2b7b",
+      "title": "讲一下mysql里有哪些锁？",
+      "level": "must",
+      "reason": "记录锁、间隙锁和临键锁决定并发互斥范围，是 InnoDB 锁机制主干。"
+    },
+    {
+      "id": "xl-mysql-8a31fd223b4cf649",
+      "title": "数据库的表锁和行锁有什么作用？",
+      "level": "must",
+      "reason": "锁粒度与兼容关系决定并发访问能力，是解释数据库阻塞的基础。"
+    },
+    {
+      "id": "xl-mysql-1aa63525b511e529",
+      "title": "MySQL两个线程的update语句同时处理一条数据，会不会有阻塞？",
+      "level": "must",
+      "reason": "同记录更新的排他锁冲突是理解并发写入串行执行的基本场景。"
+    },
+    {
+      "id": "xl-mysql-54a706b18dedf773",
+      "title": "两条update语句处理一张表的不同的主键范围的记录，一个<10，一个>15，会不会遇到阻塞？底层是为什么的？",
+      "level": "important",
+      "reason": "真实扫描范围、间隙和其他索引维护共同决定阻塞，是行锁边界的深入练习。"
+    },
+    {
+      "id": "xl-mysql-1da561e8b1cf5a7b",
+      "title": "如果2个范围不是主键或索引？还会阻塞吗？",
+      "level": "important",
+      "reason": "无合适索引会扩大扫描与锁范围，应理解其与隔离级别相关的阻塞边界。"
+    },
+    {
+      "id": "xl-mysql-5fee37636c65e6a5",
+      "title": "InnoDB 的行锁锁的是行，还是索引？",
+      "level": "must",
+      "reason": "行锁加在索引记录上，才能解释二级索引锁与无索引更新的真实行为。"
+    },
+    {
+      "id": "xl-mysql-4fbd8856de738717",
+      "title": "MySQL 为什么会死锁？怎么处理？",
+      "level": "must",
+      "reason": "循环等待、事务回滚与有限重试，是处理并发数据库操作的基本能力。"
+    },
+    {
+      "id": "xl-mysql-317b6aeecad1c796",
+      "title": "为什么执行 ALTER TABLE 会把后续查询也堵住？",
+      "level": "important",
+      "reason": "长事务与待执行 DDL 的元数据锁排队，是线上查询阻塞的典型排查场景。"
+    },
+    {
+      "id": "xl-mysql-1d80827c07dbf92a",
+      "title": "日志文件是分成了哪几种？",
+      "level": "must",
+      "reason": "redo、undo 与 binlog 的职责区分，是理解恢复、回滚与复制的基础。"
+    },
+    {
+      "id": "xl-mysql-42331db830f58ff9",
+      "title": "讲一下binlog",
+      "level": "must",
+      "reason": "变更事件、复制和时间点恢复是 binlog 的主干用途，需与 redo 区分。"
+    },
+    {
+      "id": "xl-mysql-6e417cd35d5d5ee3",
+      "title": "UndoLog日志的作用是什么？",
+      "level": "must",
+      "reason": "undo 同时服务回滚和版本重建，是理解原子性与 MVCC 的核心。"
+    },
+    {
+      "id": "xl-mysql-04577d381e4b178f",
+      "title": "有了undolog为啥还需要redolog呢？",
+      "level": "must",
+      "reason": "回滚信息不能替代崩溃重做，WAL 与脏页刷盘解释两种日志为何共存。"
+    },
+    {
+      "id": "xl-mysql-a51eca8e943f9427",
+      "title": "redo log怎么保证持久性的？",
+      "level": "must",
+      "reason": "日志先持久化再恢复数据页，解释了提交后无需立即刷完数据页的原理。"
+    },
+    {
+      "id": "xl-mysql-9b68d050abba4a7c",
+      "title": "能不能只用binlog不用redo log？",
+      "level": "important",
+      "reason": "逻辑变更日志与数据页恢复职责不同，是日志机制的典型深入辨析。"
+    },
+    {
+      "id": "xl-mysql-418de34ce6395406",
+      "title": "binlog 两阶段提交过程是怎么样的？",
+      "level": "important",
+      "reason": "prepare、binlog 和 commit 协调两套日志，是恢复一致性的重点追问。"
+    },
+    {
+      "id": "xl-mysql-32b757792ed39a43",
+      "title": "update语句的具体执行过程是怎样的？",
+      "level": "must",
+      "reason": "锁、undo、Buffer Pool、redo 与提交串起写入主流程，需能完整解释。"
+    },
+    {
+      "id": "xl-mysql-83c240c1860b33de",
+      "title": "MySQL是如何保障数据不丢失的？",
+      "level": "must",
+      "reason": "WAL、刷盘与恢复共同界定持久性保障，不能把内存修改等同于数据落盘。"
+    },
+    {
+      "id": "xl-mysql-2f31ced0258db6ab",
+      "title": "RedoLog是在内存里吗？",
+      "level": "important",
+      "reason": "redo buffer、文件缓存和持久化存储的层次，是刷盘机制的典型追问。"
+    },
+    {
+      "id": "xl-mysql-283bc1f65ae17bdd",
+      "title": "innodb_flush_log_at_trx_commit 的 0、1、2 有什么区别？",
+      "level": "important",
+      "reason": "提交写出与同步刷盘策略不同，关系到故障丢失窗口和性能取舍。"
+    },
+    {
+      "id": "xl-mysql-1d4f3322f672180d",
+      "title": "redo log 写满了怎么办？checkpoint 是什么？",
+      "level": "important",
+      "reason": "日志空间回收与刷脏页联动，能解释写入受阻和 checkpoint 的作用。"
+    },
+    {
+      "id": "xl-mysql-dabb3cdf5c15199f",
+      "title": "什么是组提交？为什么能提高性能？",
+      "level": "optional",
+      "reason": "组提交的同步次数优化属于提交性能内部机制，可在持久性主线后补充。"
+    },
+    {
+      "id": "xl-mysql-f9294fc3ac41093e",
+      "title": "为什么要写RedoLog，而不是直接写到B+树里面？",
+      "level": "must",
+      "reason": "顺序日志与延迟数据页刷盘解释 WAL 的价值，是 redo 机制的基本问题。"
+    },
+    {
+      "id": "xl-mysql-8e1b450a5f536262",
+      "title": "mysql 两次写（double write buffer）了解吗？",
+      "level": "optional",
+      "reason": "部分页写入与完整副本恢复属于存储可靠性细节，可在 redo 主线后深入。"
+    },
+    {
+      "id": "xl-mysql-67026108142cfaf1",
+      "title": "mysql的explain有什么作用？",
+      "level": "must",
+      "reason": "读懂索引、扫描量、排序与覆盖信息，是判断 SQL 性能的基础能力。"
+    },
+    {
+      "id": "xl-mysql-634036909e6e9786",
+      "title": "怎么查看是否有走索引？",
+      "level": "must",
+      "reason": "需通过执行计划判断定位、范围或全索引扫描，不能只看 key 是否非空。"
+    },
+    {
+      "id": "xl-mysql-e6b7a6ec4b1a1482",
+      "title": "怎么查看表的索引？",
+      "level": "must",
+      "reason": "查看实际索引定义是分析访问路径和排查索引设计的基本操作。"
+    },
+    {
+      "id": "xl-mysql-6422b92b3ab3f62f",
+      "title": "给你张表，发现查询速度很慢，你有那些解决方案",
+      "level": "must",
+      "reason": "从具体 SQL、锁等待和资源到执行计划定位瓶颈，是数据库调优的主干能力。"
+    },
+    {
+      "id": "xl-mysql-e873d28acc67a413",
+      "title": "深分页为什么慢？怎么优化？",
+      "level": "important",
+      "reason": "偏移扫描成本及游标、延迟回表取舍，是分页接口的典型优化追问。"
+    },
+    {
+      "id": "xl-mysql-7bf2ef53009a83f4",
+      "title": "ORDER BY 怎么利用索引避免排序？",
+      "level": "important",
+      "reason": "固定前缀与排序列次序决定能否顺序取数，是联合索引应用的重点。"
+    },
+    {
+      "id": "xl-mysql-3deb62113e978920",
+      "title": "如果Explain用到的索引不正确的话，有什么办法干预吗？",
+      "level": "important",
+      "reason": "统计信息、查询改写与索引提示用于处理计划偏差，需结合实际数据验证。"
+    },
+    {
+      "id": "xl-mysql-9cddf503f80aa60e",
+      "title": "MySQL主从复制了解吗",
+      "level": "important",
+      "reason": "binlog 传输与 relay log 回放是读写分离的基础，还需认识异步可见性。"
+    },
+    {
+      "id": "xl-mysql-a97fb586ee0341d5",
+      "title": "主从延迟都有什么处理方法？",
+      "level": "important",
+      "reason": "复制追赶与业务读旧值要分别处理，是使用从库时的重要一致性边界。"
+    },
+    {
+      "id": "xl-mysql-5255c43e9ab81ee7",
+      "title": "异步复制和半同步复制有什么区别？",
+      "level": "important",
+      "reason": "接收持久化确认不等于数据已应用，是复制可靠性和延迟取舍的重点。"
+    },
+    {
+      "id": "xl-mysql-f478069249589ced",
+      "title": "GTID 是什么？有什么作用？",
+      "level": "optional",
+      "reason": "事务标识与复制位置切换偏向运维进阶，可在主从复制机制后学习。"
+    },
+    {
+      "id": "xl-mysql-8e88925e7e0a471b",
+      "title": "分表和分库是什么？有什么区别？",
+      "level": "important",
+      "reason": "按业务、按行或按列拆分解决的瓶颈不同，是容量扩展的主干选型知识。"
+    },
+    {
+      "id": "xl-mysql-249b65d13e95463c",
+      "title": "分库分表后会遇到哪些问题？怎么选分片键？",
+      "level": "important",
+      "reason": "分片键决定路由、热点和事务边界，应理解扩容收益所付出的复杂度。"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "topicId": "cap",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-cap-1cb43d31ff162374",
+      "title": "什么是分布式系统？",
+      "level": "must",
+      "reason": "分布式协作与故障复杂性是理解后续锁、事务和服务治理的起点。"
+    },
+    {
+      "id": "xl-cap-d7efada8a481b35d",
+      "title": "分布式和微服务有什么区别？",
+      "level": "important",
+      "reason": "厘清部署扩展与业务拆分，避免把多实例集群直接等同微服务。"
+    },
+    {
+      "id": "xl-cap-f445c08142f92dfd",
+      "title": "介绍一下 CAP 理论？",
+      "level": "must",
+      "reason": "网络分区时一致性与可用性的取舍是分布式方案的基本前提。"
+    },
+    {
+      "id": "xl-cap-a7e2435bc9ff44b8",
+      "title": "CAP 里的一致性和数据库事务的一致性是一回事吗？",
+      "level": "important",
+      "reason": "副本可见性与业务约束含义不同，需防止用CAP替代事务分析。"
+    },
+    {
+      "id": "xl-cap-9d43da582227dfc9",
+      "title": "强一致性、最终一致性和读写一致性有什么区别？",
+      "level": "must",
+      "reason": "明确读取可见性与允许延迟，才能讨论主从读写和异步一致性。"
+    },
+    {
+      "id": "xl-cap-0d1f6a6c5fe9ae84",
+      "title": "怎么理解BASE理论？",
+      "level": "important",
+      "reason": "有助于解释软状态和最终一致性，但应先掌握具体可靠消息流程。"
+    },
+    {
+      "id": "xl-cap-d2b4dcf5779e6c03",
+      "title": "用 Redis 怎么实现分布式锁？",
+      "level": "must",
+      "reason": "原子加锁、唯一标识和原子解锁直接决定跨实例互斥的正确性。"
+    },
+    {
+      "id": "xl-cap-5d316fa45f1cec1f",
+      "title": "还有没有其他方法实现分布式锁？",
+      "level": "important",
+      "reason": "掌握临时顺序节点及监听前驱，可比较协调服务与Redis锁的取舍。"
+    },
+    {
+      "id": "xl-cap-c56d6572d26ae5ec",
+      "title": "Redis 锁过期了，但业务还没执行完怎么办？",
+      "level": "must",
+      "reason": "锁过期不会停止业务线程，续期和存储侧校验关系到实际正确性。"
+    },
+    {
+      "id": "xl-cap-b8e5938904a2ca56",
+      "title": "Redis 主从切换后，分布式锁还安全吗？",
+      "level": "important",
+      "reason": "异步复制故障切换可能丢锁，是评估Redis锁安全边界的关键追问。"
+    },
+    {
+      "id": "xl-cap-551ab264bec8c035",
+      "title": "什么情况需要用分布式ID？",
+      "level": "important",
+      "reason": "先理解多库和多节点的唯一性需求，才能合理选择全局发号方案。"
+    },
+    {
+      "id": "xl-cap-023dc83071d54a44",
+      "title": "分布式ID有什么方案？",
+      "level": "important",
+      "reason": "比较UUID、号段和雪花的依赖与有序性，是ID选型的主要内容。"
+    },
+    {
+      "id": "xl-cap-621ea338a252d094",
+      "title": "雪花算法怎么保证唯一？时钟回拨怎么办？",
+      "level": "important",
+      "reason": "机器号、序列和时钟回拨决定唯一性，需理解而非只背位数。"
+    },
+    {
+      "id": "xl-cap-70d3043245107992",
+      "title": "什么情况下需要使用分布式事务？",
+      "level": "must",
+      "reason": "区分本地事务边界与跨资源协同，是判断一致性方案是否必要的基础。"
+    },
+    {
+      "id": "xl-cap-e8f7afbb0c2fe523",
+      "title": "分布式事务的解决方案你知道哪些？",
+      "level": "important",
+      "reason": "应能解释2PC、TCC、补偿和可靠消息的主要代价，细节可分阶段掌握。"
+    },
+    {
+      "id": "xl-cap-742f06bfb28bf7a9",
+      "title": "阿里的 Seata 框架了解过吗？",
+      "level": "optional",
+      "reason": "Seata角色和AT回滚机制属于具体框架延伸，可在事务主干之后学习。"
+    },
+    {
+      "id": "xl-cap-7da656252c0c0d7d",
+      "title": "TCC 的幂等、空回滚和悬挂怎么处理？",
+      "level": "important",
+      "reason": "重复、乱序和空回滚是TCC落地的正确性边界，掌握机制后应能分析。"
+    },
+    {
+      "id": "xl-cap-78dc09d15e12fa81",
+      "title": "本地消息表怎么保证最终一致性？",
+      "level": "must",
+      "reason": "业务与事件同事务记录、可靠投递和幂等消费构成可落地的一致性流程。"
+    },
+    {
+      "id": "xl-cap-fed171340df7a3ec",
+      "title": "分布式系统里的接口幂等怎么做？",
+      "level": "must",
+      "reason": "重试和重复请求不可避免，唯一约束与业务动作的原子性必须掌握。"
+    },
+    {
+      "id": "xl-cap-642e335c1bf5337c",
+      "title": "RPC的概念是什么？",
+      "level": "must",
+      "reason": "序列化、网络传输和服务端执行构成跨服务调用的基本流程。"
+    },
+    {
+      "id": "xl-cap-eb226bbe662b2ac9",
+      "title": "RPC 调用超时了，就代表服务端执行失败了吗？",
+      "level": "must",
+      "reason": "超时可能意味着结果未知，错误重试会导致重复扣款等业务问题。"
+    },
+    {
+      "id": "xl-cap-2d0e0c4b2a0f8bad",
+      "title": "zookeeper拿来做什么？核心的原理是什么？",
+      "level": "important",
+      "reason": "节点、会话和通知机制有助于理解协调服务，但无需先深挖协议实现。"
+    },
+    {
+      "id": "xl-cap-c8d7f434113b2f96",
+      "title": "服务注册与发现是怎么实现的？注册中心挂了怎么办？",
+      "level": "important",
+      "reason": "注册、健康检查和地址缓存决定服务调用在扩缩容及故障时的行为。"
+    },
+    {
+      "id": "xl-cap-c58babfa3f657ba9",
+      "title": "常见的限流算法你知道哪些？",
+      "level": "important",
+      "reason": "窗口、漏桶和令牌桶的边界取舍是设计接口流量保护的重要基础。"
+    },
+    {
+      "id": "xl-cap-58e97a22cf5c4ef1",
+      "title": "多台机器部署时，怎么做全局限流？",
+      "level": "important",
+      "reason": "共享限流状态的原子性与依赖故障策略，是单机限流后的典型深入。"
+    },
+    {
+      "id": "xl-cap-b9b85c70feaad7e3",
+      "title": "限流、熔断和降级有什么区别？",
+      "level": "important",
+      "reason": "三种保护机制解决的问题不同，宜在接口正确性与调用基础后掌握组合方式。"
+    },
+    {
+      "id": "xl-cap-799a46ec9fcd3650",
+      "title": "常见的负载均衡策略有哪些？怎么选？",
+      "level": "important",
+      "reason": "实例容量、请求耗时和热点分布决定负载策略，需能解释取舍。"
+    },
+    {
+      "id": "xl-cap-83d576e3fe2e113c",
+      "title": "说下 Raft 算法？",
+      "level": "important",
+      "reason": "多数派、选主和日志复制是理解一致性组件的主线，无需手写协议。"
+    },
+    {
+      "id": "xl-cap-8849cc3f4f280570",
+      "title": "说一下 Paxos 协议？",
+      "level": "optional",
+      "reason": "两阶段提案及选值规则偏共识协议理论，可在Raft主线掌握后补充。"
+    },
+    {
+      "id": "xl-cap-fa733c9666da3e5b",
+      "title": "Raft 和 Paxos 有什么区别？",
+      "level": "optional",
+      "reason": "Basic与Multi-Paxos的协议比较属于一致性算法延伸，通用业务可后学。"
+    },
+    {
+      "id": "xl-cap-ffdf2e1a3d25264b",
+      "title": "Raft 为什么通常部署 3 个或 5 个节点？网络分区会出现两个 Leader 吗？",
+      "level": "important",
+      "reason": "多数派容错和旧Leader边界影响协调组件部署，不能只记奇数节点。"
+    },
+    {
+      "id": "xl-cap-c9662dbd0082a677",
+      "title": "使用 Raft 的系统，读取一定是强一致的吗？",
+      "level": "optional",
+      "reason": "ReadIndex与租约读取属于共识组件内部细节，可在使用到读语义时深入。"
+    },
+    {
+      "id": "xl-cap-cf68a6f4f55ccbe5",
+      "title": "有什么框架或技术用了 Raft 协议？",
+      "level": "optional",
+      "reason": "组件采用协议的实例属于背景知识，优先级低于协议解决的问题。"
+    },
+    {
+      "id": "xl-cap-d52dfc1ee7925ba9",
+      "title": "描述一下 ZAB 协议？",
+      "level": "optional",
+      "reason": "ZAB广播恢复和zxid细节偏ZooKeeper内部，可在协调服务基础后学习。"
+    }
+  ]
+}

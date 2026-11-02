@@ -1,0 +1,456 @@
+{
+  "topicId": "os",
+  "reviewedFor": "通用 Java 后端面试（校招及初中级）",
+  "questions": [
+    {
+      "id": "xl-os-40cff3a31ea1f0b3",
+      "title": "用户态和内核态的区别？",
+      "level": "must",
+      "reason": "权限隔离与内核服务边界，是理解系统调用和I/O成本的基础。"
+    },
+    {
+      "id": "xl-os-5751ae1466928420",
+      "title": "用户态和内核态在什么情况下会发生切换？",
+      "level": "must",
+      "reason": "系统调用、异常和中断的进入路径，帮助区分特权切换与线程调度。"
+    },
+    {
+      "id": "xl-os-adc55ea2ed3da804",
+      "title": "系统调用和普通函数调用有什么区别？",
+      "level": "important",
+      "reason": "参数检查和现场保存解释系统调用成本，也需区分库函数与内核接口。"
+    },
+    {
+      "id": "xl-os-9a2a2ad39a8a8ba7",
+      "title": "线程和进程的区别是什么？",
+      "level": "must",
+      "reason": "资源隔离、共享内存与执行上下文，是理解Java多线程的操作系统基础。"
+    },
+    {
+      "id": "xl-os-f328d5582de607ad",
+      "title": "进程，线程，协程的区别是什么？",
+      "level": "important",
+      "reason": "用户态调度与阻塞约束有助于比较协程，但先掌握进程线程主干。"
+    },
+    {
+      "id": "xl-os-bbaff7215a291422",
+      "title": "为什么进程崩溃不会对其他进程产生很大影响",
+      "level": "must",
+      "reason": "独立地址空间解释进程隔离，也需知道共享资源与业务依赖的边界。"
+    },
+    {
+      "id": "xl-os-e9910af10cc6da3f",
+      "title": "你说到进程是分配资源的基本单位，那么这个资源指的是什么？",
+      "level": "must",
+      "reason": "地址空间、文件描述符等资源归属，是进程与线程区别的具体内容。"
+    },
+    {
+      "id": "xl-os-d09d1e89a02b2152",
+      "title": "讲下为什么进程之下还要设计线程？",
+      "level": "must",
+      "reason": "共享资源的多条执行流解释线程价值，是并发程序的基本设计动机。"
+    },
+    {
+      "id": "xl-os-3bb796df26d4e8c7",
+      "title": "多线程比单线程的优势，劣势？",
+      "level": "must",
+      "reason": "并行收益、I/O等待与竞争开销决定多线程方案是否合适。"
+    },
+    {
+      "id": "xl-os-2890cde2961efca2",
+      "title": "多线程是不是越多越好，太多会有什么问题？",
+      "level": "must",
+      "reason": "线程数影响切换、内存与下游压力，直接关系到线程池配置与稳定性。"
+    },
+    {
+      "id": "xl-os-6f5503c334c39bd4",
+      "title": "并发和并行有什么区别？",
+      "level": "must",
+      "reason": "同段时间推进与同刻执行不同，是解释单核并发和多核利用的前提。"
+    },
+    {
+      "id": "xl-os-0484e79d08fe0c06",
+      "title": "进程切换和线程切换的区别？",
+      "level": "important",
+      "reason": "地址空间切换与执行现场不同，能解释线程数量过多的实际成本。"
+    },
+    {
+      "id": "xl-os-3709987f7d642284",
+      "title": "线程切换为什么比进程切换快，节省了什么资源？",
+      "level": "important",
+      "reason": "同进程线程复用地址空间但仍保存寄存器，是上下文切换的重要追问。"
+    },
+    {
+      "id": "xl-os-4790c1e0c3205a9b",
+      "title": "线程切换详细过程是怎么样的？上下文保存在哪里？",
+      "level": "optional",
+      "reason": "寄存器具体保存结构与内核栈位置偏实现细节，可在切换原理之后学。"
+    },
+    {
+      "id": "xl-os-059608ef2988f7ba",
+      "title": "进程的状态（五种状态），如何切换？",
+      "level": "must",
+      "reason": "就绪、运行和阻塞的转换，是理解等待I/O与调度行为的基础。"
+    },
+    {
+      "id": "xl-os-7d8cb69d587f78f6",
+      "title": "僵尸进程和孤儿进程有什么区别？",
+      "level": "important",
+      "reason": "退出信息回收与父进程退出不同，有助于理解Linux进程生命周期。"
+    },
+    {
+      "id": "xl-os-5aab3a14e8ba4f54",
+      "title": "多线程进程调用 fork，有什么需要注意的？",
+      "level": "optional",
+      "reason": "fork后库锁与异步信号安全偏原生多线程编程，通用Java可后学。"
+    },
+    {
+      "id": "xl-os-59f47639b3da924c",
+      "title": "进程上下文有哪些？",
+      "level": "important",
+      "reason": "区分CPU现场和地址空间，避免把上下文切换误解成整体复制内存。"
+    },
+    {
+      "id": "xl-os-ad5a75fb21358748",
+      "title": "进程间通讯有哪些方式？",
+      "level": "must",
+      "reason": "管道、共享内存和Socket的协作方式，是进程隔离后的基本通信知识。"
+    },
+    {
+      "id": "xl-os-22eed2d527243a1c",
+      "title": "管道有几种方式？",
+      "level": "important",
+      "reason": "匿名与命名管道的描述符获取差异，是IPC主线后的典型补充。"
+    },
+    {
+      "id": "xl-os-6b84dc2f68b743bf",
+      "title": "信号和信号量有什么区别？",
+      "level": "important",
+      "reason": "事件通知与资源计数职责不同，可避免把两类同步概念混淆。"
+    },
+    {
+      "id": "xl-os-6a4a267885e6806f",
+      "title": "共享内存怎么实现的？",
+      "level": "important",
+      "reason": "同物理页映射及显式同步解释共享内存效率，是IPC的重要深入。"
+    },
+    {
+      "id": "xl-os-fef56a9a4a94da58",
+      "title": "线程间通讯有什么方式？",
+      "level": "must",
+      "reason": "共享数据的等待通知与互斥，是线程协作和生产消费模型的基础。"
+    },
+    {
+      "id": "xl-os-cd0bd092897728c4",
+      "title": "除了互斥锁你还知道什么锁？分别应用于什么场景？",
+      "level": "important",
+      "reason": "读写锁、自旋和信号量各有成本，需能按临界区与资源数量选用。"
+    },
+    {
+      "id": "xl-os-57e8b5492557e74c",
+      "title": "条件变量为什么要配合互斥锁，还要用 while 判断条件？",
+      "level": "must",
+      "reason": "原子等待与循环检查条件避免丢失通知和虚假唤醒，关系到并发正确性。"
+    },
+    {
+      "id": "xl-os-753c771c9eb1f1b2",
+      "title": "互斥锁和信号量有什么区别？",
+      "level": "important",
+      "reason": "所有权、互斥和资源计数语义不同，是选择同步工具的重要依据。"
+    },
+    {
+      "id": "xl-os-daaaeda93bfb7c50",
+      "title": "进程调度算法有哪些？",
+      "level": "important",
+      "reason": "时间片、公平性和优先级解释调度取舍，具体算法演算可后学。"
+    },
+    {
+      "id": "xl-os-4549c85d9ce14f66",
+      "title": "为什么并发执行线程要加锁？",
+      "level": "must",
+      "reason": "共享修改的竞态与统一同步规则，是正确编写并发代码的起点。"
+    },
+    {
+      "id": "xl-os-b2bd18febd8fa527",
+      "title": "自旋锁是什么？应用在哪些场景？",
+      "level": "important",
+      "reason": "忙等与阻塞的取舍取决于持锁时间和核数，是锁实现的重要深入。"
+    },
+    {
+      "id": "xl-os-c6b4955c5d120395",
+      "title": "死锁发生条件是什么？",
+      "level": "must",
+      "reason": "四个必要条件帮助识别资源等待环，是分析线程死锁的基础。"
+    },
+    {
+      "id": "xl-os-078f94d83198f32c",
+      "title": "如何避免死锁？",
+      "level": "must",
+      "reason": "统一锁顺序与失败释放资源是日常并发代码防止死锁的核心措施。"
+    },
+    {
+      "id": "xl-os-bda1f9d9c457e722",
+      "title": "死锁、活锁和饥饿有什么区别？",
+      "level": "important",
+      "reason": "等待、无效重试和长期得不到资源表现不同，对应处理策略也不同。"
+    },
+    {
+      "id": "xl-os-690cafc0bd33309a",
+      "title": "讲一下银行家算法",
+      "level": "optional",
+      "reason": "安全序列推演偏操作系统理论算法，先掌握锁顺序和死锁预防。"
+    },
+    {
+      "id": "xl-os-0f453dc1f82a4bc9",
+      "title": "乐观锁和悲观锁有什么区别？",
+      "level": "must",
+      "reason": "原子校验更新与先持锁的取舍，直接用于数据库及并发数据修改。"
+    },
+    {
+      "id": "xl-os-4d635cf2f5a19687",
+      "title": "介绍一下操作系统内存管理",
+      "level": "must",
+      "reason": "独立地址空间、分页映射与按需加载构成内存管理的主干原理。"
+    },
+    {
+      "id": "xl-os-24bed1c7cdf3c29f",
+      "title": "什么是虚拟内存和物理内存？",
+      "level": "must",
+      "reason": "虚拟地址抽象和物理页不同，是理解进程隔离与内存占用的前提。"
+    },
+    {
+      "id": "xl-os-6acd0cadb1d0d83c",
+      "title": "讲一下页表？",
+      "level": "must",
+      "reason": "页映射、权限和页内偏移是虚拟内存工作机制的核心。"
+    },
+    {
+      "id": "xl-os-10aa9c96ddceb857",
+      "title": "讲一下段表？",
+      "level": "optional",
+      "reason": "分段连续分配和段表换算偏传统内存管理，可在现代分页之后学习。"
+    },
+    {
+      "id": "xl-os-cf9134eb12f5b070",
+      "title": "虚拟地址是怎么转化到物理地址的？",
+      "level": "must",
+      "reason": "页号查映射再组合偏移，是解释程序访问物理内存的基本执行过程。"
+    },
+    {
+      "id": "xl-os-aff9d595aa5396d3",
+      "title": "为什么要用多级页表？",
+      "level": "important",
+      "reason": "稀疏地址空间按需建表解释内存节省，属于分页主干后的深入。"
+    },
+    {
+      "id": "xl-os-e2a09576f907bacd",
+      "title": "TLB 是什么？TLB 未命中一定会发生缺页异常吗？",
+      "level": "important",
+      "reason": "地址转换缓存未命中与缺页不同，有助于正确分析访存和切换成本。"
+    },
+    {
+      "id": "xl-os-75db69b2dd06b442",
+      "title": "缺页异常是怎么处理的？一定会访问磁盘吗？",
+      "level": "important",
+      "reason": "合法按需分配、写时复制与非法访问的处理差异，是虚拟内存的重要边界。"
+    },
+    {
+      "id": "xl-os-8a076b26fd6dba42",
+      "title": "程序的内存布局是怎么样的？",
+      "level": "important",
+      "reason": "代码、数据和映射区域有助于分析进程内存，具体布局与Java堆需分开。"
+    },
+    {
+      "id": "xl-os-975b435da6660fd0",
+      "title": "堆和栈的区别？",
+      "level": "must",
+      "reason": "动态分配与调用现场的生命周期不同，是理解内存使用和调用栈的基础。"
+    },
+    {
+      "id": "xl-os-7cfd816cdf502aa2",
+      "title": "fork()会复制哪些东西？",
+      "level": "important",
+      "reason": "资源引用、页表与写时复制解释fork成本，可联系Redis后台持久化。"
+    },
+    {
+      "id": "xl-os-9582d18c623ace4d",
+      "title": "介绍copy on write(写时复制)",
+      "level": "important",
+      "reason": "共享物理页到写入时分离解释fork优化，是理解内存峰值的关键原理。"
+    },
+    {
+      "id": "xl-os-3eb88ffe852d88c1",
+      "title": "copy on write节省了什么资源？",
+      "level": "important",
+      "reason": "节省立即复制的物理内存和CPU工作，但不免除页表成本，需与COW原理一致。"
+    },
+    {
+      "id": "xl-os-ba61857fe0a6f6aa",
+      "title": "malloc 1KB和1MB 有什么区别？",
+      "level": "optional",
+      "reason": "glibc大小阈值和arena策略属于原生分配器细节，通用Java可后学。"
+    },
+    {
+      "id": "xl-os-128f35479fbb4041",
+      "title": "介绍一下brk，mmap",
+      "level": "optional",
+      "reason": "brk堆边界与匿名映射偏C分配器底层，先掌握虚拟内存和文件映射。"
+    },
+    {
+      "id": "xl-os-1aea47a96c5ef5fa",
+      "title": "malloc 申请成功，就一定分配了物理内存吗？",
+      "level": "important",
+      "reason": "虚拟地址申请与物理页按需分配不同，有助于解释内存使用与OOM边界。"
+    },
+    {
+      "id": "xl-os-f667821c341f665c",
+      "title": "free 之后，内存一定会还给操作系统吗？",
+      "level": "optional",
+      "reason": "分配器缓存、堆顶收缩和munmap偏原生内存实现，可在排查相关问题时深入。"
+    },
+    {
+      "id": "xl-os-747c49ecc48d6b9e",
+      "title": "内存泄漏和内存溢出有什么区别？",
+      "level": "must",
+      "reason": "泄漏可能导致OOM但两者不等同，是Java服务内存问题分析的基础。"
+    },
+    {
+      "id": "xl-os-9f7aac6e0683a9e9",
+      "title": "操作系统内存不足的时候会发生什么？",
+      "level": "important",
+      "reason": "缓存回收、换出和容器限制解释内存压力下延迟及进程被终止的现象。"
+    },
+    {
+      "id": "xl-os-fe53db71add3d6c4",
+      "title": "页面置换有哪些算法？",
+      "level": "important",
+      "reason": "局部性与LRU、Clock等淘汰思路有通用价值，逐步置换演算可后学。"
+    },
+    {
+      "id": "xl-os-f8813b834857b1de",
+      "title": "文件描述符和 inode 有什么区别？",
+      "level": "important",
+      "reason": "进程打开句柄与文件元数据不同，影响文件偏移、资源泄漏和空间排查。"
+    },
+    {
+      "id": "xl-os-266afed8b120bbd0",
+      "title": "硬链接和软链接有什么区别？",
+      "level": "important",
+      "reason": "同inode目录项与路径引用不同，是Linux部署和文件维护的重要常识。"
+    },
+    {
+      "id": "xl-os-92886978c1571bc5",
+      "title": "文件已经删除了，为什么磁盘空间还没有释放？",
+      "level": "important",
+      "reason": "删除名字不等于关闭引用，是日志占满磁盘时的典型排查边界。"
+    },
+    {
+      "id": "xl-os-7ac536e8694c3d74",
+      "title": "Page Cache 是什么？有什么作用？",
+      "level": "important",
+      "reason": "缓存命中、脏页和回写解释文件I/O性能，也支撑持久化机制理解。"
+    },
+    {
+      "id": "xl-os-dc644afb8153cfbc",
+      "title": "write 返回成功，就代表数据已经落盘了吗？",
+      "level": "must",
+      "reason": "内核接收数据与持久化不同，直接影响日志、数据库和MQ可靠性判断。"
+    },
+    {
+      "id": "xl-os-e29139dea6e3b196",
+      "title": "mmap 读文件和 read 读文件有什么区别？",
+      "level": "important",
+      "reason": "映射页与复制读缓冲的路径不同，是I/O性能与零拷贝的典型深入。"
+    },
+    {
+      "id": "xl-os-2aaef706ae23e301",
+      "title": "什么是中断？",
+      "level": "important",
+      "reason": "设备事件和指令异常的区别帮助理解I/O通知，架构专用分类可后学。"
+    },
+    {
+      "id": "xl-os-7734721b2fad920e",
+      "title": "讲讲中断的流程",
+      "level": "optional",
+      "reason": "中断入口、现场保存和延后处理偏内核执行细节，可在概念之后学习。"
+    },
+    {
+      "id": "xl-os-9a8982bd70da7a6f",
+      "title": "中断的类型有哪些？",
+      "level": "optional",
+      "reason": "可屏蔽、NMI及控制器分类偏硬件内核背景，优先级低于I/O主干。"
+    },
+    {
+      "id": "xl-os-c0a4fc966d324da9",
+      "title": "中断的作用是什么？",
+      "level": "important",
+      "reason": "避免持续轮询与处理中断开销解释事件驱动的价值，需与中断概念一致。"
+    },
+    {
+      "id": "xl-os-0a1e317c91ebff18",
+      "title": "硬中断、软中断和工作队列有什么区别？",
+      "level": "optional",
+      "reason": "softirq与工作队列的睡眠约束偏Linux内核机制，通用业务可后学。"
+    },
+    {
+      "id": "xl-os-9d5d63980fe78832",
+      "title": "你了解过哪些io模型？",
+      "level": "must",
+      "reason": "等待就绪与实际传输两阶段，是理解Java阻塞和非阻塞网络I/O的基础。"
+    },
+    {
+      "id": "xl-os-ba555c43ad816dfe",
+      "title": "阻塞、非阻塞和同步、异步有什么区别？",
+      "level": "must",
+      "reason": "非阻塞不等于异步，概念边界直接影响NIO与事件循环的解释。"
+    },
+    {
+      "id": "xl-os-b70f45f1992db271",
+      "title": "服务器处理并发请求有哪几种方式？",
+      "level": "important",
+      "reason": "线程池与事件循环的取舍帮助理解并发连接处理，需结合阻塞业务成本。"
+    },
+    {
+      "id": "xl-os-50a2151eccd57bef",
+      "title": "讲一下io多路复用",
+      "level": "must",
+      "reason": "一个线程等待多个描述符是NIO服务端的核心原理，需说明仍要主动读写。"
+    },
+    {
+      "id": "xl-os-b159d1f49a47ec3e",
+      "title": "select、poll、epoll 的区别是什么？",
+      "level": "important",
+      "reason": "关注集合维护和就绪返回方式解释扩展性，内部树结构无需先深挖。"
+    },
+    {
+      "id": "xl-os-c67eed8a3c6c4921",
+      "title": "epoll 的 边缘触发和水平触发有什么区别？",
+      "level": "important",
+      "reason": "持续就绪与变化通知影响读取循环，ET下读到EAGAIN是典型正确性边界。"
+    },
+    {
+      "id": "xl-os-665ba604430a1eba",
+      "title": "epoll 返回可读后，read 就一定能读到数据吗？",
+      "level": "important",
+      "reason": "就绪事件不保证完整业务数据，需处理EAGAIN、EOF与消息分帧。"
+    },
+    {
+      "id": "xl-os-2f0897dd2366c655",
+      "title": "Reactor 和 Proactor 有什么区别？",
+      "level": "important",
+      "reason": "就绪通知与完成通知的区别，是I/O模型和Netty架构的进一步理解。"
+    },
+    {
+      "id": "xl-os-0611014ac7af921e",
+      "title": "redis，nginx，netty 是依赖什么做的这么高性能？",
+      "level": "important",
+      "reason": "事件循环需避免阻塞，能把多路复用原理联系到常用服务组件。"
+    },
+    {
+      "id": "xl-os-0e694314bf27dd19",
+      "title": "零拷贝是什么？",
+      "level": "important",
+      "reason": "减少用户内核复制与系统调用解释文件传输性能，需明确零拷贝的条件。"
+    }
+  ]
+}

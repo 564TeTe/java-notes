@@ -27,19 +27,64 @@ test('core principles take precedence over supplementary details across topics',
         ['mysql','介绍MVCC实现原理','must'],
         ['mysql','什么是覆盖索引？','must'],
         ['mysql','redo log怎么保证持久性的？','must'],
-        ['mysql','redo log 写满了怎么办？checkpoint 是什么？','must'],
+        ['mysql','redo log 写满了怎么办？checkpoint 是什么？','important'],
         ['redis','缓存雪崩、击穿、穿透是什么？怎么解决？','must'],
         ['java','Native方法解释一下','optional'],
         ['java','责任链模式使用场景是什么？','important'],
-        ['git','git blame 和 git bisect 分别是做什么的？','optional']
+        ['git','git blame 和 git bisect 分别是做什么的？','important'],
+        ['collections','List<>里面填基本数据类型为什么会报错？','must'],
+        ['jvm','栈中存的到底是指针还是对象？','must'],
+        ['juc','如何用 AQS 实现一个可重入的公平锁？','optional'],
+        ['juc','synchronized锁升级的过程讲一下','optional'],
+        ['java','NIO是怎么实现的？','must'],
+        ['java','反射在你平时写代码或者框架中的应用场景有哪些?','must'],
+        ['java','能讲一讲Java注解的原理吗？','optional'],
+        ['spring','如果项目中要用到原生的mybatis去查询，该怎样写？','must'],
+        ['redis','先更新数据库再删缓存，还会出现旧值回填吗？','must'],
+        ['redis','Redis 突然变慢了，怎么排查？','must'],
+        ['mysql','查询数据时，到了B+树的叶子节点，之后的查找数据是如何做？','optional']
     ];
     for(const [topicId,title,level] of cases){
         const section=index.sections.find(s=>s.topicId===topicId&&s.title===title);
         assert.ok(section,title);
         assert.equal(Core.getImportance(section).level,level,title);
     }
-    assert.equal(Core.getImportance({kind:'lesson',title:'新增知识点'}).level,'important');
+    assert.equal(Core.getImportance({id:'unreviewed',kind:'lesson',title:'HashMap实现原理介绍一下？',topicId:'collections'}).level,'unreviewed');
     assert.equal(Core.getImportance({kind:'reference',title:'HashMap 实现原理',topicId:'collections'}),null);
+});
+
+test('all lazy-loaded topic lessons retain the exact classification reviewed in the catalog',()=>{
+    for(const topic of index.topics){
+        const data=JSON.parse(fs.readFileSync(path.join(__dirname,'..',topic.file),'utf8'));
+        for(const chapter of data.chapters)for(const section of chapter.sections){
+            const importance=Core.getImportance(section,topic.id);
+            if(section.kind==='lesson'){
+                assert.equal(importance.reviewed,true,section.title);
+                assert.deepEqual(importance,Core.getImportance(index.byId.get(section.id)),section.title);
+            }else assert.equal(importance,null,section.title);
+        }
+    }
+});
+
+test('reviewed importance follows the stable question ID and requires its reviewed title',()=>{
+    const lesson=index.lessons.find(s=>s.title==='HashMap实现原理介绍一下？');
+    const importance=Core.getImportance(lesson);
+    assert.equal(importance.reviewed,true);
+    assert.ok(importance.reason.length>=12);
+    assert.notEqual(importance.hint,Core.importanceLevels.must.hint);
+    assert.equal(Core.getImportance({...lesson,title:lesson.title+' 新增追问'}).level,'unreviewed');
+    assert.equal(Core.getImportance({...lesson,id:'new-id'}).reviewed,false);
+    assert.equal(Core.getImportance(lesson,'mysql').level,'unreviewed');
+});
+
+test('every displayed lesson can explain its own classification',()=>{
+    const topic=index.byTopic.get('collections'),data=JSON.parse(fs.readFileSync(path.join(__dirname,'..',topic.file),'utf8'));
+    const chapter=data.chapters.find(ch=>ch.sections.some(s=>s.title==='HashMap实现原理介绍一下？'));
+    const lesson=chapter.sections.find(s=>s.title==='HashMap实现原理介绍一下？');
+    const $=load(View.chapter({topic,chapter,state}));
+    const reason=Core.getImportance(index.byId.get(lesson.id)).reason;
+    assert.ok($(`#${lesson.id} .xl-importance-reason`).text().includes(reason));
+    assert.ok($(`#${lesson.id}>header .xl-importance`).attr('title').includes(reason));
 });
 
 test('chapter headings and outlines retain identical importance when answers are collapsed',()=>{
