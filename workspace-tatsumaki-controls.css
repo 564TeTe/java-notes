@@ -121,5 +121,33 @@ html[data-theme="tatsumaki"][data-theme-mode="light"] body .command-guide .guide
 /* Light sage actions keep small button labels clear on the paper surface. */
 html[data-theme="tatsumaki"][data-theme-mode="light"] body .workspace-header nav button.active { background:var(--tatsu-action); color:var(--tatsu-action-ink); }
 html[data-theme="tatsumaki"][data-theme-mode="light"] body :is(.study-primary,.career-primary,.btn-primary,.recruit-primary):hover { background:#b5cfb7; color:var(--tatsu-action-ink); border-color:var(--tatsu-action-line); }
-html[data-theme="tatsumaki"] body[data-workspace="quiz"] #notesContainer .quiz-config>button { background:var(--tatsu-action); color:var(--tatsu-action-ink); border-color:var(--tatsu-action-line); }
+html[data-theme="tatsumaki"] body[data-workspace="quiz"] #notesContainer .quiz-config>button {
+    background:var(--tatsu-green-dark);
+    color:var(--tatsu-white);
+    border-color:var(--tatsu-green-dark);
+    border-radius:8px;
+}
+html[data-theme="tatsumaki"] body[data-workspace="quiz"] #notesContainer .quiz-config>button:not(:disabled):hover {
+    background:var(--tatsu-green);
+}
+html[data-theme="tatsumaki"] body[data-workspace="quiz"] .quiz-config :is(select,.choice-trigger) {
+    background:var(--tatsu-white);
+    color:var(--tatsu-ink);
+    border:1px solid #aab9a8;
+    border-radius:8px;
+}
+html[data-theme="tatsumaki"] body[data-workspace="quiz"] .quiz-config :is(select,.choice-trigger):focus-visible {
+    outline:2px solid var(--tatsu-green);
+    outline-offset:2px;
+}
+html[data-theme="tatsumaki"] body[data-workspace="quiz"] .study-progress progress::-webkit-progress-value {
+    background:var(--tatsu-green);
+}
+html[data-theme="tatsumaki"] body[data-workspace="quiz"] .study-progress progress::-moz-progress-bar {
+    background:var(--tatsu-green);
+}
+html[data-theme="tatsumaki"][data-theme-mode="light"] body[data-workspace="quiz"] :is(.workspace-header,.mobile-topbar,.mobile-bottombar) {
+    background:var(--tatsu-green-dark);
+    border-color:var(--tatsu-green-dark);
+}
 html[data-theme="tatsumaki"] body[data-workspace="quiz"] #notesContainer .quiz-config>button:disabled { opacity:.65; }
