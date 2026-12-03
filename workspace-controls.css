@@ -356,3 +356,213 @@ body .pagination-compact :is(.page-range,.page-current,.page-settings>summary) {
     .app-update-notice { gap:10px; padding:6px 10px; border-radius:6px; bottom:calc(64px + env(safe-area-inset-bottom)); }
     .app-update-notice button { min-height:40px; padding:6px 10px; }
 }
+
+/* Keep navigation balanced at desktop widths where the full menu needs scrolling. */
+html:not([data-theme="tatsumaki"]) .workspace-brand .workspace-brand-art,
+html[data-theme="tatsumaki"] .workspace-brand .workspace-brand-icon {
+    display:none;
+}
+@media (min-width:769px) {
+    html:not([data-theme="tatsumaki"]) .workspace-header {
+        gap:clamp(10px,1.5vw,24px);
+    }
+    html:not([data-theme="tatsumaki"]) .workspace-header nav {
+        min-width:0;
+        align-items:center;
+        overflow-x:auto;
+        scrollbar-width:thin;
+        scrollbar-color:var(--border) transparent;
+    }
+    html:not([data-theme="tatsumaki"]) .workspace-header nav button {
+        min-height:36px;
+        padding:0 clamp(8px,.75vw,12px);
+        border-radius:8px;
+    }
+    html:not([data-theme="tatsumaki"]) .workspace-header nav button.active::after {
+        content:none;
+    }
+    html:not([data-theme="tatsumaki"]) .workspace-tools {
+        flex-shrink:0;
+    }
+}
+
+/* Question bank. The title, search, and progress form one entry point to the list. */
+.bank-metric {
+    display:inline-flex;
+    align-items:baseline;
+    gap:4px;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .sidebar .cat-btn.active {
+    box-shadow:inset 3px 0 var(--primary);
+}
+
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] {
+    --bank-panel:color-mix(in srgb,var(--card-bg) 68%,var(--primary-light));
+    --bank-line:color-mix(in srgb,var(--border) 72%,var(--primary));
+    --bank-detail:color-mix(in srgb,var(--primary) 65%,var(--text-muted));
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main {
+    padding-inline:clamp(18px,2.6vw,44px);
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main-header {
+    padding:20px 22px 16px;
+    margin-bottom:0;
+    border:1px solid var(--bank-line);
+    border-bottom:0;
+    border-radius:16px 16px 0 0;
+    background:var(--bank-panel);
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main-header h1 {
+    font-size:clamp(24px,2.5vw,35px);
+    font-weight:750;
+    line-height:1.25;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main-header .search-wrap {
+    width:clamp(230px,25vw,340px);
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] #searchInput {
+    min-height:44px;
+    padding-inline:14px;
+    border-radius:10px;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-overview {
+    align-items:center;
+    gap:12px 18px;
+    padding:0 22px 18px;
+    margin-bottom:22px;
+    border:1px solid var(--bank-line);
+    border-top:0;
+    border-radius:0 0 16px 16px;
+    background:var(--bank-panel);
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-metrics {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(58px,1fr));
+    gap:8px;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-metric {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:3px;
+    min-width:0;
+    padding:9px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--card-bg);
+    color:var(--text-muted);
+    font-size:12px;
+    line-height:1.4;
+    white-space:nowrap;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-metric :is(strong,b) {
+    color:var(--text);
+    font-size:21px;
+    font-weight:700;
+    line-height:1.1;
+    font-variant-numeric:tabular-nums;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] button.bank-metric {
+    color:var(--bank-detail);
+    text-align:left;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-overview .study-primary {
+    padding-inline:16px;
+    font-weight:700;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-list-bar {
+    row-gap:4px;
+    padding:6px 12px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:var(--card-bg);
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-list-heading h2 {
+    font-size:16px;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-list-heading h2 span {
+    display:inline-block;
+    margin-left:4px;
+    padding:2px 7px;
+    border-radius:8px;
+    background:var(--primary-light);
+    font-variant-numeric:tabular-nums;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card.note {
+    border-radius:12px;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card .study-chevron {
+    grid-column:3;
+    border-radius:6px;
+    background:var(--bank-panel);
+    color:var(--bank-detail);
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card .study-answer {
+    max-inline-size:86ch;
+    font-size:15px;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card .study-answer pre {
+    max-inline-size:100%;
+    overflow-x:auto;
+}
+html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card.note:focus-within {
+    border-color:var(--bank-line);
+}
+@media (max-width:768px) {
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main {
+        padding-inline:12px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main-header {
+        padding:10px 10px 8px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .main-header .search-wrap {
+        width:100%;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-overview {
+        gap:8px;
+        padding:0 10px 10px;
+        margin-bottom:14px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-metrics {
+        width:100%;
+        gap:5px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-metric {
+        padding:7px 4px;
+        align-items:center;
+        font-size:11px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-metric :is(strong,b) {
+        font-size:18px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-overview .study-summary-actions {
+        flex-wrap:wrap;
+        width:100%;
+        justify-content:flex-end;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .bank-overview .study-summary-actions button {
+        min-height:44px;
+        padding-inline:7px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-list-bar {
+        padding:0 9px 6px;
+        margin-bottom:9px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card.note .study-question {
+        grid-template-columns:minmax(0,1fr) auto 22px;
+        align-items:center;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card .study-chevron {
+        width:22px;
+        height:24px;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card.note .study-card-footer {
+        flex-wrap:wrap;
+    }
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card.note .study-card-actions > button,
+    html:not([data-theme="tatsumaki"]) body[data-workspace="bank"] .study-card.note .study-card-more summary {
+        width:44px;
+        min-height:44px;
+    }
+}

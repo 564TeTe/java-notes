@@ -424,3 +424,211 @@ html[data-theme][data-theme-mode="dark"] body[data-workspace="xiaolin"]{
     .xl-reader-toolbar>.xl-quick-nav>summary{min-width:46px}
     .xl-reader-toolbar button{padding-inline:7px}
 }
+
+/* Match the workspace palettes while keeping the illustrated edition separate. */
+html:not([data-theme="tatsumaki"]):not([data-theme-mode="dark"]) :is(.xl-workspace,.xl-warning){
+    --xl-paper:var(--day-panel);
+    --xl-ground:var(--day-soft);
+    --xl-ink:var(--day-ink);
+    --xl-body:var(--day-body);
+    --xl-muted:var(--day-muted);
+    --xl-line:var(--day-line);
+    --xl-accent:var(--day-accent);
+    --xl-soft:var(--day-selected);
+    --xl-code:var(--day-code-bg);
+}
+html:not([data-theme="tatsumaki"])[data-theme-mode="dark"] :is(.xl-workspace,.xl-warning){
+    --xl-paper:var(--night-panel);
+    --xl-ground:var(--night-raised);
+    --xl-ink:var(--night-ink);
+    --xl-body:var(--night-body);
+    --xl-muted:var(--night-muted);
+    --xl-line:var(--night-line);
+    --xl-accent:var(--night-accent);
+    --xl-soft:var(--night-soft);
+    --xl-code:var(--night-code-bg);
+}
+html:not([data-theme="tatsumaki"])[data-theme-mode="dark"] body[data-workspace="xiaolin"]{
+    background:var(--night-bg);
+}
+
+html:not([data-theme="tatsumaki"]) .xl-library-center{
+    max-width:1120px;
+    margin-inline:auto;
+}
+html:not([data-theme="tatsumaki"]) .xl-library-heading{
+    gap:16px 24px;
+    padding:clamp(20px,4vw,42px);
+    border:1px solid var(--xl-line);
+    border-radius:20px;
+    background:linear-gradient(112deg,var(--xl-paper),var(--xl-soft));
+}
+html:not([data-theme="tatsumaki"]) body .xl-library-heading h1{
+    margin-bottom:8px;
+    font-size:clamp(27px,3.5vw,42px);
+    font-weight:750;
+    line-height:1.2;
+}
+html:not([data-theme="tatsumaki"]) .xl-library-heading>div>span{
+    font-size:13px;
+}
+html:not([data-theme="tatsumaki"]) .xl-workspace :is(.xl-primary,.xl-search input){
+    min-height:44px;
+    border-radius:10px;
+}
+html:not([data-theme="tatsumaki"]) .xl-library-toolbar{
+    gap:12px;
+    margin:20px 0 12px;
+}
+html:not([data-theme="tatsumaki"]) .xl-tabs{
+    gap:4px;
+    padding:4px;
+    background:var(--xl-paper);
+    border:1px solid var(--xl-line);
+    border-radius:12px;
+}
+html:not([data-theme="tatsumaki"]) .xl-tabs button{
+    min-height:36px;
+    padding:6px 13px;
+    border-radius:8px;
+}
+html:not([data-theme="tatsumaki"]) .xl-search{
+    flex:0 1 380px;
+}
+html:not([data-theme="tatsumaki"]) .xl-search input{
+    flex:1;
+    min-width:0;
+    font:inherit;
+    font-size:14px;
+}
+html:not([data-theme="tatsumaki"]) .xl-contents{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));
+    align-items:start;
+    gap:16px;
+    margin-top:20px;
+}
+html:not([data-theme="tatsumaki"]) .xl-contents-group{
+    min-width:0;
+    margin:0;
+    padding:6px;
+    border:1px solid var(--xl-line);
+    border-radius:14px;
+    background:var(--xl-paper);
+}
+html:not([data-theme="tatsumaki"]) body .xl-contents-group>h2{
+    margin:0 0 4px;
+    padding:10px 12px;
+    color:var(--xl-accent);
+    font-size:14px;
+}
+html:not([data-theme="tatsumaki"]) .xl-topic-tree{
+    border-bottom:0;
+}
+html:not([data-theme="tatsumaki"]) .xl-topic-tree>summary{
+    padding:9px 10px;
+    border-radius:8px;
+}
+html:not([data-theme="tatsumaki"]) .xl-topic-tree[open]>summary{
+    background:var(--xl-ground);
+}
+html:not([data-theme="tatsumaki"]) .xl-tree-count{
+    padding:3px 7px;
+    border-radius:6px;
+    background:var(--xl-ground);
+}
+html:not([data-theme="tatsumaki"]) .xl-topic-tree[open] .xl-tree-count{
+    background:var(--xl-paper);
+}
+html:not([data-theme="tatsumaki"]) .xl-topic-tree li>button{
+    padding-inline:8px;
+}
+html:not([data-theme="tatsumaki"]) .xl-results{
+    padding:10px 16px;
+    border:1px solid var(--xl-line);
+    border-radius:14px;
+    background:var(--xl-paper);
+}
+
+html:not([data-theme="tatsumaki"]) :is(.xl-reading-paper,.xl-directory-panel){
+    border-radius:16px;
+}
+html:not([data-theme="tatsumaki"]) .xl-reader-toolbar{
+    padding-inline:12px;
+    border:1px solid var(--xl-line);
+    border-radius:12px;
+    background:var(--xl-paper);
+}
+html:not([data-theme="tatsumaki"]) .xl-reader :is(button,.xl-reading-settings>summary,.xl-quick-nav>summary,.xl-settings-panel){
+    border-radius:8px;
+}
+html:not([data-theme="tatsumaki"]) .xl-reader .xl-section-toggle{
+    border-radius:4px;
+}
+html:not([data-theme="tatsumaki"]) body .xl-chapter-heading h1{
+    letter-spacing:0;
+    font-family:inherit;
+    font-weight:750;
+}
+html:not([data-theme="tatsumaki"]) .xl-reader :is(.xl-preface,.xl-outline,.xl-note textarea,.xl-prose pre,.xl-importance-reason){
+    border-radius:8px;
+}
+html:not([data-theme="tatsumaki"]) .xl-importance-reason{
+    border-color:var(--xl-accent);
+    background:var(--xl-soft);
+}
+html:not([data-theme="tatsumaki"]) .xl-section-number{
+    min-width:2.2em;
+    padding:4px;
+    border-radius:6px;
+    background:var(--xl-soft);
+    color:var(--xl-accent);
+    text-align:center;
+    font:600 11px/1.2 Consolas,monospace;
+}
+html:not([data-theme="tatsumaki"]) .xl-workspace .xl-section-toggle small{
+    padding:2px 5px;
+    border-radius:4px;
+    background:var(--xl-ground);
+}
+html[data-theme]:not([data-theme="tatsumaki"]) body .xl-focused .xl-reader-toolbar{
+    border-width:0 0 1px;
+    border-radius:0;
+}
+html:not([data-theme="tatsumaki"]) .xl-focused .xl-reading-paper{
+    border-radius:0;
+}
+@media(min-width:861px){
+    html:not([data-theme="tatsumaki"]) .xl-reader:not(.xl-focused) .xl-directory{
+        padding:0;
+    }
+    html:not([data-theme="tatsumaki"]) .xl-reader:not(.xl-focused) .xl-directory-panel{
+        padding:14px;
+        border:1px solid var(--xl-line);
+        background:var(--xl-paper);
+    }
+}
+@media(max-width:860px){
+    html:not([data-theme="tatsumaki"]) .xl-reading-paper{
+        border-radius:0;
+    }
+    html:not([data-theme="tatsumaki"]) .xl-reader-toolbar{
+        padding-inline:6px;
+    }
+}
+@media(max-width:768px){
+    html:not([data-theme="tatsumaki"]) .xl-library-heading{
+        gap:10px;
+        border-radius:14px;
+    }
+    html:not([data-theme="tatsumaki"]) .xl-tabs button{
+        flex:1;
+    }
+    html:not([data-theme="tatsumaki"]) .xl-search{
+        flex-basis:100%;
+    }
+    html:not([data-theme="tatsumaki"]) .xl-contents{
+        gap:12px;
+        margin-top:14px;
+    }
+}

@@ -329,9 +329,27 @@ function renderStudyLibrary(filtered) {
     studyPage = Math.min(studyPage, pages);
     const pageItems = filtered.slice((studyPage - 1) * studyPageSize, studyPage * studyPageSize);
     let html = studyHeader();
-    if (!showTrash && !showMarkedOnly) html += memorized
-        ? `<section class="study-summary" aria-label="已背进度"><div class="study-summary-count"><span>已背 <strong>${pool.length}</strong> 道题目</span><span>需要再复习时可移回题库</span></div><div class="study-summary-actions"><button class="study-secondary" data-study="source" data-source="bank">返回题库 →</button></div></section>`
-        : `<section class="study-summary" aria-label="学习进度"><div class="study-summary-count"><span>共 <strong>${pool.length}</strong> ${bank ? '道题目' : '条笔记'}</span><span>已掌握 <b>${known}</b></span><span>待巩固 <b>${weak}</b></span>${bank ? `<button class="study-text study-memorized-link" data-study="source" data-source="memorized">已背 <b>${getStudyPool('memorized').length}</b> →</button>` : ''}</div><div class="study-summary-actions">${bank ? '<button class="study-text" data-study="add-bank">＋ 添加题目</button><button class="study-secondary" data-study="weak">练习薄弱题</button>' : '<button class="study-secondary" data-study="add">＋ 写笔记</button>'}<button class="study-primary" data-study="quiz" data-source="${studySource}" ${pool.length ? '' : 'disabled'}>${bank ? '开始抽查' : '复习笔记'} →</button></div></section>`;
+    if (!showTrash && !showMarkedOnly) {
+        if (memorized) {
+            html += `<section class="study-summary" aria-label="已背进度"><div class="study-summary-count"><span>已背 <strong>${pool.length}</strong> 道题目</span><span>需要再复习时可移回题库</span></div><div class="study-summary-actions"><button class="study-secondary" data-study="source" data-source="bank">返回题库 →</button></div></section>`;
+        } else if (bank) {
+            html += `<section class="study-summary bank-overview" aria-label="学习进度">
+                <div class="study-summary-count bank-metrics">
+                    <span class="bank-metric"><strong>${pool.length}</strong><span>全部题目</span></span>
+                    <span class="bank-metric"><b>${known}</b><span>已掌握</span></span>
+                    <span class="bank-metric"><b>${weak}</b><span>待巩固</span></span>
+                    <button class="study-text study-memorized-link bank-metric" data-study="source" data-source="memorized"><b>${getStudyPool('memorized').length}</b><span>已背 <span aria-hidden="true">↗</span></span></button>
+                </div>
+                <div class="study-summary-actions">
+                    <button class="study-text" data-study="add-bank">＋ 添加题目</button>
+                    <button class="study-secondary" data-study="weak">练习薄弱题</button>
+                    <button class="study-primary" data-study="quiz" data-source="${studySource}" ${pool.length ? '' : 'disabled'}>开始抽查 →</button>
+                </div>
+            </section>`;
+        } else {
+            html += `<section class="study-summary" aria-label="学习进度"><div class="study-summary-count"><span>共 <strong>${pool.length}</strong> 条笔记</span><span>已掌握 <b>${known}</b></span><span>待巩固 <b>${weak}</b></span></div><div class="study-summary-actions"><button class="study-secondary" data-study="add">＋ 写笔记</button><button class="study-primary" data-study="quiz" data-source="${studySource}" ${pool.length ? '' : 'disabled'}>复习笔记 →</button></div></section>`;
+        }
+    }
     if (studyLinkedIds && !showTrash) html += `<div class="study-linked">关联内容：${studyEsc(studyLinkedTitle)}<button data-study="clear">查看全部题库 ×</button></div>`;
     html += `<div class="study-list-bar"><div class="study-list-heading"><h2>${showTrash ? '已删除' : showMarkedOnly ? '已标记' : activeCategory !== 'all' ? studyEsc(activeCategory) : memorized ? '已背题目' : bank ? '全部题目' : '全部笔记'} <span>${filtered.length}</span></h2>${!showTrash ? studyFilterToggle() : ''}${studyAnswerToggle(filtered)}</div>${filtered.length ? renderStudyPagination(filtered.length, 'top') : ''}${!showTrash ? studyFilters() : ''}</div>`;
     if (showTrash && filtered.length) html += '<button class="study-secondary" onclick="emptyTrash()">清空回收站</button>';
