@@ -632,3 +632,143 @@ html:not([data-theme="tatsumaki"]) .xl-focused .xl-reading-paper{
         margin-top:14px;
     }
 }
+
+/* The illustrated edition keeps its paper, ink rules and separate art margins. */
+html[data-theme="tatsumaki"] .xl-library-heading{
+    padding:clamp(16px,3vw,30px);
+    border:1px solid var(--xl-line);
+    border-block-start:3px solid var(--xl-accent);
+    background:linear-gradient(115deg,var(--xl-paper) 30%,var(--xl-soft));
+}
+html[data-theme="tatsumaki"] body .xl-library-heading h1{
+    margin:0 0 8px;
+    font-size:clamp(27px,3vw,42px);
+    font-weight:750;
+    line-height:1.25;
+}
+html[data-theme="tatsumaki"] .xl-library-toolbar{
+    gap:12px;
+    margin:16px 0 12px;
+}
+html[data-theme="tatsumaki"] .xl-library-toolbar .xl-tabs{
+    gap:3px;
+    padding:3px;
+    border:1px solid var(--xl-line);
+    background:var(--xl-paper);
+}
+html[data-theme="tatsumaki"] .xl-tabs button{
+    min-height:36px;
+    padding:6px 12px;
+    border-radius:2px;
+}
+html[data-theme="tatsumaki"] .xl-search input{
+    min-height:44px;
+    border-radius:2px;
+    font-family:inherit;
+    font-size:14px;
+}
+html[data-theme="tatsumaki"] .xl-contents{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+    align-items:start;
+    gap:16px;
+    margin-top:18px;
+}
+html[data-theme="tatsumaki"] .xl-contents-group{
+    min-width:0;
+    margin:0;
+    border:1px solid var(--xl-line);
+    border-block-start:2px solid var(--xl-accent);
+    background:var(--xl-paper);
+}
+html[data-theme="tatsumaki"] body .xl-contents-group>h2{
+    padding:10px 13px;
+    background:var(--xl-soft);
+    color:var(--xl-accent);
+    font-size:14px;
+}
+html[data-theme="tatsumaki"] .xl-topic-tree:last-child{
+    border-bottom:0;
+}
+html[data-theme="tatsumaki"] .xl-topic-tree>summary{
+    padding:9px 11px;
+}
+html[data-theme="tatsumaki"] .xl-topic-tree[open]>summary{
+    background:var(--xl-soft);
+}
+html[data-theme="tatsumaki"] .xl-topic-tree li>button{
+    padding-inline:8px;
+}
+html[data-theme="tatsumaki"] .xl-tree-count{
+    padding:2px 5px;
+    background:var(--xl-ground);
+}
+html[data-theme="tatsumaki"] .xl-art-rail{
+    margin-top:clamp(85px,10vw,145px);
+}
+html[data-theme="tatsumaki"] .xl-results{
+    padding:8px 14px;
+    border-block-start:2px solid var(--xl-accent);
+    background:var(--xl-paper);
+}
+
+html[data-theme="tatsumaki"] .xl-reader-toolbar{
+    padding-inline:10px;
+    border:1px solid var(--xl-line);
+    border-radius:2px;
+    background:var(--xl-paper);
+}
+html[data-theme="tatsumaki"] .xl-reader .xl-focus-toggle{
+    color:var(--xl-accent);
+    background:var(--xl-soft);
+}
+html[data-theme="tatsumaki"] .xl-reading-paper{
+    border-block-start:2px solid var(--xl-accent);
+    border-radius:2px;
+}
+html[data-theme="tatsumaki"] .xl-chapter-heading{
+    border-bottom-color:var(--xl-accent);
+}
+html[data-theme="tatsumaki"] .xl-section-number{
+    min-width:2.3em;
+    padding:4px;
+    background:var(--xl-soft);
+    color:var(--xl-accent);
+    text-align:center;
+    font:600 11px/1.2 Consolas,monospace;
+}
+html[data-theme="tatsumaki"] .xl-importance-reason{
+    border-color:var(--xl-accent);
+    background:var(--xl-soft);
+}
+html[data-theme="tatsumaki"] body .xl-focused .xl-reader-toolbar{
+    border-width:0 0 1px;
+    border-radius:0;
+}
+html[data-theme="tatsumaki"] .xl-focused .xl-reading-paper{
+    border:0;
+}
+@media(max-width:860px){
+    html[data-theme="tatsumaki"] .xl-reader-toolbar{
+        padding-inline:5px;
+    }
+}
+@media(max-width:768px){
+    html[data-theme="tatsumaki"] .xl-library-heading{
+        gap:10px;
+    }
+    html[data-theme="tatsumaki"] .xl-library-heading>div>span{
+        font-size:11px;
+    }
+    html[data-theme="tatsumaki"] .xl-library-heading .xl-primary{
+        min-height:44px;
+        padding-inline:10px;
+    }
+    html[data-theme="tatsumaki"] .xl-tabs button{
+        flex:1;
+    }
+    html[data-theme="tatsumaki"] .xl-contents{
+        gap:12px;
+        margin-top:14px;
+    }
+}
