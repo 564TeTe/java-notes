@@ -1,0 +1,168 @@
+.workspace-timer {
+    --timer-ink: var(--text);
+    --timer-line: var(--border);
+    --timer-accent: var(--primary);
+    --timer-tint: var(--primary-light);
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    color: var(--timer-ink);
+    border: 1px solid var(--timer-line);
+    border-radius: 7px;
+}
+
+.workspace-header > .workspace-timer { margin-inline-start: auto; }
+.workspace-header > .workspace-timer + .workspace-tools { margin-inline-start: 0; }
+
+@media (min-width: 1151px) and (max-width: 1650px) {
+    html[data-theme][data-theme-mode] body .workspace-header { gap: 10px; }
+    .workspace-header nav { gap: 2px; }
+    html[data-theme][data-theme-mode] body .workspace-header nav button {
+        padding-inline: clamp(6px, calc(2vw - 22px), 10px);
+    }
+}
+
+.workspace-timer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 34px;
+    padding-inline: .55rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+.workspace-timer [data-timer-toggle] {
+    min-width: 32px;
+    padding-inline: .4rem;
+    border-inline-start: 1px solid var(--timer-line);
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+}
+.workspace-timer svg { width: 1rem; height: 1rem; flex: none; }
+.workspace-timer [data-timer-readout] {
+    font: 600 .8rem/1 ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.workspace-timer [data-timer-action-label] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.workspace-timer .timer-pause,
+.workspace-timer[data-state="running"] .timer-play { display: none; }
+.workspace-timer[data-state="running"] .timer-pause { display: block; }
+.workspace-timer:is([data-state="running"], [data-state="done"]) {
+    color: var(--timer-accent);
+    background: var(--timer-tint);
+    border-color: var(--timer-accent);
+}
+.workspace-timer[data-state="paused"] { border-style: dashed; }
+.workspace-timer[data-state="done"] [data-timer-readout] { text-decoration: underline; }
+
+html[data-theme="tatsumaki"][data-theme-mode="light"] .workspace-timer {
+    --timer-ink: var(--tatsu-white);
+    --timer-line: #788a7b;
+    --timer-accent: var(--tatsu-mint);
+    --timer-tint: var(--tatsu-green-dark);
+    border-radius: 4px;
+}
+@media (max-width: 768px) {
+    .mobile-topbar .workspace-timer [data-timer-open] { min-height: 42px; }
+    .mobile-topbar .workspace-timer [data-timer-toggle] { display: none; }
+    html[data-theme="tatsumaki"][data-theme-mode="light"] body[data-workspace="xiaolin"] .mobile-topbar .workspace-timer {
+        --timer-ink: var(--tatsu-green-dark);
+        --timer-line: var(--tatsu-line);
+        --timer-accent: var(--tatsu-green);
+        --timer-tint: var(--tatsu-green-soft);
+    }
+}
+
+dialog.workspace-timer-dialog {
+    inset: 0;
+    width: min(23rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: clamp(1rem, 5vw, 1.5rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text);
+    box-shadow: 0 16px 56px rgb(0 0 0 / 20%);
+}
+.workspace-timer-dialog::backdrop { background: rgb(10 18 15 / 50%); }
+.workspace-timer-dialog form { display: grid; gap: 1rem; }
+.timer-dialog-header, .timer-setting, .timer-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.timer-dialog-header h2 { font-size: 1.15rem; line-height: 1.4; }
+.workspace-timer-dialog button, .timer-setting input {
+    min-height: 44px;
+    padding: .4rem .85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--text);
+    font: inherit;
+}
+.workspace-timer-dialog button { cursor: pointer; }
+.workspace-timer-dialog [data-timer-close] {
+    min-width: 44px;
+    padding: .3rem;
+    font-size: 1.15rem;
+    line-height: 1;
+}
+.timer-dial {
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+    padding: 1.25rem .4rem;
+    border-block: 1px solid var(--border);
+    background: var(--bg);
+}
+.timer-dial [data-timer-dialog-time] {
+    color: var(--primary);
+    font: 600 clamp(2.25rem, 10vw, 3.25rem)/1.05 ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+}
+.timer-dial [data-timer-status] { color: var(--text-muted); font-size: .85rem; }
+.timer-setting { flex-wrap: wrap; font-size: .9rem; }
+.timer-setting input { width: 5.5rem; max-width: 100%; font-size: 1rem; }
+.timer-dialog-actions { flex-wrap: wrap; }
+.timer-dialog-actions button { flex: 1 1 5rem; font-size: .9rem; }
+.workspace-timer-dialog #studyTimerSubmit {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--card-bg);
+    font-weight: 650;
+}
+.workspace-timer-dialog :disabled { opacity: .6; cursor: default; }
+.workspace-timer button:focus-visible,
+.workspace-timer-dialog :is(button, input):focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.workspace-timer-dialog #studyTimerSubmit:focus-visible { outline-color: var(--primary); }
+@media (hover: hover) {
+    .workspace-timer button:hover { background: var(--timer-tint); color: var(--timer-accent); }
+    .workspace-timer-dialog button:enabled:hover { border-color: var(--primary); }
+    .workspace-timer-dialog #studyTimerSubmit:enabled:hover { filter: brightness(.92); }
+}

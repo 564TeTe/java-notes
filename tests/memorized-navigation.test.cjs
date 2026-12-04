@@ -96,7 +96,7 @@ test('desktop navigation and the mobile More panel expose the memorized area', (
     assert.match(app.elements.get('.more-grid').innerHTML, /data-workspace-link="memorized"[^]*已背区/);
 });
 
-test('desktop and mobile topbars display the panorama before their tools and title', () => {
+test('desktop and mobile topbars keep the panorama and offer the shared timer', () => {
     const app = setup();
     app.run('initWorkspaceShell()');
     const desktop = app.headers[0].innerHTML, mobile = app.elements.get('.mobile-topbar').innerHTML;
@@ -104,8 +104,11 @@ test('desktop and mobile topbars display the panorama before their tools and tit
         assert.equal((html.match(/class="workspace-top-art"/g) || []).length, 1);
         assert.match(html, /class="workspace-top-art" aria-hidden="true"><img src="\.\/assets\/themes\/tatsumaki-panorama\.png" alt=""/);
         assert.match(html, /width="3840" height="1600"/);
+        assert.equal((html.match(/data-timer-open /g) || []).length, 1);
+        assert.match(html, /data-timer-open[^>]*aria-controls="studyTimerDialog"/);
+        assert.match(html, /<button[^>]*data-timer-toggle/);
     }
-    assert.match(desktop, /<\/nav>[^]*class="workspace-top-art"[^]*class="workspace-tools"/);
+    assert.match(desktop, /<\/nav>[^]*class="workspace-top-art"[^]*data-timer-controls[^]*class="workspace-tools"/);
     assert.match(mobile, /class="workspace-top-art"[^]*id="topbarTitle"/);
     assert.equal(app.elements.get('topbarTitle').parentNode, app.elements.get('.mobile-topbar'));
 });

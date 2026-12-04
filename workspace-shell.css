@@ -31,6 +31,8 @@ html[data-theme="tatsumaki"] body .workspace-header .workspace-tools { margin-le
     html[data-theme="tatsumaki"] body .workspace-brand strong { display:none; }
     html[data-theme="tatsumaki"] body .workspace-header { gap:12px; }
     html[data-theme="tatsumaki"] body .workspace-header nav { flex:0 1 auto; }
+}
+@media (min-width:769px) {
     html[data-theme="tatsumaki"] body header.workspace-header nav { scrollbar-width:auto; scrollbar-color:#b8d8bc #294737; }
     html[data-theme="tatsumaki"] body header.workspace-header nav::-webkit-scrollbar { height:8px; }
     html[data-theme="tatsumaki"] body header.workspace-header nav::-webkit-scrollbar-track { background:#294737; }

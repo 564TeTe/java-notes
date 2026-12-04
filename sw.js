@@ -1,4 +1,4 @@
-const CACHE_NAME = "java-notes-v91";
+const CACHE_NAME = "java-notes-v92";
 const APP_SHELL = [
     "./learning-focus.js", "./learning-focus.css",
     "./assets/themes/xiaolin/panel-01.png",
@@ -44,7 +44,7 @@ const APP_SHELL = [
     "./assets/guides/core-40.md", "./assets/guides/java-backend-commands.md",
     "./data/question-curation.js",
     "./workspace-theme.js", "./workspace-theme.css",
-    "./workspace-shell.js", "./workspace-shell.css",
+    "./workspace-shell.js", "./workspace-shell.css", "./workspace-timer.js", "./workspace-timer.css",
     "./workspace-controls.js", "./workspace-controls.css",
     "./app-updates.js", "./mobile-orientation.js", "./update.html",
     "./data/question-bank.js", "./study-core.js", "./study-module.js", "./interview-module.js", "./study-workspace.css",

@@ -6,7 +6,7 @@
     <meta name="description" content="可离线使用、支持本地备份的 Java 后端面试复习工具">
     <meta name="theme-color" content="#f3f5f2">
     <script src="./workspace-theme.js?v=10"></script>
-    <meta name="app-version" content="91">
+    <meta name="app-version" content="92">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Java 面试复习工作台 · 题库与笔记</title>
@@ -786,7 +786,7 @@ pre code { background: transparent; color: inherit; padding: 0; }
 </style>
     <link rel="stylesheet" href="./career-workspace.css?v=3">
     <link rel="stylesheet" href="./study-workspace.css?v=5">
-    <link rel="stylesheet" href="./workspace-shell.css?v=9">
+    <link rel="stylesheet" href="./workspace-shell.css?v=92">
     <link rel="stylesheet" href="./workspace-controls.css?v=88">
     <link rel="stylesheet" href="./workspace-theme.css?v=12">
     <link rel="stylesheet" href="./command-guide.css?v=2">
@@ -798,6 +798,7 @@ pre code { background: transparent; color: inherit; padding: 0; }
     <link rel="stylesheet" href="./workspace-tatsumaki-resources.css?v=3">
     <link rel="stylesheet" href="./workspace-tatsumaki-controls.css?v=90">
     <link rel="stylesheet" href="./xiaolin.css?v=89">
+    <link rel="stylesheet" href="./workspace-timer.css?v=92">
     <link rel="stylesheet" href="./mindmap.css?v=85">
     <link rel="stylesheet" href="./learning-focus.css?v=81">
 </head>
@@ -964,6 +965,26 @@ pre code { background: transparent; color: inherit; padding: 0; }
     </div>
 </div>
 
+<dialog class="workspace-timer-dialog" id="studyTimerDialog" aria-labelledby="studyTimerTitle">
+    <form id="studyTimerForm">
+        <div class="timer-dialog-header">
+            <h2 id="studyTimerTitle">刷题倒计时</h2>
+            <button type="button" data-timer-close aria-label="关闭刷题倒计时">×</button>
+        </div>
+        <div class="timer-dial">
+            <span data-timer-dialog-time role="timer" aria-label="剩余时间">25:00</span>
+            <span data-timer-status role="status">待开始</span>
+        </div>
+        <label class="timer-setting" for="studyTimerMinutes">时长（分钟）
+            <input type="number" id="studyTimerMinutes" min="1" max="180" step="1" value="25" required inputmode="numeric">
+        </label>
+        <div class="timer-dialog-actions">
+            <button type="button" data-timer-reset>重置</button>
+            <button type="submit" id="studyTimerSubmit">开始计时</button>
+        </div>
+    </form>
+</dialog>
+
 <!-- 本地备份弹窗 -->
 <div class="modal-overlay" id="backupModal">
     <div class="modal backup-modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
@@ -981,7 +1002,7 @@ pre code { background: transparent; color: inherit; padding: 0; }
         </div>
 
         <div class="backup-section">
-            <div class="app-version-row"><span id="appVersion">当前版本 91</span><button id="checkAppUpdateBtn" type="button" class="btn-cancel">检查更新</button></div>
+            <div class="app-version-row"><span id="appVersion">当前版本 92</span><button id="checkAppUpdateBtn" type="button" class="btn-cancel">检查更新</button></div>
             <h4>导入与导出</h4>
             <p>导出文件可用于迁移设备。导入会替换当前学习记录，请先导出备份。</p>
             <div class="btn-row backup-actions">
@@ -2227,10 +2248,11 @@ function init() {
 <script src="./command-guide.js?v=2"></script>
 <script src="./study-module.js?v=91"></script>
 <script src="./interview-module.js?v=9"></script>
-<script src="./app-updates.js?v=91"></script>
+<script src="./app-updates.js?v=92"></script>
 <script src="./mobile-orientation.js?v=2"></script>
 <script src="./workspace-controls.js?v=1"></script>
-<script src="./workspace-shell.js?v=91"></script>
+<script src="./workspace-timer.js?v=92"></script>
+<script src="./workspace-shell.js?v=92"></script>
 <script src="./workspace-tatsumaki.js?v=3"></script>
 <script src="./glossary-data.js?v=1"></script>
 <script src="./glossary-core.js?v=1"></script>
