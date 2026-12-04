@@ -2,9 +2,9 @@ window.GLOSSARY_DATA = {
   "schemaVersion": 1,
   "title": "Java 后端面试术语词典",
   "language": "zh-CN",
-  "updatedAt": "2026-09-23",
-  "termCount": 443,
-  "categoryCount": 15,
+  "updatedAt": "2026-12-04",
+  "termCount": 462,
+  "categoryCount": 16,
   "selectionBasis": {
     "type": "用户提供的术语词典作为选词参考，再补充常用后端概念",
     "fileName": "index(2).html",
@@ -180,7 +180,7 @@ window.GLOSSARY_DATA = {
     {
       "id": "engineering",
       "name": "工程工具与排障",
-      "count": 20,
+      "count": 21,
       "sourceIds": [
         "E01",
         "E02",
@@ -203,6 +203,31 @@ window.GLOSSARY_DATA = {
         "A05",
         "A06",
         "A07"
+      ]
+    },
+    {
+      "id": "enterprise",
+      "name": "企业管理与制造系统",
+      "count": 18,
+      "sourceIds": [
+        "B01",
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "B06",
+        "B07",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18"
       ]
     }
   ],
@@ -4405,6 +4430,23 @@ window.GLOSSARY_DATA = {
       "selectionOrigin": "本轮补充概念"
     },
     {
+      "id": "engineering-021",
+      "term": "Maven BOM（依赖版本清单）",
+      "aliases": [
+        "Maven BOM",
+        "Maven Bill of Materials",
+        "依赖版本清单",
+        "BOM",
+        "Bill of Materials"
+      ],
+      "category": "engineering",
+      "definition": "Maven 用一个 POM 集中约定一组依赖的版本。项目在 dependencyManagement 中以 import 方式导入它，声明其中的依赖时就能沿用约定版本。导入 BOM 本身不会把所有库都加入项目。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "E02"
+      ]
+    },
+    {
       "id": "ai-001",
       "term": "LLM",
       "aliases": [
@@ -4644,6 +4686,313 @@ window.GLOSSARY_DATA = {
       "definition": "把自然语言问题转换成 SQL 或结构化查询计划，再经权限和安全校验后查询数据库。",
       "selectionOrigin": "原词典概念重述",
       "referenceTerm": "NL2SQL"
+    },
+    {
+      "id": "enterprise-001",
+      "term": "ERP（企业资源计划）",
+      "aliases": [
+        "ERP",
+        "企业资源计划",
+        "Enterprise Resource Planning",
+        "企业资源规划",
+        "企业资源计划系统"
+      ],
+      "category": "enterprise",
+      "definition": "Enterprise Resource Planning。把采购、库存、生产和财务等业务连在一起。比如工厂采购钢材，仓库按采购单收货，财务用订单、收货记录和发票核对数量与金额。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B01"
+      ]
+    },
+    {
+      "id": "enterprise-002",
+      "term": "SRM（供应商关系管理）",
+      "aliases": [
+        "SRM",
+        "供应商关系管理",
+        "Supplier Relationship Management",
+        "供应商关系管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Supplier Relationship Management。管理供应商从准入、询报价到履约评价的合作过程。比如采购员给三家零件厂发询价单，结合报价、准时交货率和合格率选择供货方。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B02",
+        "B03"
+      ]
+    },
+    {
+      "id": "enterprise-003",
+      "term": "MES（制造执行系统）",
+      "aliases": [
+        "MES",
+        "制造执行系统",
+        "Manufacturing Execution System",
+        "生产执行系统",
+        "车间执行系统"
+      ],
+      "category": "enterprise",
+      "definition": "Manufacturing Execution System。跟踪生产工单在车间的执行过程。比如 ERP 下达装配工单后，工位在 MES 扫描领用的零件批次，完工时登记合格数和报废数，日后可以追查成品用了哪批零件。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B08"
+      ]
+    },
+    {
+      "id": "enterprise-004",
+      "term": "OA（办公自动化）",
+      "aliases": [
+        "OA",
+        "办公自动化",
+        "Office Automation",
+        "办公自动化系统",
+        "协同办公",
+        "协同办公系统"
+      ],
+      "category": "enterprise",
+      "definition": "Office Automation。让员工在一个地方发起申请、传阅文件和查看审批进度。例如采购员提交用印申请，负责人审批后，行政人员收到盖章待办；采购入账仍由 ERP 处理。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B15"
+      ]
+    },
+    {
+      "id": "enterprise-005",
+      "term": "PLM（产品生命周期管理）",
+      "aliases": [
+        "PLM",
+        "产品生命周期管理",
+        "Product Lifecycle Management",
+        "产品全生命周期管理",
+        "产品生命周期管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Product Lifecycle Management。围绕产品从设计、投产到退役管理产品资料和工程变更。比如把水泵叶轮从 A 版换成 B 版，研发在 PLM 发布变更，采购和生产按生效批次换料，售后仍能查到旧型号的备件。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B09",
+        "B10"
+      ]
+    },
+    {
+      "id": "enterprise-006",
+      "term": "CRM（客户关系管理）",
+      "aliases": [
+        "CRM",
+        "客户关系管理",
+        "Customer Relationship Management",
+        "客户关系管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Customer Relationship Management。记录客户、商机和销售跟进过程。比如客户询问一批设备的价格，销售登记需求、报价和下次回访日期；签约后，订单和交付进度可交给 OMS 跟踪。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B04"
+      ]
+    },
+    {
+      "id": "enterprise-007",
+      "term": "SCM（供应链管理）",
+      "aliases": [
+        "SCM",
+        "供应链管理",
+        "Supply Chain Management",
+        "供应链管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Supply Chain Management。协调从供应商到客户的供需、生产、库存和配送。比如预计下月多卖一万箱牛奶，就要一起考虑奶源、灌装产能、冷库容量和配送班次。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B02",
+        "B06",
+        "B07",
+        "B13"
+      ]
+    },
+    {
+      "id": "enterprise-008",
+      "term": "OMS（订单管理系统）",
+      "aliases": [
+        "OMS",
+        "订单管理系统",
+        "Order Management System",
+        "销售订单管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Order Management System。跟踪销售订单从接单到交付的过程。比如一笔订单的两件商品分在不同仓库，OMS 可以拆开发货，在同一订单下显示两件商品各自的履约进度。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B05"
+      ]
+    },
+    {
+      "id": "enterprise-009",
+      "term": "WMS（仓储管理系统）",
+      "aliases": [
+        "WMS",
+        "仓储管理系统",
+        "Warehouse Management System",
+        "仓库管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Warehouse Management System。按货位和批次管理收货、上架、拣货、盘点和出库。比如两批牛奶的保质期不同，系统可按先到期先出的规则，告诉拣货员去哪个货位拿哪一批。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B06"
+      ]
+    },
+    {
+      "id": "enterprise-010",
+      "term": "TMS（运输管理系统）",
+      "aliases": [
+        "TMS",
+        "运输管理系统",
+        "Transportation Management System",
+        "运输管理软件"
+      ],
+      "category": "enterprise",
+      "definition": "Transportation Management System。安排并跟踪货物运输。比如三个门店同日补货，调度员可以合并装车、选择承运商、规划停靠顺序，再用签收记录核对运费。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B07"
+      ]
+    },
+    {
+      "id": "enterprise-011",
+      "term": "PDM（产品数据管理）",
+      "aliases": [
+        "PDM",
+        "产品数据管理",
+        "Product Data Management",
+        "产品数据管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Product Data Management。集中管理工程图纸、零件编号、产品结构和版本，是 PLM 中常见的一部分。比如工程师修改轴承图纸后，车间能查到已批准投产的版本，避免用错还在评审的草图。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B10"
+      ]
+    },
+    {
+      "id": "enterprise-012",
+      "term": "BOM（物料清单）",
+      "aliases": [
+        "BOM",
+        "物料清单",
+        "Bill of Materials",
+        "材料清单",
+        "产品结构清单"
+      ],
+      "category": "enterprise",
+      "definition": "Bill of Materials。物料清单是一组描述产品组成的数据，记录每层组件需要哪些零件以及每件要用多少。比如一辆自行车需要两个车轮，每个车轮又需要一定数量的辐条，计划员可以逐层算出备料数量。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B11"
+      ]
+    },
+    {
+      "id": "enterprise-013",
+      "term": "MRP（物料需求计划）",
+      "aliases": [
+        "MRP",
+        "物料需求计划",
+        "Material Requirements Planning",
+        "物料需求规划",
+        "Materials Requirements Planning"
+      ],
+      "category": "enterprise",
+      "definition": "Material Requirements Planning。物料需求计划是一种算备料数量和时间的方法。先按生产计划和物料清单算总需求，再扣除可用库存及届时能收到的数量，算出缺口。例如下周装配还缺一百只螺母，就按采购提前期倒推下单日。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B11",
+        "B12"
+      ]
+    },
+    {
+      "id": "enterprise-014",
+      "term": "APS（高级计划与排程）",
+      "aliases": [
+        "APS",
+        "高级计划与排程",
+        "Advanced Planning and Scheduling",
+        "高级计划排程",
+        "高级计划与调度",
+        "高级排产系统"
+      ],
+      "category": "enterprise",
+      "definition": "Advanced Planning and Scheduling。高级计划与排程根据订单交期、物料到货时间和设备产能，安排工序在哪台机器、什么时间做。比如两张工单争用一台机床时，由排程系统计算先后顺序，制造执行系统再记录现场实际开工和完工时间。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B13"
+      ]
+    },
+    {
+      "id": "enterprise-015",
+      "term": "QMS（质量管理体系）",
+      "aliases": [
+        "QMS",
+        "质量管理体系",
+        "Quality Management System",
+        "质量管理系统",
+        "品质管理系统"
+      ],
+      "category": "enterprise",
+      "definition": "Quality Management System。质量管理体系规定谁负责质量、检验按什么标准做，以及发现问题后怎样改进。企业软件里的质量管理系统用来落实这些流程。例如来料检验不合格时，登记批次、安排隔离，再追踪纠正措施是否奏效。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B14"
+      ]
+    },
+    {
+      "id": "enterprise-016",
+      "term": "BPM（业务流程管理）",
+      "aliases": [
+        "BPM",
+        "业务流程管理",
+        "Business Process Management",
+        "业务流程管理系统",
+        "业务流程管理平台"
+      ],
+      "category": "enterprise",
+      "definition": "Business Process Management。把业务中的步骤、负责人和流转条件梳理清楚，再跟踪和改进流程。例如报销超过一万元时追加财务总监审批。OA 可以使用 BPM 引擎执行这条规则。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B16"
+      ]
+    },
+    {
+      "id": "enterprise-017",
+      "term": "BI（商业智能）",
+      "aliases": [
+        "BI",
+        "商业智能",
+        "Business Intelligence",
+        "商务智能",
+        "商业智能分析"
+      ],
+      "category": "enterprise",
+      "definition": "Business Intelligence。把订单、成本等业务数据整理成可以比较的指标和报表。例如销售额上涨但利润下滑时，可以按产品、地区查看毛利，找出主要变化来自哪里。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B17"
+      ]
+    },
+    {
+      "id": "enterprise-018",
+      "term": "MDM（主数据管理）",
+      "aliases": [
+        "MDM",
+        "主数据管理",
+        "Master Data Management",
+        "主数据管理系统",
+        "主数据平台"
+      ],
+      "category": "enterprise",
+      "definition": "Master Data Management。为客户、供应商、物料等共用资料统一编码、校验和维护规则。例如同一种轴承在采购和仓库各有一个编号，可建立对应关系，让库存和采购报表按同一物料汇总。",
+      "selectionOrigin": "本轮补充概念",
+      "sourceIds": [
+        "B18"
+      ]
     }
   ],
   "lookupNormalization": "Unicode NFKC + 去掉空白 + 大小写不敏感；lookup 的值是 terms 中的 id。",
@@ -4677,6 +5026,7 @@ window.GLOSSARY_DATA = {
     "accesstoken": "network-023",
     "acid": "database-015",
     "ack": "reliability-005",
+    "advancedplanningandscheduling": "enterprise-014",
     "advice": "spring-015",
     "agent": "ai-014",
     "aiagent": "ai-014",
@@ -4685,6 +5035,8 @@ window.GLOSSARY_DATA = {
     "aop": "spring-011",
     "api": "network-010",
     "applicationcontext": "spring-007",
+    "aps": "enterprise-014",
+    "aps(高级计划与排程)": "enterprise-014",
     "aqs": "concurrency-043",
     "array": "collections-023",
     "arraydeque": "collections-020",
@@ -4701,16 +5053,23 @@ window.GLOSSARY_DATA = {
     "bean": "spring-005",
     "beanfactory": "spring-006",
     "bean生命周期": "spring-026",
+    "bi": "enterprise-017",
+    "bi(商业智能)": "enterprise-017",
     "bigdecimal": "io-007",
     "bigkey": "redis-019",
     "binlog": "database-036",
     "blocking": "concurrency-007",
     "blockingqueue": "concurrency-040",
     "bloomfilter": "redis-023",
+    "bom(物料清单)": "enterprise-012",
     "boxing": "java-024",
+    "bpm": "enterprise-016",
+    "bpm(业务流程管理)": "enterprise-016",
     "branch": "engineering-006",
     "brokenaccesscontrol": "network-027",
     "bufferedstream": "io-020",
+    "businessintelligence": "enterprise-017",
+    "businessprocessmanagement": "enterprise-016",
     "bytecode": "jvm-004",
     "bytestream": "io-018",
     "cache": "redis-002",
@@ -4758,10 +5117,13 @@ window.GLOSSARY_DATA = {
     "countdownlatch": "concurrency-041",
     "coveringindex": "database-008",
     "criticalsection": "concurrency-011",
+    "crm": "enterprise-006",
+    "crm(客户关系管理)": "enterprise-006",
     "cross-origin": "network-028",
     "crud": "sql-006",
     "csrf": "network-032",
     "currentread": "database-027",
+    "customerrelationshipmanagement": "enterprise-006",
     "dao": "spring-021",
     "dataaccessobject": "spring-021",
     "datatransferobject": "spring-023",
@@ -4791,11 +5153,14 @@ window.GLOSSARY_DATA = {
     "dynamicsql": "mybatis-012",
     "embedding": "ai-006",
     "encapsulation": "java-008",
+    "enterpriseresourceplanning": "enterprise-001",
     "entity": "spring-022",
     "enum": "java-030",
     "environmentvariable": "engineering-013",
     "equals": "io-005",
     "equals()": "io-005",
+    "erp": "enterprise-001",
+    "erp(企业资源计划)": "enterprise-001",
     "error": "io-012",
     "eventualconsistency": "reliability-019",
     "eviction": "redis-011",
@@ -4911,16 +5276,27 @@ window.GLOSSARY_DATA = {
     "lock": "concurrency-012",
     "log": "engineering-014",
     "lru": "redis-012",
+    "manufacturingexecutionsystem": "enterprise-003",
     "map": "collections-006",
     "mapper": "mybatis-005",
     "mapperxml": "mybatis-006",
     "markandcompact": "jvm-025",
     "markandsweep": "jvm-023",
+    "masterdatamanagement": "enterprise-018",
+    "materialrequirementsplanning": "enterprise-013",
+    "materialsrequirementsplanning": "enterprise-013",
     "maven": "engineering-001",
+    "mavenbillofmaterials": "engineering-021",
+    "mavenbom": "engineering-021",
+    "mavenbom(依赖版本清单)": "engineering-021",
     "maximumpoolsize": "concurrency-031",
     "mcp": "ai-015",
+    "mdm": "enterprise-018",
+    "mdm(主数据管理)": "enterprise-018",
     "memoryleak": "jvm-032",
     "mergeconflict": "engineering-008",
+    "mes": "enterprise-003",
+    "mes(制造执行系统)": "enterprise-003",
     "messagequeue": "reliability-001",
     "metaspace": "jvm-011",
     "method": "java-007",
@@ -4928,6 +5304,8 @@ window.GLOSSARY_DATA = {
     "minorgc": "jvm-020",
     "modelcontextprotocol": "ai-015",
     "mq": "reliability-001",
+    "mrp": "enterprise-013",
+    "mrp(物料需求计划)": "enterprise-013",
     "mvcc": "database-024",
     "mybatis": "mybatis-002",
     "mybatis-plus": "mybatis-003",
@@ -4953,15 +5331,21 @@ window.GLOSSARY_DATA = {
     "npe": "io-013",
     "null": "sql-010",
     "nullpointerexception": "io-013",
+    "oa": "enterprise-004",
+    "oa(办公自动化)": "enterprise-004",
     "object.wait": "concurrency-045",
     "objectinstance": "java-002",
+    "officeautomation": "enterprise-004",
     "oldgeneration": "jvm-019",
+    "oms": "enterprise-008",
+    "oms(订单管理系统)": "enterprise-008",
     "oom": "jvm-033",
     "optimisticlocking": "database-032",
     "oracle": "sql-003",
     "oracledatabase": "sql-003",
     "orderby": "sql-020",
     "ordering": "concurrency-018",
+    "ordermanagementsystem": "enterprise-008",
     "orm": "mybatis-004",
     "outbox": "reliability-020",
     "outofmemoryerror": "jvm-033",
@@ -4972,10 +5356,14 @@ window.GLOSSARY_DATA = {
     "parentdelegation": "jvm-006",
     "passbyvalue": "java-021",
     "pcregister": "jvm-012",
+    "pdm": "enterprise-011",
+    "pdm(产品数据管理)": "enterprise-011",
     "persistence": "redis-020",
     "pessimisticlocking": "database-033",
     "phantomread": "database-023",
     "phantomreference": "jvm-030",
+    "plm": "enterprise-005",
+    "plm(产品生命周期管理)": "enterprise-005",
     "pointcut": "spring-014",
     "polymorphism": "java-010",
     "pom": "engineering-002",
@@ -4987,10 +5375,15 @@ window.GLOSSARY_DATA = {
     "priorityqueue": "collections-022",
     "process": "concurrency-001",
     "producer": "reliability-002",
+    "productdatamanagement": "enterprise-011",
+    "productlifecyclemanagement": "enterprise-005",
     "prompt": "ai-002",
     "promptinjection": "ai-018",
     "propagation": "annotations-022",
     "put": "network-017",
+    "qms": "enterprise-015",
+    "qms(质量管理体系)": "enterprise-015",
+    "qualitymanagementsystem": "enterprise-015",
     "queue": "collections-018",
     "rabbitmq": "reliability-010",
     "rag": "ai-009",
@@ -5029,6 +5422,8 @@ window.GLOSSARY_DATA = {
     "rowlock": "database-028",
     "runnable": "concurrency-034",
     "runtimeexception": "io-011",
+    "scm": "enterprise-007",
+    "scm(供应链管理)": "enterprise-007",
     "secondaryindex": "database-004",
     "select": "sql-011",
     "semaphore": "concurrency-042",
@@ -5063,6 +5458,8 @@ window.GLOSSARY_DATA = {
     "sqlsession": "mybatis-008",
     "sqlsessionfactory": "mybatis-009",
     "sql注入": "network-030",
+    "srm": "enterprise-002",
+    "srm(供应商关系管理)": "enterprise-002",
     "sse": "network-033",
     "stack": "collections-019",
     "stackframe": "jvm-009",
@@ -5080,6 +5477,8 @@ window.GLOSSARY_DATA = {
     "strongreference": "jvm-027",
     "stw": "jvm-022",
     "super": "java-016",
+    "supplierrelationshipmanagement": "enterprise-002",
+    "supplychainmanagement": "enterprise-007",
     "synchronized": "concurrency-013",
     "synchronous": "concurrency-005",
     "tablelock": "database-029",
@@ -5101,12 +5500,15 @@ window.GLOSSARY_DATA = {
     "timeout": "reliability-014",
     "timetolive": "redis-009",
     "tls": "network-003",
+    "tms": "enterprise-010",
+    "tms(运输管理系统)": "enterprise-010",
     "token(模型)": "ai-003",
     "toolcalling": "ai-013",
     "topic": "reliability-004",
     "traceid": "engineering-015",
     "transaction": "database-012",
     "transient": "io-027",
+    "transportationmanagementsystem": "enterprise-010",
     "transportlayersecurity": "network-003",
     "treemap": "collections-013",
     "treeset": "collections-014",
@@ -5129,11 +5531,14 @@ window.GLOSSARY_DATA = {
     "vo": "spring-024",
     "volatile": "concurrency-014",
     "wait": "concurrency-045",
+    "warehousemanagementsystem": "enterprise-009",
     "weakreference": "jvm-029",
     "webflux": "spring-034",
     "websocket": "network-034",
     "where": "sql-017",
     "where标签": "mybatis-014",
+    "wms": "enterprise-009",
+    "wms(仓储管理系统)": "enterprise-009",
     "workqueue": "concurrency-032",
     "worktree": "engineering-009",
     "wrapperclass": "java-023",
@@ -5148,8 +5553,14 @@ window.GLOSSARY_DATA = {
     "不可变对象": "java-033",
     "不可重复读": "database-022",
     "业务层": "spring-020",
+    "业务流程管理": "enterprise-016",
+    "业务流程管理平台": "enterprise-016",
+    "业务流程管理系统": "enterprise-016",
     "临界区": "concurrency-011",
     "临键锁": "database-031",
+    "主数据平台": "enterprise-018",
+    "主数据管理": "enterprise-018",
+    "主数据管理系统": "enterprise-018",
     "主键": "sql-007",
     "主题": "reliability-004",
     "乐观锁": "database-032",
@@ -5163,14 +5574,30 @@ window.GLOSSARY_DATA = {
     "二级索引": "database-004",
     "二级缓存": "mybatis-020",
     "二进制日志": "database-036",
+    "产品全生命周期管理": "enterprise-005",
+    "产品数据管理": "enterprise-011",
+    "产品数据管理系统": "enterprise-011",
+    "产品生命周期管理": "enterprise-005",
+    "产品生命周期管理系统": "enterprise-005",
+    "产品结构清单": "enterprise-012",
     "人工审批": "ai-019",
+    "仓储管理系统": "enterprise-009",
+    "仓库管理系统": "enterprise-009",
+    "企业资源规划": "enterprise-001",
+    "企业资源计划": "enterprise-001",
+    "企业资源计划系统": "enterprise-001",
     "优先队列": "collections-022",
     "会话": "network-022",
     "会话滑动窗口": "ai-017",
     "会话记忆": "ai-016",
+    "供应商关系管理": "enterprise-002",
+    "供应商关系管理系统": "enterprise-002",
+    "供应链管理": "enterprise-007",
+    "供应链管理系统": "enterprise-007",
     "依赖": "engineering-003",
     "依赖冲突": "engineering-004",
     "依赖注入": "spring-009",
+    "依赖版本清单": "engineering-021",
     "信号量": "concurrency-042",
     "值传递": "java-021",
     "元空间": "jvm-011",
@@ -5191,10 +5618,15 @@ window.GLOSSARY_DATA = {
     "分页": "sql-025",
     "切入点": "spring-014",
     "切面": "spring-012",
+    "制造执行系统": "enterprise-003",
     "前端控制器": "spring-031",
+    "办公自动化": "enterprise-004",
+    "办公自动化系统": "enterprise-004",
     "动态sql": "mybatis-012",
     "动态代理": "spring-016",
     "包装类": "java-023",
+    "协同办公": "enterprise-004",
+    "协同办公系统": "enterprise-004",
     "单例": "spring-025",
     "单例作用域": "spring-025",
     "单元测试": "engineering-018",
@@ -5216,9 +5648,13 @@ window.GLOSSARY_DATA = {
     "向量化": "ai-006",
     "向量数据库": "ai-008",
     "向量检索": "ai-007",
+    "品质管理系统": "enterprise-015",
     "哈希": "collections-025",
     "哈希冲突": "collections-026",
     "唯一约束": "sql-009",
+    "商业智能": "enterprise-017",
+    "商业智能分析": "enterprise-017",
+    "商务智能": "enterprise-017",
     "四次挥手": "network-036",
     "回归测试": "engineering-020",
     "回滚": "database-014",
@@ -5249,6 +5685,8 @@ window.GLOSSARY_DATA = {
     "实体类": "spring-022",
     "实例": "java-002",
     "实例化": "java-003",
+    "客户关系管理": "enterprise-006",
+    "客户关系管理系统": "enterprise-006",
     "对象": "java-002",
     "对象关系映射": "mybatis-004",
     "封装": "java-008",
@@ -5318,6 +5756,7 @@ window.GLOSSARY_DATA = {
     "有序集合": "redis-008",
     "服务层": "spring-020",
     "本地方法栈": "jvm-013",
+    "材料清单": "enterprise-012",
     "构造器": "java-004",
     "构造器注入": "spring-010",
     "构造方法": "java-004",
@@ -5354,9 +5793,13 @@ window.GLOSSARY_DATA = {
     "热key": "redis-018",
     "热点键": "redis-018",
     "熔断": "reliability-016",
+    "物料清单": "enterprise-012",
+    "物料需求规划": "enterprise-013",
+    "物料需求计划": "enterprise-013",
     "状态机": "reliability-021",
     "状态码": "network-019",
     "环境变量": "engineering-013",
+    "生产执行系统": "enterprise-003",
     "生产者": "reliability-002",
     "生存时间": "redis-009",
     "直接内存": "jvm-014",
@@ -5400,6 +5843,7 @@ window.GLOSSARY_DATA = {
     "装箱": "java-024",
     "覆盖索引": "database-008",
     "视图对象": "spring-024",
+    "订单管理系统": "enterprise-008",
     "认证": "network-025",
     "访问令牌": "network-023",
     "访问修饰符": "java-019",
@@ -5411,6 +5855,8 @@ window.GLOSSARY_DATA = {
     "读视图": "database-025",
     "负载因子": "collections-028",
     "负载均衡": "reliability-018",
+    "质量管理体系": "enterprise-015",
+    "质量管理系统": "enterprise-015",
     "起步依赖": "spring-030",
     "超时": "reliability-014",
     "越权": "network-027",
@@ -5418,11 +5864,14 @@ window.GLOSSARY_DATA = {
     "跨源资源共享": "network-029",
     "跨站脚本": "network-031",
     "跨站请求伪造": "network-032",
+    "车间执行系统": "enterprise-003",
     "软删除": "sql-026",
     "软引用": "jvm-028",
     "过期删除": "redis-010",
     "过滤器": "spring-032",
     "运行时异常": "io-011",
+    "运输管理系统": "enterprise-010",
+    "运输管理软件": "enterprise-010",
     "进程": "concurrency-001",
     "连接池": "mybatis-023",
     "连接点": "spring-013",
@@ -5440,6 +5889,7 @@ window.GLOSSARY_DATA = {
     "链式结构": "collections-024",
     "链表": "collections-024",
     "链路追踪标识": "engineering-015",
+    "销售订单管理系统": "enterprise-008",
     "锁": "concurrency-012",
     "锁定读": "database-027",
     "锁重入": "concurrency-024",
@@ -5457,7 +5907,11 @@ window.GLOSSARY_DATA = {
     "非公平锁": "concurrency-026",
     "非聚簇索引": "database-004",
     "非阻塞": "concurrency-008",
-    "面向切面编程": "spring-011"
+    "面向切面编程": "spring-011",
+    "高级排产系统": "enterprise-014",
+    "高级计划与排程": "enterprise-014",
+    "高级计划与调度": "enterprise-014",
+    "高级计划排程": "enterprise-014"
   },
   "ambiguousLookup": {
     "join": [
@@ -5487,6 +5941,14 @@ window.GLOSSARY_DATA = {
     "提交": [
       "database-013",
       "engineering-007"
+    ],
+    "bom": [
+      "engineering-021",
+      "enterprise-012"
+    ],
+    "billofmaterials": [
+      "engineering-021",
+      "enterprise-012"
     ]
   },
   "sources": [
@@ -5927,6 +6389,114 @@ window.GLOSSARY_DATA = {
       "title": "OWASP：提示注入防护",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
       "accessedAt": "2026-09-23"
+    },
+    {
+      "id": "B01",
+      "title": "ERPNext 企业资源计划",
+      "url": "https://github.com/frappe/erpnext",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B02",
+      "title": "Microsoft Dynamics 365 采购与寻源",
+      "url": "https://github.com/MicrosoftDocs/Dynamics-365-Unified-Operations-Public/blob/main/articles/supply-chain/procurement/procurement-sourcing-overview.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B03",
+      "title": "ERPNext 供应商评分卡",
+      "url": "https://github.com/frappe/erpnext/blob/develop/erpnext/buying/doctype/supplier_scorecard/supplier_scorecard.json",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B04",
+      "title": "Microsoft Dynamics 365 Sales 客户与商机管理",
+      "url": "https://github.com/MicrosoftDocs/dynamics-365-customer-engagement/blob/main/ce/sales/overview.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B05",
+      "title": "Apache OFBiz 订单管理",
+      "url": "https://github.com/apache/ofbiz-framework/blob/trunk/applications/order/src/docs/asciidoc/order.adoc",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B06",
+      "title": "Microsoft Dynamics 365 仓储管理",
+      "url": "https://github.com/MicrosoftDocs/Dynamics-365-Unified-Operations-Public/blob/main/articles/supply-chain/warehousing/warehouse-management-overview.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B07",
+      "title": "Microsoft Dynamics 365 运输管理",
+      "url": "https://github.com/MicrosoftDocs/Dynamics-365-Unified-Operations-Public/blob/main/articles/supply-chain/transportation/transportation-management-overview.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B08",
+      "title": "Microsoft Dynamics 365 与制造执行系统集成",
+      "url": "https://github.com/MicrosoftDocs/Dynamics-365-Unified-Operations-Public/blob/main/articles/supply-chain/production-control/mes-integration.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B09",
+      "title": "Odoo 产品生命周期管理",
+      "url": "https://github.com/odoo/documentation/blob/18.0/content/applications/inventory_and_mrp/plm.rst",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B10",
+      "title": "Odoo 工程变更与版本管理",
+      "url": "https://github.com/odoo/documentation/blob/18.0/content/applications/inventory_and_mrp/plm/manage_changes/version_control.rst",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B11",
+      "title": "Odoo 物料清单",
+      "url": "https://github.com/odoo/documentation/blob/18.0/content/applications/inventory_and_mrp/manufacturing/basic_setup/bill_configuration.rst",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B12",
+      "title": "Microsoft Dynamics 365 物料净需求计算",
+      "url": "https://github.com/MicrosoftDocs/Dynamics-365-Unified-Operations-Public/blob/main/articles/supply-chain/master-planning/planning-optimization/net-requirements.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B13",
+      "title": "frePPLe 生产计划与排程算法",
+      "url": "https://github.com/frePPLe/frepple/blob/master/doc/developer-guide/planning-algorithm.rst",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B14",
+      "title": "Microsoft Dynamics 365 质量管理流程",
+      "url": "https://github.com/MicrosoftDocs/Dynamics-365-Unified-Operations-Public/blob/main/articles/supply-chain/inventory/quality-management-processes.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B15",
+      "title": "Microsoft Power Automate 办公审批",
+      "url": "https://github.com/MicrosoftDocs/power-automate-docs/blob/main/articles/get-started-approvals.md",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B16",
+      "title": "Flowable 业务流程管理",
+      "url": "https://github.com/flowable/flowable-engine",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B17",
+      "title": "Apache Superset 商业智能与数据可视化",
+      "url": "https://github.com/apache/superset",
+      "accessedAt": "2026-12-04"
+    },
+    {
+      "id": "B18",
+      "title": "Microsoft 主数据服务概览",
+      "url": "https://github.com/MicrosoftDocs/sql-docs/blob/live/docs/master-data-services/master-data-services-overview-mds.md",
+      "accessedAt": "2026-12-04"
     }
   ]
 };
