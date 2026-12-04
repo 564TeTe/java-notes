@@ -1,4 +1,4 @@
-const CACHE_NAME = "java-notes-v90";
+const CACHE_NAME = "java-notes-v91";
 const APP_SHELL = [
     "./learning-focus.js", "./learning-focus.css",
     "./assets/themes/xiaolin/panel-01.png",

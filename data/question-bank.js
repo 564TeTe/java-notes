@@ -1,5 +1,5 @@
 window.QUESTION_BANK_DATA = {
-  "date": "2026-09-23",
+  "date": "2026-12-04",
   "questions": [
     {
       "id": "bank-Q01-001",
@@ -26858,6 +26858,267 @@ window.QUESTION_BANK_DATA = {
       "studyOrder": 672,
       "restoredToMainBank": false,
       "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-001",
+      "number": "LAB-001",
+      "question": "满 100 元减 10 元，怎样用三个测试发现门槛写错了一位？",
+      "category": "Java 基础",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "先写预期，再写判断。假设金额非负，单位为元，最多两位小数，优惠只减一次。用 JUnit 参数化测试把下列三组输入分别交给同一个纯函数：\n\n- `99.99 → 99.99`：差一分，不触发优惠。\n- `100.00 → 90.00`：刚好到门槛，也要减。\n- `100.01 → 90.01`：过了门槛，仍只减 10 元。\n\n金额从十进制字符串构造。门槛判断用 `amount.compareTo(new BigDecimal(\"100\")) >= 0`。如果只关心数值，断言也用数值比较；若接口约定固定两位小数，再单独断言小数位数。\n\n**自测**：把判断故意改成 `> 0`。只有第二个用例应失败。如果三个仍都通过，检查测试有没有真正调用结算函数、有没有断言返回值。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-001",
+        "Java 基础",
+        "后端实战",
+        "JUnit",
+        "边界值",
+        "参数化测试",
+        "BigDecimal",
+        "优惠券"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 673,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-002",
+      "number": "LAB-002",
+      "question": "下单数量传 0 或漏传时，怎样验证接口在写库前就返回 400？",
+      "category": "Spring / Spring Boot",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "用 MVC 切片测试请求入口。假设接口约定创建成功返回 201，DTO 的 `quantity` 是 `Integer`，带 `@NotNull` 和 `@Min(1)`，控制器参数带 `@Valid @RequestBody`。用 MockMvc 发 JSON 请求，替换订单服务，其他必填字段都填合法值。\n\n- 传 `\"quantity\": 0` 和省略 quantity，分别断言 400，并验证订单服务一次都没被调用。只用 `@Min` 会放过 null。\n- 传 `\"quantity\": 1`，让模拟服务返回订单号，断言 201、响应中的订单号，以及传给服务的数量为 1。\n\n**自测**：去掉 `@NotNull`，漏传用例应先暴露问题。直接调用控制器方法会绕开 JSON 反序列化和 MVC 参数校验；实际写库与回滚需在数据库集成测试中另验。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-002",
+        "Spring / Spring Boot",
+        "后端实战",
+        "MockMvc",
+        "WebMvcTest",
+        "参数校验",
+        "Valid",
+        "Mockito"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 674,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-003",
+      "number": "LAB-003",
+      "question": "订单已经插入，扣库存又失败，怎样用集成测试证明第一笔写入也回滚了？",
+      "category": "Spring / Spring Boot",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "准备同一 MySQL 数据库的两张 InnoDB 表和一条库存为 1 的记录。通过 Spring 容器里的 Service Bean 调用下单方法，让订单插入和库存扣减使用同一数据源、同一个事务。测试方法本身不要包在自动回滚的测试事务里。\n\n1. 失败路径：请求 2 件，先插订单，再条件扣库存。受影响行数为 0 时让 `RuntimeException` 从服务方法抛出。在服务调用结束后，用独立事务按订单号查询：订单数应为 0，库存仍为 1。\n2. 成功路径：换一个订单号，请求 1 件。再次独立查询，应看到 1 条订单、库存为 0。\n\n**自测**：在隔离测试库里临时去掉服务事务，失败用例应能发现残留订单。仅断言服务抛了异常，或者只验证模拟 Mapper 被调用几次，都看不出第一笔 SQL 有没有提交。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-003",
+        "Spring / Spring Boot",
+        "后端实战",
+        "Transactional",
+        "事务回滚",
+        "集成测试",
+        "MySQL",
+        "InnoDB"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 675,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-004",
+      "number": "LAB-004",
+      "question": "两人同时买最后一件商品，怎样写一个能发现超卖的集成测试？",
+      "category": "多线程 / 并发",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "准备库存为 1 的同一件商品、两个不同订单号。启动两个任务，各用独立事务和数据库连接。用闩锁让两个任务都就绪后再放行；让主测试等待两个结果，给等待设超时并检查任务异常。\n\n扣减可用一条条件更新：`UPDATE stock SET qty = qty - 1 WHERE sku = ? AND qty >= 1`。sku 唯一。更新 1 行才允许订单成功；更新 0 行则返回售罄，并回滚该请求已经写入的订单。\n\n两个事务结束后，**同时查三个结果**：一次成功、一次售罄，最终库存为 0，成功订单只有一条。只断言库存为 0 会漏掉一种错误：两个请求都先读到 1，各自写回 0，并且都生成了订单。\n\n**自测**：如何稳定地让错误版本暴露？在测试用的“先读再写”实现中，把第二道闩锁放在读取之后、写入之前，让两边都读到 1。仅仅同时启动线程，不能保证这一交错每次都出现。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-004",
+        "多线程 / 并发",
+        "后端实战",
+        "条件更新",
+        "并发测试",
+        "CountDownLatch",
+        "库存",
+        "受影响行数"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 676,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-005",
+      "number": "LAB-005",
+      "question": "订单有两条商品明细、三笔实付，为什么两张明细表一 JOIN，报表金额就翻倍？",
+      "category": "MySQL",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "先别写 SUM，手算中间行。订单 7 有两条行金额 30、70，三笔成功付款 20、40、40。两张子表直接按订单号连接会得到 2 × 3 = 6 行：商品金额合计成了 300，实付合计成了 200；两项正确值都是 100。\n\n先让每张子表各自聚合到“一行一个订单”，再连接主表：\n\n```sql\nSELECT o.id, COALESCE(i.goods, 0) AS goods, COALESCE(p.paid, 0) AS paid\nFROM orders o\nLEFT JOIN (\n  SELECT order_id, SUM(line_amount) AS goods\n  FROM order_item GROUP BY order_id\n) i ON i.order_id = o.id\nLEFT JOIN (\n  SELECT order_id, SUM(amount) AS paid\n  FROM payment WHERE status = 'SUCCESS' GROUP BY order_id\n) p ON p.order_id = o.id;\n```\n\n**自测**：再放一笔尚未付款的订单，报表应保留它，实付为 0。为什么不能改用 `SUM(DISTINCT amount)`？两笔合法的 40 会被合并，第一笔订单的实付将只剩 60。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-005",
+        "MySQL",
+        "后端实战",
+        "一对多",
+        "JOIN",
+        "GROUP BY",
+        "重复汇总",
+        "LEFT JOIN",
+        "聚合"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 677,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-006",
+      "number": "LAB-006",
+      "question": "查某天的订单，怎样用午夜附近的三条数据检验 SQL 有没有漏算或重算？",
+      "category": "MySQL",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "先约定统计时区。例如业务和 `created_at` 都使用上海本地时间，字段为 `DATETIME(6)`。查询 12 月 4 日时，把同一列直接和两个边界比较：\n\n```sql\nWHERE created_at >= '2026-12-04 00:00:00'\n  AND created_at <  '2026-12-05 00:00:00'\n```\n\n插入三条记录：4 日零点、4 日 23:59:59.999999、5 日零点。4 日报表必须命中前两条，5 日报表只命中第三条。上界写成 23:59:59 会漏掉第二条；用包含两端的 BETWEEN 查到次日零点，会把第三条计入两天。\n\n如果数据库存 UTC，就在应用中把业务日期的起点和次日起点分别转换为 UTC，再绑定查询参数。对有夏令时的业务时区也使用这两个本地日界，不假设一天恒为 24 小时。列上不包 DATE 函数，便于优化器利用普通时间索引做范围扫描。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-006",
+        "MySQL",
+        "后端实战",
+        "时间范围",
+        "半开区间",
+        "日期",
+        "DATETIME",
+        "索引"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 678,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-007",
+      "number": "LAB-007",
+      "question": "PATCH 收货备注时，省略字段、传 null、传新值，各应该怎样更新数据库？",
+      "category": "Spring / Spring Boot",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "假设收货备注 `remark` 允许为空。接口约定省略字段就保留原值，显式传 null 就清空，传字符串就替换。用三个独立用例验证，每次都先把同一条地址的备注设为“放门口”，然后发送一次 PATCH 并重新查库。\n\n- 发 `{}`，预期仍为“放门口”。\n- 发 `{\"remark\":null}`，预期数据库列为 SQL NULL。\n- 发 `{\"remark\":\"送前台\"}`，预期为“送前台”。\n\n用 Jackson 的 `JsonNode.has(\"remark\")` 判断请求中是否有这个字段。这一步能识别显式的 JSON null。字段缺省时跳过备注更新；字段存在时再用 `isNull()` 或 `isTextual()` 校验类型，把 NULL 或字符串绑定到固定的 `SET remark = ?`。更新条件带上目标地址和所属用户。\n\n**自测**：如果只把请求绑定到普通的可空 `String`，再写 `if (remark != null)` 才更新，哪组会失败？第二组无法清空，因为反序列化后它和省略字段都得到 Java null。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-007",
+        "Spring / Spring Boot",
+        "后端实战",
+        "PATCH",
+        "部分更新",
+        "JsonNode",
+        "Jackson",
+        "字段缺省",
+        "显式 null",
+        "MyBatis"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 679,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
+    },
+    {
+      "id": "bank-LAB-008",
+      "number": "LAB-008",
+      "question": "批量查询用户时，数据库返回的顺序和请求不同，怎么保留重复 ID 和缺失位置？",
+      "category": "Java 集合",
+      "priority": "P0",
+      "kind": "原创练习 · 后端实战",
+      "answer": "输入 ID 是 `[7, 2, 7, 9]`，数据库里只有用户 2 和 7。接口约定每个输入位置对应一个输出位置，查不到时返回 null。即使数据库先返回用户 2，再返回用户 7，结果也应为 `[用户7, 用户2, 用户7, null]`。\n\n先用去重后的 ID 做一次批量查询，再用返回的用户建立“ID → 用户”的映射。最后遍历原始列表组装响应，保留重复项。假设输入 ID 都非空，用户主键唯一。\n\n```java\nif (ids.isEmpty()) return List.of();\nList<User> rows = userMapper.findByIds(new HashSet<>(ids));\nMap<Long, User> byId = new HashMap<>();\nfor (User user : rows) {\n    byId.put(user.getId(), user);\n}\nList<User> result = new ArrayList<>(ids.size());\nfor (Long id : ids) {\n    result.add(byId.get(id));\n}\nreturn result;\n```\n\n`findByIds` 用一条参数化的 IN 查询读取这些主键。仅给查询加 ORDER BY 仍补不出第二个用户 7 或缺失的用户 9。\n\n**自测**：让模拟的 Mapper 按 2、7 返回两行，断言输出四个位置分别是 7、2、7、null，并核对只查询了一次。空输入应返回空列表，查询次数为零。",
+      "sourceIds": [],
+      "keywords": [
+        "LAB-008",
+        "Java 集合",
+        "后端实战",
+        "批量查询",
+        "List",
+        "HashMap",
+        "顺序",
+        "IN",
+        "去重",
+        "缺失位置"
+      ],
+      "studyType": "scenario",
+      "provenance": {
+        "type": "原创学习练习",
+        "date": "2026-12-04"
+      },
+      "isNew": true,
+      "references": [],
+      "isInterviewFocus": false,
+      "isStarter": false,
+      "studyOrder": 680,
+      "restoredToMainBank": false,
+      "answerFormat": "natural-markdown"
     }
   ],
   "sources": [
@@ -30392,6 +30653,21 @@ window.QUESTION_BANK_DATA = {
         "bank-SUP10-009",
         "bank-SUP10-010"
       ]
+    },
+    {
+      "id": "backend-practice-2026-12-04",
+      "title": "后端实战 · 下单、报表与接口",
+      "date": "2026-12-04",
+      "questionIds": [
+        "bank-LAB-001",
+        "bank-LAB-002",
+        "bank-LAB-003",
+        "bank-LAB-004",
+        "bank-LAB-005",
+        "bank-LAB-006",
+        "bank-LAB-007",
+        "bank-LAB-008"
+      ]
     }
   ],
   "edition": "自然问答版",
@@ -30400,18 +30676,18 @@ window.QUESTION_BANK_DATA = {
     "originalQuestions": 591,
     "retainedOriginalQuestions": 591,
     "restoredOriginalQuestions": 244,
-    "addedQuestions": 81,
+    "addedQuestions": 89,
     "archivedOriginalQuestions": 0,
-    "totalQuestions": 672,
+    "totalQuestions": 680,
     "interviewFocusQuestions": 9,
     "starterQuestions": 129,
     "byCategory": {
-      "Java 基础": 61,
-      "Java 集合": 36,
-      "多线程 / 并发": 59,
+      "Java 基础": 62,
+      "Java 集合": 37,
+      "多线程 / 并发": 60,
       "JVM": 41,
-      "Spring / Spring Boot": 67,
-      "MySQL": 63,
+      "Spring / Spring Boot": 70,
+      "MySQL": 65,
       "Redis": 44,
       "消息队列 MQ": 32,
       "计算机网络": 39,
@@ -30574,7 +30850,7 @@ window.QUESTION_BANK_DATA = {
     }
   ],
   "editorialNotes": [
-    "保留全部 591 道原题及已有 71 道新增题，questions 数组共 662 题。",
+    "保留 591 道原题；其余题目及各分类数量见 stats，历次补充见 supplements。",
     "答案采用自然段、简明要点和必要示例；不使用表格或分层答案栏目。",
     "答案内容依据用户题库和参考页面整理，不新增面试频率统计或外部核查结论。",
     "来源信息保留在 sources、references 等原字段；长练习代码仍保留在 practiceCode。",

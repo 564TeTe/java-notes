@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
+const fullBankSize = 680;
 function setup({ archivedEdition = false, priorityCuration = false, glossary = false, annotations = false } = {}) {
     const store = new Map();
     const scrolls = [];
@@ -203,12 +204,45 @@ test('glossary back button preserves an ongoing quiz and its revealed answers', 
 test('priority curation moves all 257 P1/P2 questions into recoverable trash', () => {
     const {run,store}=setup({priorityCuration:true});
     run('loadState();');
-    assert.equal(run('getStudyPool("bank").length'),415);
+    assert.equal(run('getStudyPool("bank").length'),423);
     assert.equal(run('StudyCore.filter(getStudyPool("bank"), {keyword:"补充10题"}).length'),10);
     assert.equal(run('getDeletedNotes().length'),257);
     assert.ok(run('getStudyPool("bank").every(q=>q.priority==="P0")'));
     assert.ok(run('getDeletedNotes().every(q=>["P1","P2"].includes(q.priority))'));
     assert.equal(store.get(run('LOCAL_UPDATED_KEY')),undefined);
+});
+
+test('the eight backend practice questions are searchable in study order, eligible for quizzes, and independent of company interviews', () => {
+    const {run} = setup({priorityCuration:true});
+    run(`loadState();
+        document.getElementById('searchInput').value = '后端实战';
+        const exercises = getFilteredNotes();
+        const quizIds = new Set(getQuizPool().map(question => question.id));
+        const interviewIds = new Set(getCompanyQuestions('all').map(question => question.id));`);
+    const expectedIds = Array.from({length:8}, (_, index) => 'bank-LAB-' + String(index + 1).padStart(3, '0'));
+    assert.deepEqual(Array.from(run('exercises.map(question => question.id)')), expectedIds);
+    assert.ok(run('exercises.every(question => question.priority === "P0" && quizIds.has(question.id))'));
+    assert.ok(run('exercises.every(question => question.sourceIds.length === 0 && !interviewIds.has(question.id))'));
+});
+
+test('the PATCH and batch lookup exercises can be found by topic and drawn for weak-item review', () => {
+    const {run} = setup({priorityCuration:true});
+    run('loadState()');
+    const exercises = [
+        {number:'LAB-007', category:'Spring / Spring Boot', keyword:'JsonNode'},
+        {number:'LAB-008', category:'Java 集合', keyword:'缺失位置'},
+    ];
+    for (const {number, category, keyword} of exercises) {
+        run(`openStudyCategory(${JSON.stringify(category)});
+            document.getElementById('searchInput').value = ${JSON.stringify(keyword)}`);
+        assert.ok(Array.from(run('getFilteredNotes().map(question => question.number)')).includes(number));
+        run(`mastery[${JSON.stringify('bank-' + number)}] = {level:"fuzzy"}`);
+    }
+    run('startQuiz("bank"); quizLevel = "weak"; drawStudyQuiz()');
+    const numbers = exercises.map(question => question.number);
+    assert.deepEqual(Array.from(run('quizNotes.map(question => question.number)')).sort(), numbers);
+    const quiz = run('renderStudyQuiz()');
+    for (const number of numbers) assert.ok(quiz.includes(number));
 });
 
 test('priority archive supersedes old bulk restores while preserving later restores and personal data', () => {
@@ -227,15 +261,15 @@ test('priority archive supersedes old bulk restores while preserving later resto
     assert.ok(run('!getDeletedNotes().some(q=>q.id===target.id) && !getStudyPool("bank").some(q=>q.id===target.id)'));
 });
 
-test('natural Q&A edition loads all 672 questions in the supplied order without automatic trash', () => {
+test('natural Q&A edition loads the full bank in the supplied order without automatic trash', () => {
     const { run } = setup();
     run('loadState();');
-    assert.equal(run('getStudyPool("bank").length'), 672);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize);
     assert.equal(run('getDeletedNotes().length'), 0);
     assert.equal(run('getStudyPool("bank")[0].id'), 'bank-Q01-001');
     assert.equal(run('getStudyPool("bank").filter(q=>q.restoredToMainBank).length'), 244);
     assert.ok(run('QUESTION_BANK_DATA.studySets.every(s => s.questionIds.every(id => getStudyPool("bank").some(q => q.id === id)))'));
-    assert.equal(run('getStudyPool("bank").filter(q => q.isNew).length'), 81);
+    assert.equal(run('getStudyPool("bank").filter(q => q.isNew).length'), 89);
 });
 
 test('edition upgrade preserves manual deletions, restored originals, personal copies and mastery', () => {
@@ -250,7 +284,7 @@ test('edition upgrade preserves manual deletions, restored originals, personal c
     assert.equal(run('getPersonalNotes()[0].answer'), '我修改的笔记');
     assert.equal(run('mastery["bank-LX001"].level'), 'known');
     assert.ok(run('markedIds.has("bank-Q01-001")'));
-    assert.equal(run('getStudyPool("bank").length'), 670);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize - 2);
     assert.equal(run('getDeletedNotes().length'), 1);
     run('deleteNote("bank-LX001"); loadState(); const editionSnapshot=getStateSnapshot(); applyStateSnapshot(editionSnapshot); loadState();');
     assert.ok(run('getDeletedNotes().some(q => q.id === "bank-LX001")'));
@@ -262,7 +296,7 @@ test('an old cloud backup releases automatic trash even after a fresh device has
     run('loadState();');
     assert.equal(store.get(run('LOCAL_UPDATED_KEY')), undefined);
     run('applyStateSnapshot({userNotes:[],deletedIds:[...QUESTION_BANK_CURATION.releases[0].questionIds,"bank-Q01-001"],purgedIds:["bank-Q04-027"]});');
-    assert.equal(run('getStudyPool("bank").length'), 670);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize - 2);
     assert.equal(run('getDeletedNotes().length'), 1);
     run('deleteNote("bank-LX001"); const newerBackup=JSON.parse(JSON.stringify(getStateSnapshot())); applyStateSnapshot(newerBackup); loadState();');
     assert.ok(run('deletedIds.has("bank-LX001")'));
@@ -319,10 +353,10 @@ test('full backups preserve and restore resume workbench records including legac
     run('applyStateSnapshot({resumePrep:{workbench:"bad"}})');
     assert.equal(run('getResumePrepSnapshot().workbench.claims["br-report"].verified'),true);
 });
-test('imported data has 672 unique active and archived questions, 13 categories, complete source references', () => {
+test('imported data has unique active and archived questions, 13 categories, complete source references', () => {
     const { run } = setup();
-    assert.equal(run('BANK.length'), 672);
-    assert.equal(run('new Set(BANK.map(n=>n.id)).size'), 672);
+    assert.equal(run('BANK.length'), fullBankSize);
+    assert.equal(run('new Set(BANK.map(n=>n.id)).size'), fullBankSize);
     assert.equal(run('new Set(BANK.map(n=>n.category)).size'), 13);
     assert.ok(run('QUESTION_BANK_DATA.sources.every(s=>s.questionIds.every(id=>BANK.some(n=>n.id===id)))'));
     assert.equal(run('QUESTION_BANK_DATA.sources.find(s=>s.id==="X02").company'), '拼多多');
@@ -360,13 +394,13 @@ test('static and personal quiz pools remain separate despite saved bank copies',
     run('copyStudyNote(BANK[0].id); quizSource="personal";');
     assert.ok(run('getQuizPool().every(n=>!n.id.startsWith("bank-"))'));
     run('quizSource="bank";');
-    assert.equal(run('getQuizPool().length'), 672);
+    assert.equal(run('getQuizPool().length'), fullBankSize);
 });
 test('built-in legacy notes are no longer mixed into the personal notebook', () => {
     const { run } = setup();
     run('userNotes = [{id:"user-only",question:"我的记录",answer:"A",category:"自定义"}]');
     assert.equal(run('getPersonalNotes().map(n=>n.id).join()'), 'user-only');
-    assert.equal(run('getStudyPool("bank").length'), 673);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize + 1);
 });
 test('an invalid imported interview cannot overwrite existing personal notes', () => {
     const { run } = setup();
@@ -377,7 +411,7 @@ test('an invalid imported interview cannot overwrite existing personal notes', (
 test('custom questions stay in bank, can be edited and copied, and survive snapshot round trips', () => {
     const { run } = setup();
     run('const added = saveCustomBankQuestion({question:"自定义题",answer:"答案",category:"Redis",priority:"P0"});');
-    assert.equal(run('getStudyPool("bank").length'), 673);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize + 1);
     assert.equal(run('getPersonalNotes().length'), 0);
     run('quizSource="bank"; quizCategory="Redis";');
     assert.ok(run('getQuizPool().some(n=>n.id===added.id)'));
@@ -448,10 +482,10 @@ test('legacy previews hide reversibly and explicit matching titles survive copyi
 test('authored notes automatically join the bank while saved copies do not duplicate originals', () => {
     const { run } = setup();
     run('userNotes=[{id:"user-authored",question:"自己的问题",answer:"A",category:"Java 基础"}];');
-    assert.equal(run('getStudyPool("bank").length'), 673);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize + 1);
     assert.equal(run('getStudyPool("bank").find(n=>n.id==="user-authored").answer'), 'A');
     run('userNotes[0].answer="edited";copyStudyNote(BANK[0].id);');
-    assert.equal(run('getStudyPool("bank").length'), 673);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize + 1);
     assert.equal(run('getStudyPool("bank").find(n=>n.id==="user-authored").answer'), 'edited');
 });
 test('shared trash excludes deleted bank questions and authored notes from quiz and restores mastery', () => {
@@ -462,7 +496,7 @@ test('shared trash excludes deleted bank questions and authored notes from quiz 
     assert.equal(run('getPersonalNotes().length'), 0);
     run('restoreNote(BANK[0].id);restoreNote("user-authored");');
     assert.equal(run('mastery[BANK[0].id].level'), 'hard');
-    assert.equal(run('getStudyPool("bank").length'), 673);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize + 1);
 });
 
 test('resume personal answers join full backups and retain local drafts when importing old backups', () => {
@@ -533,7 +567,7 @@ test('interview extraction can return a moved question to the notebook without l
 test('Java backend curation moves only the selected built-in questions into recoverable trash', () => {
     const { run, store } = setup({ archivedEdition: true });
     run('userNotes=[{id:"user-safe-curation",sourceId:"bank-LX001",question:"我的理解",answer:"保留",category:"算法"}]; mastery["bank-LX001"]={level:"known"}; saveUserNotes(); saveMastery(); loadState(); loadUserNotes();');
-    assert.equal(run('getStudyPool("bank").length'), 428);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize - 244);
     assert.equal(run('getDeletedNotes().length'), 244);
     assert.ok(run('getDeletedNotes().some(n=>n.id==="bank-LX001")'));
     assert.equal(run('getPersonalNotes()[0].answer'), '保留');
@@ -588,10 +622,10 @@ test('permanent deletion and empty trash remove custom and built-in bank questio
 test('a saved copy does not resurrect its permanently deleted custom source in the bank', () => {
     const { run } = setup();
     run('const custom = saveCustomBankQuestion({question:"公司题",answer:"A",category:"Java 基础",company:"新公司"}); copyStudyNote(custom.id); deleteNote(custom.id); permDelete(custom.id);');
-    assert.equal(run('getStudyPool("bank").length'), 672);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize);
     assert.equal(run('getPersonalNotes().length'), 1);
     run('applyStateSnapshot(getStateSnapshot()); quizSource="bank";');
-    assert.equal(run('getQuizPool().length'), 672);
+    assert.equal(run('getQuizPool().length'), fullBankSize);
 });
 
 test('company questions aggregate all sources, include custom questions, and respect shared trash', () => {
@@ -635,6 +669,6 @@ test('recent interviews link existing topics and 40 new questions to the correct
     assert.equal(run('QUESTION_BANK_DATA.sources.find(s => s.id === "NI021").company'), '阿里');
     assert.equal(run('QUESTION_BANK_DATA.sources.find(s => s.id === "NI025").company'), '阿里');
     run('applyStudyCuration()');
-    assert.equal(run('getStudyPool("bank").length'), 672);
+    assert.equal(run('getStudyPool("bank").length'), fullBankSize);
     assert.ok(run('BANK.filter(q => /^RM[0-9]{3}$/.test(q.number)).every(q => getStudyPool("bank").some(n => n.id === q.id) || getDeletedNotes().some(n => n.id === q.id))'));
 });

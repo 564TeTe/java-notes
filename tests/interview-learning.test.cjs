@@ -46,6 +46,31 @@ function setup(store = new Map()) {
     return { run, click, store };
 }
 
+test('quiz actions focus the drawn question and restore focus after answer and rating updates', () => {
+    const { run, click } = setup();
+    run(`startQuiz('bank'); let focusTarget, preventScroll, announcement;
+        document.querySelector = selector => ({focus(options) {
+            focusTarget = selector;
+            preventScroll = options?.preventScroll;
+        }});
+        toast = message => { announcement = message; };`);
+    click({ study: 'draw' });
+    assert.equal(run('focusTarget'), '[data-quiz-question]');
+
+    const hiddenAnswer = run('renderStudyQuiz()');
+    assert.match(hiddenAnswer, /aria-expanded="false" aria-controls="study-quiz-answer-0"/);
+    assert.match(hiddenAnswer, /id="study-quiz-answer-0" hidden/);
+    click({ study: 'reveal', index: '0' });
+    assert.equal(run('focusTarget'), '[data-study="reveal"][data-index="0"]');
+    assert.equal(run('preventScroll'), true);
+    assert.match(run('renderStudyQuiz()'), /id="study-quiz-answer-0"><div class="study-answer">/);
+
+    click({ study: 'rate', id: run('quizNotes[0].id'), index: '0', level: 'known' });
+    assert.equal(run('focusTarget'), '[data-study="rate"][data-index="0"][data-level="known"]');
+    assert.equal(run('preventScroll'), true);
+    assert.equal(run('announcement'), '已记录：已掌握 · 本组已自评 1 / 3 道');
+});
+
 test('company practice immediately draws only the filtered company questions', () => {
     const { run, click } = setup();
     run('interviewCompany=getInterviewCompanies()[0]; interviewKeyword=getCompanyQuestions()[0].question; showInterviewExp=true; const expectedIds=getInterviewFilteredQuestions().map(n=>n.id);');
@@ -66,6 +91,54 @@ test('the shared quiz navigation from a company dossier starts that company inst
     assert.equal(run('quizStarted'), true);
     assert.equal(run('quizSource'), 'bank');
     assert.ok(run('quizNotes.length>0 && quizNotes.every(n=>expectedIds.includes(n.id))'));
+});
+
+test('reselecting the current quiz source or navigation preserves the interview round', () => {
+    const { run, click } = setup();
+    run(fs.readFileSync(path.join(root, 'workspace-shell.js'), 'utf8'));
+    run(`const question = getCompanyQuestions()[0];
+        startInterviewQuiz([question.id], '测试面经');
+        const originalNotes = quizNotes, originalScope = quizLinkedIds, originalSession = studyQuizSession;
+        quizCategory = question.category;
+        quizRevealed.add(0);
+        let renders = 0;
+        renderAll = () => { renders++; };`);
+
+    click({ study: 'quiz-source', source: 'bank' });
+    run('navigateWorkspace("quiz")');
+    assert.ok(run('quizStarted && quizNotes === originalNotes && quizRevealed.has(0)'));
+    assert.ok(run('quizLinkedIds === originalScope && studyQuizSession === originalSession'));
+    assert.equal(run('quizCategory'), run('question.category'));
+    assert.equal(run('renders'), 0);
+
+    click({ study: 'quiz-source', source: 'personal' });
+    assert.equal(run('quizSource'), 'personal');
+    assert.equal(run('quizNotes.length'), 0);
+    assert.equal(run('quizLinkedIds'), null);
+});
+
+test('an empty notebook offers useful actions and clearing quiz filters keeps the selected scope', () => {
+    const { run, click } = setup();
+    run('startQuiz("personal")');
+    const emptyNotebook = run('renderStudyQuiz()');
+    assert.match(emptyNotebook, /data-study="add">写笔记/);
+    assert.match(emptyNotebook, /data-study="quiz-source" data-source="bank">去题库抽查/);
+    assert.doesNotMatch(emptyNotebook, /data-study="quiz-reset"/);
+
+    run(`const question = getCompanyQuestions()[0];
+        startInterviewQuiz([question.id], '测试面经');
+        quizCategory = 'all';
+        quizLevel = 'weak';
+        quizNotes = [];
+        quizStarted = false;`);
+    const emptyFilters = run('renderStudyQuiz()');
+    assert.match(emptyFilters, /data-study="quiz-reset">清除筛选/);
+    assert.doesNotMatch(emptyFilters, /data-study="add">写笔记/);
+
+    click({ study: 'quiz-reset' });
+    assert.equal(run('quizLevel'), 'all');
+    assert.ok(run('getQuizPool().length === 1 && getQuizPool()[0].id === question.id'));
+    assert.equal(run('quizLinkedTitle'), '测试面经');
 });
 
 test('source practice also draws an immediately usable group', () => {

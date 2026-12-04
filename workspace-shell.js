@@ -70,6 +70,7 @@ function navigateWorkspace(page) {
     closeMorePanel(); closeCategoryPanel();
     document.querySelector('.sidebar').classList.remove('drawer-open');
     document.getElementById('drawerOverlay').classList.remove('show');
+    if (page === 'quiz' && currentWorkspacePage() === 'quiz') return;
     if (page === 'portrait') { controlMobileOrientation(); return; }
     if (page === 'more') { openMorePanel(); return; }
     if (page === 'backup') { openBackupModal(); return; }

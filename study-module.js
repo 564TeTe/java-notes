@@ -284,7 +284,7 @@ function studyMarkdown(text) {
     }).join('');
 }
 function studyRatings(note, index) {
-    return `<div class="study-ratings" aria-label="掌握程度">${['hard', 'fuzzy', 'known'].map(level =>
+    return `<div class="study-ratings" role="group" aria-label="掌握程度">${['hard', 'fuzzy', 'known'].map(level =>
         `<button data-study="rate" data-id="${studyEsc(note.id)}" data-level="${level}"${index == null ? '' : ` data-index="${index}"`} class="${mastery[note.id]?.level === level ? 'selected ' : ''}${level}" aria-pressed="${mastery[note.id]?.level === level}">${studyLevelNames[level]}</button>`).join('')}</div>`;
 }
 function studyCardIcon(name) {
@@ -378,8 +378,8 @@ function getQuizStudyPool(source = quizSource) {
     const pool = linked && source === 'bank' ? getBankStudyRecords() : getStudyPool(source);
     return linked ? StudyCore.filter(pool, { ids: quizLinkedIds }, mastery) : pool;
 }
-function getQuizPool() {
-    return StudyCore.filter(getQuizStudyPool(), { category: quizCategory, level: quizLevel }, mastery);
+function getQuizPool(sourcePool = getQuizStudyPool()) {
+    return StudyCore.filter(sourcePool, { category: quizCategory, level: quizLevel }, mastery);
 }
 startQuiz = function(source) {
     resetStudyModes(); showQuiz = true;
@@ -393,15 +393,40 @@ function drawStudyQuiz() {
     quizRevealed = new Set(); quizStarted = true;
     renderAll();
 }
+function countAssessedQuizNotes() {
+    return quizNotes.filter(note => mastery[note.id]?.session === studyQuizSession).length;
+}
 function renderStudyQuiz() {
-    const pool = getQuizPool();
-    const assessed = quizNotes.filter(n => mastery[n.id]?.session === studyQuizSession).length;
+    const sourcePool = getQuizStudyPool();
+    const pool = getQuizPool(sourcePool);
+    const assessed = countAssessedQuizNotes();
+    let emptyState = '';
+    if (!pool.length && !quizNotes.length) {
+        if (sourcePool.length) {
+            emptyState = `<h3>当前筛选下没有可抽查的内容</h3><p>${quizLevel === 'weak' ? '标记为“不会”或“模糊”的题会出现在这里。' : '试试放宽知识分类或练习范围。'}</p><button class="study-secondary" data-study="quiz-reset">清除筛选</button>`;
+        } else if (quizSource === 'personal') {
+            emptyState = '<h3>还没有可抽查的笔记</h3><button class="study-primary" data-study="add">写笔记</button><button class="study-secondary" data-study="quiz-source" data-source="bank">去题库抽查</button>';
+        } else if (quizLinkedIds) {
+            emptyState = '<h3>当前面经没有可抽查的题目</h3>';
+        } else {
+            emptyState = '<h3>题库没有可抽查的题目</h3><button class="study-primary" data-study="add-bank">添加题目</button>';
+        }
+    }
     return `${studyHeader()}<div class="study-quiz-sources" role="group" aria-label="抽查来源">${[['bank', quizLinkedIds ? '面经题目' : '题库'], ['personal', '我的笔记']].map(([source, title]) => `<button data-study="quiz-source" data-source="${source}" class="${quizSource === source ? 'active' : ''}" aria-pressed="${quizSource === source}"><strong>${title}<small>${getQuizStudyPool(source).length} 道</small></strong></button>`).join('')}</div>
-    <div class="study-filters quiz-config"><label>知识分类<select data-quiz-filter="category">${studyOptions([['all', '全部分类'], ...[...new Set(getQuizStudyPool().map(n => n.category))].map(c => [c, c])], quizCategory)}</select></label><label>练习范围<select data-quiz-filter="level">${studyOptions([['all', '全部内容'], ['weak', '只练不会 / 模糊'], ['new', '只练未复习']], quizLevel)}</select></label><label class="quiz-count-field">每组题数<select data-quiz-filter="count">${studyOptions([['3', '3 道'], ['5', '5 道'], ['10', '10 道']], String(quizCount))}</select></label><button class="study-primary" data-study="draw" ${pool.length ? '' : 'disabled'}>${quizStarted ? '换一组题' : '开始抽查'} →</button></div>
+    <div class="study-filters quiz-config"><label>知识分类<select data-quiz-filter="category">${studyOptions([['all', '全部分类'], ...[...new Set(sourcePool.map(n => n.category))].map(c => [c, c])], quizCategory)}</select></label><label>练习范围<select data-quiz-filter="level">${studyOptions([['all', '全部内容'], ['weak', '只练不会 / 模糊'], ['new', '只练未复习']], quizLevel)}</select></label><label class="quiz-count-field">每组题数<select data-quiz-filter="count">${studyOptions([['3', '3 道'], ['5', '5 道'], ['10', '10 道']], String(quizCount))}</select></label><button class="study-primary" data-study="draw" ${pool.length ? '' : 'disabled'}>${quizStarted ? '换一组题' : '开始抽查'} →</button></div>
     ${quizLinkedIds ? `<div class="study-linked">关联内容：${studyEsc(quizLinkedTitle)}<button data-study="quiz-unlink">取消关联 ×</button></div>` : ''}
     <div class="study-list-heading"><p>当前可抽 ${pool.length} 道${pool.length < quizCount && pool.length ? ' · 数量不足时抽取全部，不重复' : ''}</p>${quizStarted ? `<span>${quizLinkedIds ? studyEsc(quizLinkedTitle) : quizSource === 'bank' ? '全题库' : '我的笔记'} · 本组 ${quizNotes.length} 道 · 已自评 ${assessed} 道</span>` : ''}</div>
-    ${!pool.length && !quizNotes.length ? `<div class="study-empty"><h3>当前范围没有可抽查的内容</h3><p>${quizLevel === 'weak' ? '标记为“不会”或“模糊”的题会出现在这里。' : '切换分类，或先添加笔记。'}</p><button class="study-secondary" data-study="quiz-reset">恢复全部范围</button><button class="study-secondary" data-study="source" data-source="personal">去我的笔记</button></div>` : ''}
-    ${quizNotes.map((n, i) => { const title = StudyCore.questionTitle(n), revealed = !title || quizRevealed.has(i); return `<article class="study-quiz-card"><div class="study-card-meta"><span class="study-number">${String(i + 1).padStart(2, '0')}</span><span>${studyEsc(n.category)}</span><span>${studyEsc(n.number || '我的笔记')}</span></div>${title ? `<h3>${studyEsc(title)}</h3><button class="study-secondary" data-study="reveal" data-index="${i}" aria-expanded="${revealed}">${revealed ? '收起答案' : '查看答案'}</button>` : ''}${revealed ? `<div class="study-answer">${studyMarkdown(n.answer)}</div>${studyRatings(n, i)}` : ''}</article>`; }).join('')}`;
+    ${emptyState ? `<div class="study-empty">${emptyState}</div>` : ''}
+    ${quizNotes.map((note, index) => {
+        const title = StudyCore.questionTitle(note);
+        const revealed = !title || quizRevealed.has(index);
+        const answerId = 'study-quiz-answer-' + index;
+        return `<article class="study-quiz-card">
+            <div class="study-card-meta"${title ? '' : ' tabindex="-1" data-quiz-question'}><span class="study-number">${String(index + 1).padStart(2, '0')}</span><span>${studyEsc(note.category)}</span><span>${studyEsc(note.number || '我的笔记')}</span></div>
+            ${title ? `<h3 tabindex="-1" data-quiz-question>${studyEsc(title)}</h3><button class="study-secondary" data-study="reveal" data-index="${index}" aria-expanded="${revealed}" aria-controls="${answerId}">${revealed ? '收起答案' : '查看答案'}</button>` : ''}
+            <div id="${answerId}"${revealed ? '' : ' hidden'}>${revealed ? `<div class="study-answer">${studyMarkdown(note.answer)}</div>${studyRatings(note, index)}` : ''}</div>
+        </article>`;
+    }).join('')}`;
 }
 let studyQuizSession = Date.now();
 const legacyRenderNotes = renderNotes;
@@ -585,16 +610,39 @@ function initStudyWorkspace() {
         }
         else if (action === 'collapse' || action === 'expand-all') { (showInterviewExp ? getInterviewFilteredQuestions() : getFilteredNotes()).forEach(n => action === 'collapse' ? collapsedNotes.add(n.id) : collapsedNotes.delete(n.id)); renderAll(); }
         else if (action === 'page') goStudyPage(btn.dataset.page);
-        else if (action === 'quiz-source') { quizSource = btn.dataset.source; quizCategory = quizLevel = 'all'; quizLinkedIds = null; quizNotes = []; quizStarted = false; renderAll(); }
-        else if (action === 'draw') { studyQuizSession = Date.now(); drawStudyQuiz(); }
-        else if (action === 'quiz-reset') { quizCategory = quizLevel = 'all'; quizNotes = []; quizStarted = false; quizLinkedIds = null; renderAll(); }
+        else if (action === 'quiz-source') {
+            if (quizSource === btn.dataset.source) return;
+            quizSource = btn.dataset.source;
+            quizCategory = quizLevel = 'all';
+            quizLinkedIds = null;
+            quizNotes = [];
+            quizStarted = false;
+            renderAll();
+        }
+        else if (action === 'draw') {
+            studyQuizSession = Date.now();
+            drawStudyQuiz();
+            document.querySelector('[data-quiz-question]')?.focus();
+        }
+        else if (action === 'quiz-reset') { quizCategory = quizLevel = 'all'; quizNotes = []; quizStarted = false; renderAll(); }
         else if (action === 'quiz-unlink') { quizLinkedIds = null; quizNotes = []; quizStarted = false; renderAll(); }
-        else if (action === 'reveal') { const i = Number(btn.dataset.index); quizRevealed.has(i) ? quizRevealed.delete(i) : quizRevealed.add(i); renderAll(); }
+        else if (action === 'reveal') {
+            const index = Number(btn.dataset.index);
+            quizRevealed.has(index) ? quizRevealed.delete(index) : quizRevealed.add(index);
+            renderAll();
+            document.querySelector(`[data-study="reveal"][data-index="${index}"]`)?.focus({ preventScroll: true });
+        }
         else if (action === 'rate') {
-            mastery[id] = { level: btn.dataset.level, reviewedAt: new Date().toISOString(), session: studyQuizSession };
-            if (btn.dataset.level === 'hard') markedIds.add(id);
-            if (btn.dataset.level === 'known') markedIds.delete(id);
-            saveMastery(); saveMarked(); renderAll(); toast('已记录：' + studyLevelNames[btn.dataset.level]);
+            const { level, index } = btn.dataset;
+            mastery[id] = { level, reviewedAt: new Date().toISOString(), session: studyQuizSession };
+            if (level === 'hard') markedIds.add(id);
+            if (level === 'known') markedIds.delete(id);
+            saveMastery(); saveMarked(); renderAll();
+            const message = '已记录：' + studyLevelNames[level];
+            if (index !== undefined) {
+                document.querySelector(`[data-study="rate"][data-index="${index}"][data-level="${level}"]`)?.focus({ preventScroll: true });
+                toast(`${message} · 本组已自评 ${countAssessedQuizNotes()} / ${quizNotes.length} 道`);
+            } else toast(message);
         }
     });
     document.getElementById('notesContainer').addEventListener('change', e => {
@@ -612,10 +660,12 @@ function initStudyWorkspace() {
         }
         if (e.target.dataset.quizFilter) {
             const key = e.target.dataset.quizFilter;
+            const restoreFocus = document.activeElement === e.target;
             if (key === 'category') quizCategory = e.target.value;
             if (key === 'level') quizLevel = e.target.value;
             if (key === 'count') quizCount = Number(e.target.value);
             quizNotes = []; quizStarted = false; renderAll();
+            if (restoreFocus) document.querySelector(`[data-quiz-filter="${key}"]`)?.focus({ preventScroll: true });
         }
     });
     document.getElementById('notesContainer').addEventListener('submit', e => {
